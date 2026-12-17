@@ -54,6 +54,18 @@ class RoomTests(unittest.TestCase):
         self.room.find("WayPoint[@ID='91']").set("linkedto1", "96")
         self.reject("Broken path")
 
+    def test_research_seat_requires_native_name_attribute(self):
+        self.room.find("Item[@ID='105']").attrib.pop("name")
+        self.reject("Missing native item name")
+
+    def test_right_waypoint_center_outside_hull(self):
+        self.room.find("WayPoint[@ID='97']").set("x", "344")
+        self.reject("Broken path")
+
+    def test_door_waypoint_no_longer_inside_gap(self):
+        self.room.find("WayPoint[@ID='86']").set("x", "-696")
+        self.reject("Broken path")
+
     def test_power_endpoints(self):
         port = self.room.find("Item[@ID='101']/ConnectionPanel/input")
         port.remove(port.find("link"))

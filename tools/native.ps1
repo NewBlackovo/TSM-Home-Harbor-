@@ -1,20 +1,53 @@
 # Run each target in a fresh PowerShell 7 process. No game session is started.
+# -BaseOnly skips Home & Harbor entirely. See room_native.ps1 for the .sub checks.
 param(
     [Parameter(Mandatory)][string]$Game,
     [Parameter(Mandatory)][ValidateSet('Client','Server')][string]$Target,
-    [string]$Tsm
+    [string]$Tsm,
+    [switch]$BaseOnly
 )
 $ErrorActionPreference = 'Stop'
+$Game = (Resolve-Path -LiteralPath $Game).Path
+if (!$Tsm) { $Tsm = Join-Path $Game 'LocalMods/T.S.M MISSIONS-问君此去几时还' }
+$Tsm = (Resolve-Path -LiteralPath $Tsm).Path
+$data = Join-Path $PSScriptRoot '../data'
+$lines = @(Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $data 'industry.json') | ConvertFrom-Json -AsHashtable)
+$approval = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $data 'approved.json') | ConvertFrom-Json -AsHashtable
+$products = $approval.products
+$stations = @{}
+foreach ($line in $lines) {
+    $stations.Add('tsmhh_' + $line.key, $line)
+    foreach ($product in $line.products.Keys) {
+        if ($products[$product].line -ne $line.key) { throw "Unapproved production line for $product" }
+    }
+}
+if (!$stations.Count -or !$products.Count) { throw 'Empty production data' }
+$otherfile = Join-Path $Tsm 'filelist.xml'
+$tsmXml = [Xml.Linq.XDocument]::Load($otherfile)
+if ($tsmXml.Root.Attribute('steamworkshopid').Value -ne '2852411866' -or
+    $tsmXml.Root.Attribute('modversion').Value -ne $approval.tsm) {
+    throw "TSM package mismatch. Use the audited version $($approval.tsm) and specify -Tsm explicitly."
+}
 $assembly = if ($Target -eq 'Client') { 'Barotrauma' } else { 'DedicatedServer' }
 $null = [Reflection.Assembly]::LoadFrom((Join-Path $Game 'XNATypes.dll'))
 if ($Target -eq 'Client') {
     $null = [Reflection.Assembly]::LoadFrom((Join-Path $Game 'MonoGame.Framework.Windows.NetStandard.dll'))
 }
 $base = [Reflection.Assembly]::LoadFrom((Join-Path $Game "$assembly.dll"))
-$dlc = [Reflection.Assembly]::LoadFrom((Join-Path $Game "DLC/Home & Harbor/Windows/net8.0/HomeAndHarbor$Target.dll"))
+if (!$BaseOnly) {
+    $dll = Join-Path $Game "DLC/Home & Harbor/Windows/net8.0/HomeAndHarbor$Target.dll"
+    if (!(Test-Path -LiteralPath $dll -PathType Leaf)) {
+        throw "Home & Harbor $Target assembly missing. Install the DLC for the full check. -BaseOnly checks the base game and TSM only."
+    }
+    $dlc = [Reflection.Assembly]::LoadFrom($dll)
+}
 $pack = Join-Path $PSScriptRoot '../package'
 $manifest = [Xml.Linq.XElement]::Load((Join-Path $pack 'filelist.xml'))
 $items = [Xml.Linq.XElement]::Load((Join-Path $pack 'Items.xml'))
+if ($base.GetName().Version.ToString() -ne $manifest.Attribute('gameversion').Value) {
+    throw 'Game version differs from the package'
+}
+Write-Output "$Target $($base.GetName().Version), TSM $($approval.tsm), add-on $($manifest.Attribute('modversion').Value)"
 $depType = $base.GetType('Barotrauma.ContentPackage+Dependency', $true)
 $condType = $base.GetType('Barotrauma.ContentPackage+FileConditional', $true)
 $flags = [Reflection.BindingFlags]'Public,NonPublic,Instance'
@@ -44,6 +77,7 @@ $itemFiles = @($package.AllFiles | Where-Object { $_.GetType().Name -eq 'ItemFil
 if ($itemFiles.Count -ne 2) { throw 'Expected two item files' }
 $roomItems = [Xml.Linq.XElement]::Load((Join-Path $pack 'Map/RoomItems.xml'))
 $itemType = $base.GetType('Barotrauma.ItemPrefab', $true)
+$equipment = @{}
 foreach ($itemFile in $itemFiles) {
     $definitions = [Xml.Linq.XElement]::Load($itemFile.Path.Value)
     foreach ($item in $definitions.Elements()) {
@@ -51,11 +85,96 @@ foreach ($itemFile in $itemFiles) {
         $prefab = $itemType.GetConstructors($flags)[0].Invoke(@($xml, $itemFile.psobject.BaseObject))
         if ([string]$prefab.Identifier -ne $item.Attribute('identifier').Value) { throw 'Wrong item ID' }
         $itemType::Prefabs.Add($prefab, $false)
+        $equipment.Add([string]$prefab.Identifier, $prefab)
     }
 }
 $itemFile = $itemFiles | Where-Object { [IO.Path]::GetFileName($_.Path.Value) -eq 'Items.xml' }
+
+# These checks only need the base game's own package, text and item types.
+foreach ($text in $package.AllFiles | Where-Object { $_.GetType().Name -eq 'TextFile' }) {
+    $text.LoadFile()
+}
+$texts = $base.GetType('Barotrauma.TextManager',$true)
+$languages = @($texts::AvailableLanguages | ForEach-Object { [string]$_ })
+if ('English' -notin $languages -or 'Simplified Chinese' -notin $languages -or
+    !$texts::Get('tsmhh_industry').Value) { throw 'Missing research tab localization' }
+$slot = $equipment['tsmhh_room_slot'].SwappableItem
+if ($slot.CanBeBought -or [string]$slot.SwapIdentifier -ne 'tsmhh_room_swap') { throw 'Invalid slot' }
+foreach ($key in $stations.Keys) {
+    $bench = $equipment[$key + '_bench']
+    $insert = $equipment[$key + '_insert']
+    $swap = $insert.SwappableItem
+    if (!$bench.Name.Value -or !$insert.Name.Value -or !$swap.CanBeBought -or
+        $swap.BasePrice -ne $stations[$key].cost -or $swap.SwapIdentifier -ne $slot.SwapIdentifier -or
+        $swap.SwapOrigin -ne $slot.SwapOrigin -or [string]$swap.ReplacementOnUninstall -ne 'tsmhh_room_slot' -or
+        'Player' -notin @($swap.BlockedSubmarineTypes | ForEach-Object { [string]$_ })) {
+        throw "Invalid native station pair: $key"
+    }
+}
+Write-Output "$Target $($equipment.Count) add-on prefabs, two languages and $($stations.Count) station pairs OK"
+
+# Resolve the actual parent before registering a variant. Check the effective recipe,
+# not just the presence of a Fabricate element in the original XML.
+$ext = $packageCtor.Invoke(@($tsmXml, [string]$otherfile))
+if ($ext.FatalLoadErrors.Count) { throw 'TSM package failed to load' }
+$sources = @{}
+foreach ($f in $ext.AllFiles) {
+    if ($f.GetType().Name -ne 'ItemFile') { continue }
+    foreach ($e in ([Xml.Linq.XElement]::Load($f.Path.Value)).Elements()) {
+        $key = $e.Attribute('identifier').Value
+        if ($key -and ($products.Contains($key) -or $approval.parents.Contains($key) -or $key -eq 'tsm_metalcrate')) {
+            $sources.Add($key, @($f, $e))
+        }
+    }
+}
+$added = @{}
+function Add-TestProduct([string]$key) {
+    if ($added[$key] -eq 'loading') { throw "Cyclic TSM variant $key" }
+    if ($added[$key]) { return }
+    if (!$sources.ContainsKey($key)) { throw "Missing TSM reference $key" }
+    $added[$key] = 'loading'
+    $sourceFile, $el = $sources[$key]
+    $parent = $el.Attribute('variantof').Value
+    if ($parent) {
+        if (!$approval.parents.Contains($parent)) { throw "Unknown TSM parent for $key" }
+        Add-TestProduct $parent
+    }
+    $x = $contentCtor.Invoke(@($ext, $el.psobject.BaseObject))
+    $p = $itemType.GetConstructors($flags)[0].Invoke(@($x, $sourceFile.psobject.BaseObject))
+    $itemType::Prefabs.Add($p, $false)
+    if ([string]$p.Identifier -ne $key -or ($parent -and [string]$p.ParentPrefab.Identifier -ne $parent)) {
+        throw "TSM parent resolution failed for $key"
+    }
+    $added[$key] = $p
+}
+foreach ($key in @($products.Keys) + 'tsm_metalcrate') { Add-TestProduct $key }
+$verified = @{}
+foreach ($node in $items.Descendants('ConvertItem')) {
+    if ($node.Attribute('resource').Value -ne 'workstation_goods') { continue }
+    $id = $node.Element('ProducedItem').Attribute('item').Value
+    $station = 'tsmhh_' + $products[$id].line
+    if (!$products.Contains($id) -or $node.Parent.Parent.Parent.Attribute('identifier').Value -ne ($station + '_bench') -or
+        [int]$node.Element('ConsumedItem').Attribute('amount').Value -ne $stations[$station].products[$id]) {
+        throw "Unexpected product or lot cost: $id"
+    }
+    $product = $added[$id]
+    $standard = @($product.FabricationRecipes.Values | Where-Object {
+        $machines = @($_.SuitableFabricatorIdentifiers | ForEach-Object { [string]$_ })
+        ('fabricator' -in $machines -or 'tsm_fabricator' -in $machines) -and
+            !$_.RequiresRecipe -and !$_.HideForNonTraitors -and $_.FabricationLimitMax -lt 0
+    })
+    if ($product.HideInMenus -or !$standard.Count) { throw "Review TSM acquisition restrictions: $id" }
+    $verified.Add($id, $station)
+}
+if ($verified.Count -ne $products.Count) { throw 'Incomplete TSM product coverage' }
+Write-Output "$Target $($verified.Count) approved native TSM products with ordinary recipes and cargo crate reference OK"
+if ($BaseOnly) {
+    Write-Output "$Target BASE ONLY. No Home & Harbor classes, campaign or multiplayer tested."
+    return
+}
+
 $categoryCtor = $dlc.GetType('HomeAndHarbor.ItemCatalog+CatalogCategory', $true).GetConstructors($flags)[0]
-$entries = 0
+$entries = @{}
 foreach ($group in $items.Descendants('Category')) {
     $xml = $contentCtor.Invoke(@($package, $group.psobject.BaseObject))
     $category = $categoryCtor.Invoke(@($null, $xml))
@@ -73,11 +192,13 @@ foreach ($group in $items.Descendants('Category')) {
             $type.GetField('cost', $flags).GetValue($entry) -ne [int]$want.Attribute('cost').Value -or
             ($materials.Amount -join ',') -ne (($want.Elements('ResourceCost') |
                 ForEach-Object { $_.Attribute('amount').Value }) -join ',')) { throw 'Catalog mismatch' }
-        $entries++
+        $entries.Add([string]$entry.ItemToPlace.Identifier, [string]$gate)
     }
 }
-if ($entries -ne 5) { throw 'Incorrect station count' }
-Write-Output "$Target package, prefabs and $entries catalog entries OK"
+if ($entries.Count -ne ($stations.Count + 1) -or $entries['tsmhh_packingbench'] -ne 'engineering') {
+    throw 'Incorrect station count or packing bench gate'
+}
+Write-Output "$Target package, prefabs and $($entries.Count) catalog entries OK"
 function Read-HarborPrefab([string]$typeName, [Xml.Linq.XElement]$element) {
     $content = $contentCtor.Invoke(@($null, $element.psobject.BaseObject))
     $ctor = $dlc.GetType("HomeAndHarbor.$typeName", $true).GetConstructors($flags)[0]
@@ -96,15 +217,19 @@ foreach ($folder in @((Join-Path $Game 'DLC/Home & Harbor/Content/Research'), $p
         if ($folder -eq $pack -and !$tree.Belongs($tech)) { throw "Technology outside its own tree: $($tech.Identifier)" }
         $techType::Prefabs.Add($tech, $false)
         if ($folder -eq $pack) {
+            $key = [string]$tech.Identifier
+            $line = $stations[$key]
+            $required = @($line.needs | ForEach-Object { 'tsmhh_' + $_ })
             $tier = $tree.Tiers | Where-Object Identifier -eq $tech.Tier
-            if ($tier.GetRow($tech) -ne [int]$element.Attribute('row').Value -or
-                $tech.Cost -ne [int]$element.Attribute('cost').Value -or
-                $tech.UnlockedByDefault -or $tech.UnlockTexts.Length -ne 1) { throw 'Invalid TSM tech' }
-            $pre = $element.Element('Prerequisite')
-            if ($null -ne $pre) {
+            if (!$line -or $entries[$key + '_bench'] -ne $key -or
+                [string]$tech.Tier -ne $line.tier -or $tier.GetRow($tech) -ne $line.row -or
+                $element.Attribute('category').Value -ne ('tsmhh_' + $line.category) -or
+                $tech.Cost -ne $line.points -or $tech.UnlockedByDefault -or
+                $tech.UnlockTexts.Length -ne 1) { throw "Invalid TSM tech: $key" }
+            if ($required.Count) {
                 if ($tech.Prerequisites.Length -ne 1 -or [string]$tech.Prerequisites[0].Comparison -ne 'And' -or
-                    ($tech.Prerequisites[0].Identifiers -join ',') -ne $pre.Attribute('identifiers').Value) {
-                    throw 'Prerequisites changed'
+                    ($tech.Prerequisites[0].Identifiers -join ',') -ne ($required -join ',')) {
+                    throw "Prerequisites changed: $key"
                 }
             } elseif ($tech.Prerequisites.Length -ne 0) { throw 'Unexpected prerequisite' }
         }
@@ -113,7 +238,7 @@ foreach ($folder in @((Join-Path $Game 'DLC/Home & Harbor/Content/Research'), $p
 foreach ($tree in $trees) {
     $members = @($techType::Prefabs | Where-Object { $tree.Belongs($_) })
     $isTSM = [string]$tree.Identifier -eq 'tsmhh_industry'
-    if ($isTSM -and $members.Count -ne 4) { throw 'Incomplete TSM tech tree' }
+    if ($isTSM -and $members.Count -ne $stations.Count) { throw 'Incomplete TSM tech tree' }
     foreach ($member in $members) {
         if (([string]$member.Identifier).StartsWith('tsmhh_') -ne $isTSM) { throw 'Tech tree crossover' }
     }
@@ -126,9 +251,6 @@ foreach ($tree in $trees) {
     Write-Output "$Target $($tree.Identifier) $($members.Count) nodes OK"
 }
 # Exercise DLC module discovery with the real content path and localized text.
-foreach ($text in $package.AllFiles | Where-Object { $_.GetType().Name -eq 'TextFile' }) {
-    $text.LoadFile()
-}
 $moduleFile = $package.AllFiles | Where-Object { [IO.Path]::GetFileName($_.Path.Value) -eq 'Modules.xml' }
 $moduleNode = ([Xml.Linq.XElement]::Load($moduleFile.Path.Value)).FirstNode
 $moduleXml = $contentCtor.Invoke(@($package, $moduleNode.psobject.BaseObject))
@@ -147,22 +269,20 @@ if (!$room.Sold -or !$room.OverrideName.Value -or !$room.OverrideDescription.Val
 $bay = @($room.SwappableItems)[0].SwappableItem
 if ($bay.CanBeBought -or [string]$bay.SwapIdentifier -ne 'tsmhh_room_swap') { throw 'Invalid bay' }
 $mappings = [Xml.Linq.XElement]::Load((Join-Path $pack 'Map/SwappableInfos.xml'))
-$checked = 0
+$checked = @{}
 foreach ($mapping in $mappings.Elements()) {
     $swap = Read-HarborPrefab OutpostSwappableInfoPrefab $mapping
     $key = [string]$swap.Identifier
-    $insert = ($itemType::Prefabs | Where-Object { [string]$_.Identifier -eq $key }).SwappableItem
+    $insert = $equipment[$key].SwappableItem
     $techId = [string]$swap.RequiredTechnology
-    $cost = ($items.Descendants('CatalogItem') | Where-Object {
-        $_.Attribute('identifier').Value -eq ($techId + '_bench')
-    }).Attribute('cost').Value
-    if ($key -ne ($techId + '_insert') -or !$insert.CanBeBought -or $insert.BasePrice -ne [int]$cost -or
-        $insert.SwapIdentifier -ne $bay.SwapIdentifier -or $insert.SwapOrigin -ne $bay.SwapOrigin -or
-        [string]$insert.ReplacementOnUninstall -ne 'tsmhh_room_slot') { throw "Invalid insert: $key" }
-    $checked++
+    if (!$stations.ContainsKey($techId) -or $key -ne ($techId + '_insert') -or
+        $insert.SwapIdentifier -ne $bay.SwapIdentifier -or $insert.SwapOrigin -ne $bay.SwapOrigin) {
+        throw "Invalid insert: $key"
+    }
+    $checked.Add($techId, $key)
 }
-if ($checked -ne 4) { throw 'Missing room upgrades' }
-Write-Output "$Target manufacturing room, 2 doors, 2 fixed stations, 1 bay and $checked upgrades OK"
+if ($checked.Count -ne $stations.Count) { throw 'Missing room upgrades' }
+Write-Output "$Target manufacturing room, 2 doors, 2 fixed stations, 1 bay and $($checked.Count) upgrades OK"
 
 # The campaign-specific completion callback needs a live session. Stop one point short.
 $researchType = $dlc.GetType('HomeAndHarbor.Research',$true)
@@ -183,11 +303,13 @@ Write-Output "$Target partial research round trips OK"
 $conversion = $dlc.GetType('HomeAndHarbor.ResourceGenerator+ConvertedItem', $true)
 $read = $conversion.GetMethod('FromXml', [Reflection.BindingFlags]'Static,Public,NonPublic')
 $hashes = [Collections.Generic.HashSet[uint32]]::new()
+$catalogRecipes = @{}
 foreach ($node in $items.Descendants('ConvertItem')) {
     $bench = $node.Parent.Parent.Parent.Attribute('identifier').Value
     $recipe = $read.Invoke($null, @($node.psobject.BaseObject, $bench))
     if (!$hashes.Add($recipe.GetHash())) { throw 'Duplicate conversion hash' }
     $expected = $node.Element('ProducedItem').Attribute('item').Value
+    $catalogRecipes.Add($expected, $recipe)
     $inputs = @($node.Elements('ConsumedItem'))
     if ($recipe.EnabledByDefault -or [string]$recipe.ResourceIdentifier -ne $node.Attribute('resource').Value -or
         [string]$recipe.OutputResource -ne 'workstation_goods' -or $recipe.ProducedItems.Length -ne 1 -or
@@ -203,47 +325,25 @@ foreach ($node in $items.Descendants('ConvertItem')) {
             [string]$cap.Op -ne 'Equals' -or $cap.Comparison -ne 0) { throw "Missing stock limit at $bench" }
     }
 }
+if ($hashes.Count -ne ($products.Count + 2)) { throw 'Incomplete native conversions' }
 Write-Output "$Target $($hashes.Count) unique native conversions OK"
 
 # The same project must have the same native identity in the room and the catalog.
 $roomHashes = [Collections.Generic.HashSet[uint32]]::new()
+$roomRecipes = @{}
 foreach ($n in $roomItems.Descendants('ConvertItem')) {
     $r = $read.Invoke($null, @($n.psobject.BaseObject, $n.Parent.Parent.Parent.Attribute('identifier').Value))
+    $id = [string]$r.ProducedItems[0].Item
     if (!$roomHashes.Add($r.GetHash()) -or !$hashes.Contains($r.GetHash()) -or $r.EnabledByDefault -or
-        [string]$r.ProducedItems[0].Item -eq 'tsm_metalcrate') { throw 'Unexpected room conversion' }
+        $id -eq 'tsm_metalcrate' -or $catalogRecipes[$id].GetHash() -ne $r.GetHash()) {
+        throw "Unexpected room conversion: $id"
+    }
+    $roomRecipes.Add($id, $r)
 }
-if ($roomHashes.Count -ne 12) { throw 'Missing room project' }
-Write-Output "$Target 12 matching room conversions OK"
+if ($roomHashes.Count -ne ($products.Count + 1)) { throw 'Missing room project' }
+Write-Output "$Target $($roomHashes.Count) matching room conversions OK"
 
 # This harness calls individual ledger operations. No world tick, live inventory or save file.
-if (!$Tsm) { $Tsm = Join-Path $Game 'LocalMods/T.S.M MISSIONS-问君此去几时还' }
-$otherfile = Join-Path $Tsm 'filelist.xml'
-$ext = $packageCtor.Invoke(@([Xml.Linq.XDocument]::Load($otherfile), [string]$otherfile))
-$wanted = @($items.Descendants('ProducedItem') | ForEach-Object { $_.Attribute('item').Value } | Where-Object { $_ -like 'tsm_*' })
-$sources = @{}
-foreach ($f in $ext.AllFiles) {
-    if ($f.GetType().Name -ne 'ItemFile') { continue }
-    foreach ($e in ([Xml.Linq.XElement]::Load($f.Path.Value)).Elements()) {
-        $key = $e.Attribute('identifier').Value
-        if ($key) { $sources[$key] = @($f, $e) }
-    }
-}
-# Load the original parent before any TSM variant. An isolated child is not a usable prefab.
-$added = @{}
-function Add-TestProduct([string]$key) {
-    if ($added[$key] -eq 'loading') { throw 'Cyclic variant' }
-    if ($added[$key]) { return }
-    if (!$sources.ContainsKey($key)) { throw 'Missing TSM reference' }
-    $added[$key] = 'loading'
-    $sourceFile, $el = $sources[$key]
-    $parent = $el.Attribute('variantof').Value
-    if ($parent) { Add-TestProduct $parent }
-    $x = $contentCtor.Invoke(@($ext, $el.psobject.BaseObject))
-    $p = $itemType.GetConstructors($flags)[0].Invoke(@($x, $sourceFile.psobject.BaseObject))
-    $itemType::Prefabs.Add($p, $false)
-    $added[$key] = 'ready'
-}
-foreach ($key in $wanted) { Add-TestProduct $key }
 $resourceFile = Join-Path $Game 'DLC/Home & Harbor/Content/Economy/Resources.xml'
 $goods = [Xml.Linq.XElement]::Load($resourceFile).Elements('ItemResource') | Where-Object { $_.Attribute('identifier').Value -eq 'workstation_goods' }
 $resource = Read-HarborPrefab ResourcePrefab $goods
@@ -263,10 +363,7 @@ foreach ($allow in $mining.Elements('Allow')) { $fixture.Add([Xml.Linq.XElement]
 $oreResource = Read-HarborPrefab ResourcePrefab $fixture
 $ctor = $ledgerType.GetConstructors($flags)[0]
 $ore = $ctor.Invoke(@($oreResource.psobject.BaseObject, $rm, $null))
-$prepNode = $items.Descendants('ConvertItem') | Where-Object {
-    $_.Element('ProducedItem').Attribute('item').Value -eq 'tsmhh_supplylot'
-}
-$prep = $read.Invoke($null,@($prepNode.psobject.BaseObject, 'tsmhh_packingbench'))
+$prep = $catalogRecipes['tsmhh_supplylot']
 $steel, $plastic = $prep.ConsumedItems[0].Item, $prep.ConsumedItems[1].Item
 $lot = $prep.ProducedItems[0].Item
 $ore.Modify($steel, [single]2)
@@ -275,9 +372,8 @@ $ore.Modify($plastic, [single]1)
 if (!$prep.TryConsumeItems($ore, 0, $false) -or $prep.TryConsumeItems($ore, 0, $false) -or
     $ore.CountItems($steel) -ne 0 -or $ore.CountItems($plastic) -ne 0) { throw 'Supply debit mismatch' }
 $tested = 0
-foreach ($node in $items.Descendants('ConvertItem')) {
-    if ($node.Attribute('resource').Value -ne 'workstation_goods') { continue }
-    $recipe = $read.Invoke($null, @($node.psobject.BaseObject, $node.Parent.Parent.Parent.Attribute('identifier').Value))
+foreach ($productId in $products.Keys) {
+    $recipe = $catalogRecipes[$productId]
     $goods = $ctor.Invoke(@($resource.psobject.BaseObject, $rm, $null))
     $id = $recipe.ProducedItems[0].Item
     $price = [int]$recipe.ConsumedItems[0].Amount
@@ -297,8 +393,51 @@ foreach ($node in $items.Descendants('ConvertItem')) {
     if (!$recipe.MeetsRequirement($restored) -or $restored.CountItems($id) -ne 0) { throw 'Restock failed' }
     $tested++
 }
-if ($tested -ne $wanted.Count - 1) { throw 'Coverage mismatch' }
+if ($tested -ne $products.Count) { throw 'Coverage mismatch' }
 Write-Output "$Target $tested isolated stock tests OK (debit, cap, XML round trip, restock)"
+
+# HH-04 / HH-09 / HH-12. Both stations can afford their own last batch,
+# but not both batches. Exercise both serial orders, including a reload
+# between debits. Independent ledgers stand in for sites, not live outposts.
+$managerCtor = $rm.GetType().GetConstructors($flags)[0]
+$secondManager = $managerCtor.Invoke(@($null,$null,[Xml.Linq.XElement]::Parse("<Resources/>")))
+$contests = 0
+for ($i = 0; $i -lt $lines.Count; $i++) {
+    $catalogId = @($lines[$i].products.Keys)[0]
+    $roomId = @($lines[($i + 1) % $lines.Count].products.Keys)[0]
+    $pair = @($catalogRecipes[$catalogId], $roomRecipes[$roomId])
+    foreach ($order in 0,1) {
+        $winner = $pair[$order]
+        $loser = $pair[1 - $order]
+        $cost = [int]$winner.ConsumedItems[0].Amount
+        $budget = [Math]::Max($cost, [int]$loser.ConsumedItems[0].Amount)
+        $local = $ctor.Invoke(@($resource.psobject.BaseObject, $rm, $null))
+        $other = $ctor.Invoke(@($resource.psobject.BaseObject, $secondManager, $null))
+        $local.Modify($lot, [single]$budget)
+        $other.Modify($lot, [single]$budget)
+        foreach ($candidate in $pair) {
+            if (!$candidate.MeetsRequirement($local) -or !$candidate.TryConsumeItems($local, 0, $true) -or
+                $local.CountItems($lot) -ne $budget) { throw 'Competing project failed preview' }
+        }
+        if (!$winner.TryConsumeItems($local, 0, $false)) { throw 'Missing winning batch' }
+        $output = $winner.ProducedItems[0].Item
+        $local.Modify($output, [single]1)
+        $restored = $ctor.Invoke(@($resource.psobject.BaseObject, $rm, $local.Save()))
+        foreach ($ledger in $local, $restored) {
+            if ($winner.MeetsRequirement($ledger) -or !$loser.MeetsRequirement($ledger) -or
+                $loser.TryConsumeItems($ledger, 0, $false) -or
+                $ledger.CountItems($lot) -ne ($budget - $cost) -or $ledger.CountItems($output) -ne 1 -or
+                $ledger.CountItems($loser.ProducedItems[0].Item) -ne 0) {
+                throw "Last batch not conserved: $catalogId / $roomId"
+            }
+        }
+        if ($other.CountItems($lot) -ne $budget -or $other.CountItems($output) -ne 0) {
+            throw 'Other isolated ledger affected'
+        }
+        $contests++
+    }
+}
+Write-Output "$Target $contests serial last-batch checks OK (room/catalog, two ledgers, XML reload)"
 
 # Compare operator behavior with an isolated copy of one item requirement.
 $sampleNode = $items.Descendants('ConvertItem') | Where-Object { $_.Element('Requirement') } | Select-Object -First 1

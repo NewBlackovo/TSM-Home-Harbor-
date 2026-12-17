@@ -32,11 +32,40 @@ def signature(node):
     return hashlib.sha256(data).hexdigest()
 
 
+def attributes(node):
+    return {k.lower(): v.lower() for k, v in node.attrib.items()}
+
+
+def check_source(item, key):
+    attrs = attributes(item)
+    require(attrs.get("hideinmenus") != "true", f"Hidden product: {key}")
+    for node in item.iter():
+        fields = attributes(node)
+        require("reputation" not in node.tag.lower() and
+                not any("reputation" in name for name in fields) and
+                float(fields.get("minleveldifficulty", "0")) <= 0,
+                f"Progression restriction requires review: {key}")
+
+
+def check_talents(tsm, manifest, products):
+    for registration in manifest.iter():
+        if registration.tag.lower() != "talents":
+            continue
+        path = registration.get("file", "")
+        require(path.startswith("%ModDir%/"), "Unsupported talent path")
+        for entry in ET.parse(tsm / path[len("%ModDir%/"):]).iter():
+            if entry.tag.lower() == "addedrecipe":
+                key = attributes(entry).get("itemidentifier")
+                require(key and key not in products, f"Talent recipe requires review: {key}")
+
+
 def audit_products(tsm, manifest):
     approval = load(ROOT, "approved")
     require(manifest.get("modversion") == approval["tsm"], "Review new TSM version before building")
     products = approval["products"]
-    seen = {}
+    parents = approval["parents"]
+    check_talents(tsm, manifest, set(products) | set(parents))
+    seen, used_parents = {}, set()
     paths = {n.get("file") for n in manifest if n.tag.lower() == "item"}
     for path in sorted(paths):
         require(path.startswith("%ModDir%/"), "Unsupported source path")
@@ -46,21 +75,29 @@ def audit_products(tsm, manifest):
             key = attrs.get("identifier", item.tag.lower())
             tags = {s.strip() for s in attrs.get("tags", "").split(",")}
             require(not (tags - {key}) & products.keys(), "TSM tag collides with an approved ID")
-            if key not in products:
+            if key not in products and key not in parents:
                 continue
-            require(key not in seen and attrs.get("hideinmenus") != "true", "Duplicate or hidden product")
-            rules = [{k.lower(): v.lower() for k, v in f.attrib.items()} for f in item
-                     if f.tag.lower() == "fabricate"]
-            require(any(r.get("requiresrecipe", "false") == "false" and
-                        set(r.get("suitablefabricators", "").split(",")) & {"fabricator", "tsm_fabricator"}
-                        for r in rules), "Missing standard acquisition route")
-            require(not any("reputation" in c.tag.lower() or
-                            float(c.get("minleveldifficulty", "0")) > 0 for c in item.iter()),
-                    "Progression restriction requires review")
-            require(signature(item) == products[key]["signature"], "TSM definition changed. Re-audit required")
-            seen[key] = products[key]["line"]
-    require(set(seen) == set(products), "Missing TSM output definitions")
-    print(f"TSM audit: {len(paths)} registered item files, {len(seen)} approved products")
+            require(key not in seen, f"Duplicate definition: {key}")
+            check_source(item, key)
+            expected = products[key]["signature"] if key in products else parents[key]
+            require(signature(item) == expected, f"TSM definition changed. Re-audit {key}")
+            seen[key] = attrs.get("variantof")
+            if key in products:
+                rules = [attributes(f) for f in item if f.tag.lower() == "fabricate"]
+                require(any(r.get("requiresrecipe", "false") == "false" and
+                            set(r.get("suitablefabricators", "").split(",")) & {"fabricator", "tsm_fabricator"}
+                            for r in rules), f"Missing standard acquisition route: {key}")
+    require(set(seen) == set(products) | set(parents), "Missing TSM output or parent definitions")
+    for key in products:
+        chain = {key}
+        parent = seen[key]
+        while parent:
+            require(parent in parents and parent not in chain, f"Unaudited or cyclic parent: {key}")
+            used_parents.add(parent)
+            chain.add(parent)
+            parent = seen[parent]
+    require(used_parents == set(parents), "Unused parent signatures")
+    print(f"TSM audit: {len(paths)} registered item files, {len(products)} products, {len(parents)} parents")
 
 
 def audit_room(game, pack, packages):
@@ -87,20 +124,38 @@ def audit_room(game, pack, packages):
     print("Room structure, equipment, construction and production references OK")
 
 
-def check(game, tsm):
+def reference_files(content):
+    """Enumerate only local XML for reference checks, without asserting registration."""
+    refs = ET.Element("Reference")
+    for subdir, tag in (("Items", "Item"), ("Structures", "Structure")):
+        for path in sorted((content / subdir).rglob("*.xml")):
+            ET.SubElement(refs, tag, file="%ModDir%/" + path.relative_to(content).as_posix())
+    return refs
+
+
+def check(game, tsm, reference_content=None):
     pack = ROOT / "package"
     validate(pack)
     dlc = game / "DLC/Home & Harbor"
-    content = dlc / "Content"
+    content = reference_content if reference_content else dlc / "Content"
     vanilla = ET.parse(game / "Content/ContentPackages/Vanilla.xml").getroot()
-    harbor = ET.parse(dlc / "filelist.xml").getroot()
     missions = ET.parse(tsm / "filelist.xml").getroot()
     manifest = ET.parse(pack / "filelist.xml").getroot()
     require(vanilla.get("gameversion") == manifest.get("gameversion"), "Game version changed")
-    require(harbor.get("steamappid") == manifest[1].get("SteamAppIds"), "DLC mismatch")
+    if reference_content:
+        print("REFERENCE XML ONLY. DLC installation, registration and runtime are unverified.")
+        dlc, harbor = content, reference_files(content)
+    else:
+        require((dlc / "filelist.xml").is_file(),
+                "Home & Harbor is not installed. For XML-only analysis pass --reference-content PATH.")
+        harbor = ET.parse(dlc / "filelist.xml").getroot()
+        require(harbor.get("steamappid") == manifest[1].get("SteamAppIds"), "DLC mismatch")
+        for target in ("Client", "Server"):
+            require((dlc / "Windows/net8.0" / f"HomeAndHarbor{target}.dll").is_file(),
+                    f"Missing Windows DLC {target} assembly")
     require(missions.get("steamworkshopid") == manifest[0].get("ids") and
             missions.get("name") == manifest[0].get("names"), "TSM mismatch")
-    print("Game", vanilla.get("gameversion"), "DLC", harbor.get("modversion"),
+    print("Game", vanilla.get("gameversion"), "DLC", harbor.get("modversion", "reference-only"),
           "TSM", missions.get("modversion"))
     audit_products(tsm, missions)
     audit_room(game, pack, [(game, vanilla), (dlc, harbor), (tsm, missions), (pack, manifest)])
@@ -129,10 +184,12 @@ def check(game, tsm):
             gen.find("ProducedResource").get("identifier") == "researchpoints", "Check research source")
     catalog = ET.parse(content / "Items/Tools/catalogs.xml").getroot()
     find(catalog, "Item", "blueprint")
-    find(find(catalog, "Item", "devicecatalog").find("ItemCatalog"), "Category", "security")
-    find(find(catalog, "Item", "devicecatalog").find("ItemCatalog"), "Category", "devicesmaintenance")
+    device = find(catalog, "Item", "devicecatalog").find("ItemCatalog")
+    for group in ET.parse(pack / "Items.xml").findall(".//ItemCatalog/Category"):
+        find(device, "Category", group.get("identifier"))
     resources = ET.parse(content / "Economy/Resources.xml").getroot()
-    find(resources, "ItemResource", "workstation_goods")
+    goods = find(resources, "ItemResource", "workstation_goods")
+    require(goods.get("itemratio") == "1", "Recheck workstation inventory ratio")
     mining = find(resources, "ItemResource", "goods_mining")
     tags = {n.get("item") for n in mining.findall("Allow")}
     materials = ET.parse(game / "Content/Items/Materials/materials.xml").getroot()
@@ -156,5 +213,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("game", type=Path)
     parser.add_argument("tsm", type=Path)
+    parser.add_argument("--reference-content", type=Path,
+                        help="Check DLC XML references only, without verifying a real installation")
     args = parser.parse_args()
-    check(args.game, args.tsm)
+    check(args.game, args.tsm, args.reference_content)

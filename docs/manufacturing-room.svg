@@ -16,7 +16,7 @@
   <rect width="1240" height="530" rx="20" fill="#102432"/>
   <text x="55" y="60" font-size="30" font-weight="700">军事制造间</text>
   <text x="256" y="59" font-size="17" fill="#95bbb8">TSM  /  HOME &amp; HARBOR</text>
-  <text x="1180" y="59" text-anchor="end" class="small">0.3.0　·　功能示意　/　舱内 1089 × 208</text>
+  <text x="1180" y="59" text-anchor="end" class="small">0.3.1　·　功能示意　/　舱内 1089 × 208</text>
   <rect x="52" y="160" width="1139" height="304" rx="8" fill="#283f4f"/>
   <rect x="76" y="208" width="1089" height="208" fill="#102432" stroke="#72929e" stroke-width="2"/>
   <rect x="76" y="208" width="1089" height="208" fill="url(#grid)"/>
@@ -60,20 +60,20 @@
     </g>
     <text x="107" y="191" class="small">左门 80</text><text x="1122" y="191" class="small">右门 79</text>
   </g>
-  <path d="M76 303L135 303 203 329 269 360 357 368 470 368 585 368 699 368 826 368 942 368 1056 368 1165 303" fill="none" stroke="#e5eeb1" stroke-width="2" stroke-dasharray="7 5"/>
+  <path d="M84 311 L143 311 L211 337 L277 368 L365 376 L478 376 L593 376 L707 376 L834 376 L950 376 L1064 376 L1157 311" fill="none" stroke="#e5eeb1" stroke-width="2" stroke-dasharray="7 5"/>
   <g fill="#e5eeb1">
-    <circle cx="76" cy="303" r="4"/>
-    <circle cx="135" cy="303" r="4"/>
-    <circle cx="203" cy="329" r="4"/>
-    <circle cx="269" cy="360" r="4"/>
-    <circle cx="357" cy="368" r="4"/>
-    <circle cx="470" cy="368" r="4"/>
-    <circle cx="585" cy="368" r="4"/>
-    <circle cx="699" cy="368" r="4"/>
-    <circle cx="826" cy="368" r="4"/>
-    <circle cx="942" cy="368" r="4"/>
-    <circle cx="1056" cy="368" r="4"/>
-    <circle cx="1165" cy="303" r="4"/>
+    <circle cx="84" cy="311" r="4"/>
+    <circle cx="143" cy="311" r="4"/>
+    <circle cx="211" cy="337" r="4"/>
+    <circle cx="277" cy="368" r="4"/>
+    <circle cx="365" cy="376" r="4"/>
+    <circle cx="478" cy="376" r="4"/>
+    <circle cx="593" cy="376" r="4"/>
+    <circle cx="707" cy="376" r="4"/>
+    <circle cx="834" cy="376" r="4"/>
+    <circle cx="950" cy="376" r="4"/>
+    <circle cx="1064" cy="376" r="4"/>
+    <circle cx="1157" cy="311" r="4"/>
   </g>
   <path d="M56 496H116" fill="none" stroke="#e5eeb1" stroke-width="2" stroke-dasharray="7 5"/>
   <text x="130" y="502" class="small">12 个寻路点的配置连线，实际通行待测</text>

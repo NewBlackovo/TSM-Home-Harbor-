@@ -1,5 +1,8 @@
 {
-  "tsm": "1.1.340",
+  "tsm": "1.1.341",
+  "parents": {
+    "lm_fast_helmet": "8d23b3ee3d059d5172733e60c09556e3a42bbb6434e2bfa9b8423d74f16efd15"
+  },
   "products": {
     "tsm_old_uniform": {
       "line": "outfit",

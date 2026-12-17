@@ -1,5 +1,9 @@
 # 验证计划
 
+## 分开记录依赖证据
+
+无完整 DLC 时，在下方两条原生命令末尾分别添加 `-BaseOnly`，检查本体和 TSM 物件。持有合法参考数据时，可在安装核对命令末尾追加 `--reference-content <DLC的Content目录>`，只核对 XML。两种结果均不得计入完整 DLC、战役和联机。
+
 ## 可重复的本地检查
 
 先运行[首页](../README.md)的单元测试与构建命令。将以下 PowerShell 变量换成合法安装路径。第二个参数为 TSM 中含 filelist.xml 的目录。原生测试使用 Windows 与 PowerShell 7，客户端与专服分别起一个进程。

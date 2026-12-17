@@ -34,6 +34,7 @@ def check_layout(room, prefabs):
     require(hull.get("rect") == "-745,120,1089,208" and hull.get("water") == "0"
             and hull.get("Oxygen") == "226512", "Unsafe hull")
     for n in room.findall("Item"):
+        require("name" in n.attrib, "Missing native item name attribute")
         x, y, w, h = map(int, n.get("rect").split(","))
         require(-769 <= x < x+w <= 370 and -136 <= y-h < y <= 168, "Item outside room")
         for container in n.findall("ItemContainer"):
@@ -70,7 +71,10 @@ def check_layout(room, prefabs):
         x, y = int(point.get("x")), int(point.get("y"))
         neighbors = {p.get("ID") for p in points[max(0, i-1):i+2] if p is not point}
         links = {v for k, v in point.attrib.items() if k.startswith("linkedto")}
-        require(-745 <= x <= 344 and -88 <= y <= 120 and point.get("spawn") == "Path"
+        # Keep the full 16 x 16 waypoint inside the hull, with end centers in the door gaps.
+        require(-745 <= x <= 344 - 16 and -88 + 16 <= y <= 120
+                and (i != 0 or x + 8 < -733) and (i != 11 or x + 8 > 332)
+                and point.get("spawn") == "Path"
                 and links == neighbors and point.get("gap") == {0: "80", 11: "79"}.get(i),
                 "Broken path between doors")
     wires = {i for i, n in parts.items() if n.find("Wire") is not None}
@@ -96,7 +100,7 @@ def validate_room(package, roots, techs):
     prefabs = {n.get("identifier"): n for n in roots["Map/RoomItems.xml"]}
     expected = {key + "_insert": key for key in techs}
     swaps = roots["Map/SwappableInfos.xml"]
-    require(len(swaps) == 4 and {n.get("SwappableItem"): n.get("RequiredTechnology") for n in swaps} == expected
+    require(len(swaps) == len(expected) and {n.get("SwappableItem"): n.get("RequiredTechnology") for n in swaps} == expected
             and set(prefabs) == {RECEIVER, DESK, SLOT, *expected}, "Invalid swap gate")
     for key, tech in expected.items():
         part = prefabs[key]

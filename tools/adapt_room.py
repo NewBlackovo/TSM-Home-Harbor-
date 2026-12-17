@@ -49,6 +49,11 @@ def adapt(original, beta):
             item.set("rect", f"{x - 21},{y + 8},42,16")
     prefabs = {i.get("identifier"): i for i in ET.parse(PACKAGE / "Map/RoomItems.xml").getroot()}
     by_id = {n.get("ID"): n for n in room}
+    # Item.Load reads name.Value even for items resolved by identifier.
+    by_id["105"].set("name", "")
+    # WayPoint.Load reads the top-left corner of a 16 x 16 cell. Both end
+    # nodes should be 8 units inside the hull and still inside their door.
+    by_id["97"].set("x", "328")
     for number, key in (("35", RECEIVER), ("36", SLOT), ("105", DESK)):
         item = by_id[number]
         item.attrib.update(identifier=key, Tags=prefabs[key].get("tags"),
