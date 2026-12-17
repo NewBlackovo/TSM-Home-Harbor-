@@ -386,11 +386,22 @@ foreach ($productId in $products.Keys) {
         $goods.CountItems($lot) -ne 0) { throw 'Double debit or dry run mutation' }
     $goods.Modify($id, [single]$recipe.ProducedItems[0].Amount)
     if ($goods.CountItems($id) -ne 1 -or $recipe.MeetsRequirement($goods)) { throw 'Stock cap failed' }
+    # Even with enough lots to pay twice, the other station must pause.
+    $twin = $roomRecipes[$productId]
+    $goods.Modify($lot, [single]$price)
+    if ($twin.MeetsRequirement($goods) -or $goods.CountItems($lot) -ne $price) {
+        throw "Same product not paused across stations: $productId"
+    }
     $saved = $goods.Save()
     $restored = $ctor.Invoke(@($resource.psobject.BaseObject, $rm, $saved))
-    if ($restored.CountItems($id) -ne 1 -or $recipe.MeetsRequirement($restored)) { throw 'Reload failed' }
+    if ($restored.CountItems($id) -ne 1 -or $recipe.MeetsRequirement($restored) -or
+        $twin.MeetsRequirement($restored) -or $restored.CountItems($lot) -ne $price) { throw 'Reload failed' }
     $restored.Modify($id, [single]-1)
     if (!$recipe.MeetsRequirement($restored) -or $restored.CountItems($id) -ne 0) { throw 'Restock failed' }
+    if (!$twin.MeetsRequirement($restored) -or !$twin.TryConsumeItems($restored, 0, $false) -or
+        $restored.CountItems($lot) -ne 0 -or $goods.CountItems($lot) -ne $price) {
+        throw "Room restock after reload failed: $productId"
+    }
     $tested++
 }
 if ($tested -ne $products.Count) { throw 'Coverage mismatch' }

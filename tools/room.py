@@ -56,8 +56,8 @@ def render_room(items, lines, texts):
     room = ET.Element("Items")
     stations = {i.get("identifier"): i.find("WorkstationComponent") for i in items}
     receiver = cabinet(room, texts, RECEIVER, ("备料收货柜", "Supply locker"), (
-        "派一名居民并开启军需料包项目。可存放本站料包与专业工位成品。",
-        "Assign one resident and enable supply lots. Stores lots and finished goods."),
+        "20 格固定柜。派一名居民并开启备料。换装时保留柜存，生产前请为成品留出空格。",
+        "Fixed 20-slot locker. Assign one resident and enable supply lots. Leave space for goods. Contents stay during swaps."),
         "156,203,165,255", "locker,container,outpostengcab,workstation")
     container = ET.SubElement(receiver, "ItemContainer", capacity="20", slotsperrow="5",
                               canbeselected="true", hideitems="true", autofill="false",

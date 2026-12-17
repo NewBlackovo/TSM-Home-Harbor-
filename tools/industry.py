@@ -181,8 +181,8 @@ def render(root=ROOT):
         "entitydescription.tsmhh_packingbench": ("派一名居民，选军需料包或空货运箱。每批消耗两份钢、一份塑料。",
                                                   "Assign one resident. Choose a supply lot or an empty cargo crate. Each costs two steel and one plastic."),
         "entityname.tsmhh_supplylot": ("军需料包", "Supply lot"),
-        "entitydescription.tsmhh_supplylot": ("供各专业工位支取。留在生产站点，避免提前装船。",
-                                               "Shared by specialist benches. Leave it at the producing outpost."),
+        "entitydescription.tsmhh_supplylot": ("全站生产共用，每堆 16 份。高成本项目需两堆，请留在本站。",
+                                               "Shared at this outpost. Stacks of 16. Keep two stacks on site for high-cost projects."),
     }
     for key, (color, portrait, cn, en) in COLUMNS.items():
         column = ET.SubElement(tree, "Category", identifier=PREFIX + key, color=color)
@@ -217,8 +217,10 @@ def render(root=ROOT):
             f"With Engineering, build the {en.lower()} in {area} or fit it in the manufacturing room. {n} projects, {span} supply lots per item.")
         texts["entityname." + item_id] = line["bench"]
         texts["entitydescription." + item_id] = (
-            "派一名居民并开启项目。全站共用军需料包，同款库存达到一件后暂停。",
-            "Assign one resident and enable a project. Benches share supply lots. Production pauses at one in stock per item.")
+            f"派一名居民并开启项目。每件需 {span} 份本站料包，同款在库时暂停。"
+            + ("请预留两格存放料包。" if hi > 16 else ""),
+            f"Assign one resident and enable a project. Uses {span} supply lots. Pauses while the item is in stock."
+            + (" Reserve two slots for lots." if hi > 16 else ""))
     files = {"Items.xml": items, "TechnologyTree.xml": tree, "Technologies.xml": techs}
     files.update(render_room(items, lines, texts))
     for index, language in enumerate(("Simplified Chinese", "English")):

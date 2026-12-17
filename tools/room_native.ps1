@@ -285,6 +285,45 @@ if (!$JoinNeighbors) {
     }
     if (@($restored.ContainedItems).Count -ne 0) { throw 'Unexpected remaining samples' }
     Write-Output 'In-memory submarine XML: mounted station retained, cabinet 2 -> 2 -> 0 after retrieval'
+
+    # HH-04 / HH-09: fill all 20 slots, with the most expensive batch split
+    # across two stacks. A third type must not overwrite another item.
+    $inventory = $restored.OwnInventory
+    $costs = (Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot '../data/industry.json') |
+        ConvertFrom-Json -AsHashtable) | ForEach-Object { $_.products.Values }
+    $batch = [int]($costs | Measure-Object -Maximum).Maximum
+    $limit = [int]$prefabs['tsmhh_supplylot'].MaxStackSize
+    if ($batch -ne 20 -or $limit -ne 16) { throw "Review batch versus stack size: $batch / $limit" }
+    for ($i=0; $i -lt ($batch + 18); $i++) {
+        $isLot = $i -lt $batch
+        $index = if ($isLot) { [int][Math]::Floor($i / $limit) } else { $i - $batch + 2 }
+        $key = if ($isLot) { 'tsmhh_supplylot' } else { 'tsm_sight_c79' }
+        $item = $makeItem.Invoke(@($prefabs[$key], $restored.Position, $clone, [uint16]0, $true))
+        if (!$inventory.TryPutItem($item, $index, $false, $true, $null, $false, $false, $false, $false, $false)) {
+            throw "Failed stack placement at $index, item $i"
+        }
+    }
+    $extra = $makeItem.Invoke(@($prefabs['tsm_flashlight'], $restored.Position, $clone, [uint16]0, $true))
+    if ($inventory.CanBePut($extra) -or
+        $inventory.TryPutItem($extra, 19, $false, $false, $null, $false, $false, $false, $false, $false) -or
+        $inventory.Contains($extra) -or @($restored.ContainedItems).Count -ne 38) {
+        throw 'Full cabinet accepted an incompatible stack or lost an existing item'
+    }
+    $extra.Remove()
+    $snapshot = [Xml.Linq.XElement]::Parse('<Submarine/>')
+    $clone.SaveToXElement($snapshot)
+    $second = $subType::Load($infoCtor.Invoke(@([string]$path, $null, $snapshot, $true, $false)), $false, $null)
+    $copyCabinet = $center | Where-Object {
+        $_.Submarine -eq $second -and $_.Prefab.Identifier -eq 'tsmhh_room_receiving'
+    }
+    $lotItems = @($copyCabinet.ContainedItems | Where-Object { $_.Prefab.Identifier -eq 'tsmhh_supplylot' })
+    if ($lotItems.Count -ne 20 -or @($copyCabinet.ContainedItems).Count -ne 38 -or
+        @($copyCabinet.OwnInventory.GetItemsAt(0)).Count -ne 16 -or
+        @($copyCabinet.OwnInventory.GetItemsAt(1)).Count -ne 4) { throw 'Stack loss on reload' }
+    foreach ($lotItem in $lotItems) { $copyCabinet.OwnInventory.RemoveItem($lotItem) }
+    if (@($copyCabinet.ContainedItems).Count -ne 18 -or @($restored.ContainedItems).Count -ne 38 -or
+        @($cabinet.ContainedItems).Count -ne 2) { throw 'Cabinet state leaked between independent loads' }
+    Write-Output 'Full cabinet: 16 + 4 lots and 18 items saved, overflow refused, three loads isolated'
 }
 $messages = (Get-RoomTestType 'DebugConsole').GetField('queuedMessages', $static).GetValue($null)
 if ($messages.Count) { throw "Review $($messages.Count) native diagnostic messages in isolation" }

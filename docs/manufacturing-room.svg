@@ -16,7 +16,7 @@
   <rect width="1240" height="530" rx="20" fill="#102432"/>
   <text x="55" y="60" font-size="30" font-weight="700">军事制造间</text>
   <text x="256" y="59" font-size="17" fill="#95bbb8">TSM  /  HOME &amp; HARBOR</text>
-  <text x="1180" y="59" text-anchor="end" class="small">0.3.2　·　功能示意　/　舱内 1089 × 208</text>
+  <text x="1180" y="59" text-anchor="end" class="small">0.3.3　·　功能示意　/　舱内 1089 × 208</text>
   <rect x="52" y="160" width="1139" height="304" rx="8" fill="#283f4f"/>
   <rect x="76" y="208" width="1089" height="208" fill="#102432" stroke="#72929e" stroke-width="2"/>
   <rect x="76" y="208" width="1089" height="208" fill="url(#grid)"/>

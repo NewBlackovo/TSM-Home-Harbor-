@@ -2,7 +2,7 @@
 
 [![构建与检查](https://github.com/NewBlackovo/TSM-Home-Harbor-/actions/workflows/verify.yml/badge.svg)](https://github.com/NewBlackovo/TSM-Home-Harbor-/actions/workflows/verify.yml)
 
-**0.3.2 军工扩展开发版**　六个科研方向、33 项课题、178 种 TSM 成品。可建独立工位，也可扩建军事制造间，通过一个安装位按需换装。第一批补给从单兵装备保障和备料台开始。
+**0.3.3 军工扩展开发版**　六个科研方向、33 项课题、178 种 TSM 成品。可建独立工位，也可扩建军事制造间，通过一个安装位按需换装。第一批补给从单兵装备保障和备料台开始。
 
 [科研路线和建造成本](docs/INDUSTRY.md) · [按工位查成品](docs/PRODUCTS.md) · [制造间布局](docs/MANUFACTURING_ROOM.md)
 
