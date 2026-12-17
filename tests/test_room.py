@@ -79,6 +79,18 @@ class RoomTests(unittest.TestCase):
         self.room.find("Item[@ID='36']").set("identifier", "tsmhh_workstation_slot")
         self.reject("Unbound")
 
+    def test_swap_center_must_be_integral(self):
+        self.room.find("Item[@ID='36']").set("rect", "-192,104,87,187")
+        self.reject("Half-pixel swap center")
+
+    def test_swap_center_must_match_insert(self):
+        self.change_xml("RoomItems.xml", ".//SwappableItem[@replacementonuninstall]",
+                        "origin", "87.5,187", "Inconsistent swap geometry")
+
+    def test_swap_size_must_match_slot(self):
+        self.change_xml("RoomItems.xml", "Item[@identifier='tsmhh_room_slot']/Sprite",
+                        "sourcerect", "1,1,175,374", "Inconsistent swap geometry")
+
     def test_no_manual_link(self):
         self.room.find("Item[@ID='71']").set("linked", "44,35")
         self.reject("Room links")

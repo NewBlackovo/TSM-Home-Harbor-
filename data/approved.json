@@ -4,11 +4,6 @@
     "lm_fast_helmet": "8d23b3ee3d059d5172733e60c09556e3a42bbb6434e2bfa9b8423d74f16efd15"
   },
   "products": {
-    "tsm_old_uniform": {
-      "line": "outfit",
-      "source": "shop+craft",
-      "signature": "beeb79ba9b6843cd9a99f2efe90243a573afc2d1225db8b18b2124dc3b45474d"
-    },
     "tsm_weaponbackpack_new": {
       "line": "outfit",
       "source": "shop+craft",
@@ -19,25 +14,70 @@
       "source": "craft",
       "signature": "09af2eecaf5af1ac14407a5888aeabf048ae8afa3b41374fa9ba50e77883371e"
     },
-    "tsm_bulletproof": {
+    "tsm_mingfu_uniform": {
+      "line": "outfit",
+      "source": "craft",
+      "signature": "75045f224e0c08119c6d7088e1e768652439f578a6efc425169cf0da6d9b4bf7"
+    },
+    "tsm_sundawn_uniform": {
+      "line": "outfit",
+      "source": "craft",
+      "signature": "d5129432f980f48ff11b85c87cbc46947a9e07e626ecd3c6478f17d2f8ed1d68"
+    },
+    "tsm_advanced_uniform": {
+      "line": "outfit",
+      "source": "craft",
+      "signature": "3ed671f34aa8839b4f1874d5193936c8ba66b2ec5e802da6699c353d7cfb4972"
+    },
+    "tsm_danger_box": {
+      "line": "cargo",
+      "source": "shop+craft",
+      "signature": "42141ea964157cc5fb9c8ef4c206a376022f4230f2a898d783a0f93d06db268f"
+    },
+    "tsm_toolbox": {
+      "line": "cargo",
+      "source": "shop+craft",
+      "signature": "4a4f1e4b32e4e17e319d7b2c434e86a4a3944a2cd7af4226ed897eb0745f1e7f"
+    },
+    "tsm_bag_small": {
+      "line": "cargo",
+      "source": "craft",
+      "signature": "f9ee175c765e8fe401f766074fef1b33abf7a9c80d4b9fef0421b46f51e0c4f7"
+    },
+    "tsm_bag_medium": {
+      "line": "cargo",
+      "source": "craft",
+      "signature": "907c0d118dffc5a79e6f81420598371120c9ca83e78a3433c192fbce606b2cb2"
+    },
+    "tsm_bag_big": {
+      "line": "cargo",
+      "source": "craft",
+      "signature": "397565c7ed591f25232174737f92ea9cb27f9570d2ebf9cbaa2ac71f8c70ff98"
+    },
+    "tsm_bag_heavy_big": {
+      "line": "cargo",
+      "source": "craft",
+      "signature": "949b682fd3a3ae1f77ee4cc39f00fbad633034dddfb52ed12419e6ea592d85d1"
+    },
+    "tsm_general_vest": {
       "line": "armor",
       "source": "craft",
-      "signature": "24e467ab3204a4a82e0ef8aec3ad62270b2c26bd2a0e0759c0c50ae539a871e5"
+      "signature": "22092034ba04a42fd56a50c7c6f23cedd0eb310142b2cb33c19c1346b7109305"
     },
     "tsm_fast_helmet": {
       "line": "armor",
       "source": "craft",
       "signature": "07dbc372a8ae01cc2e445236e33608896695c8ba9bd41f1bcbceb04b018ed06a"
     },
-    "tsm_sighting_pistols": {
-      "line": "accessories",
-      "source": "shop+craft",
-      "signature": "3231cad8c294f8abf17a081b819b05ad90e88aafe0d9331ba9e430a917851811"
-    },
     "tsm_sight_c79": {
       "line": "accessories",
       "source": "shop+craft",
       "signature": "1ff1105c43b7313747d9a894846f1ebc4189231cbe1255bff0e7a6c0d787491b"
+    },
+    "tsm_sighting_pistols": {
+      "line": "accessories",
+      "source": "shop+craft",
+      "signature": "3231cad8c294f8abf17a081b819b05ad90e88aafe0d9331ba9e430a917851811"
     },
     "tsm_flashlight": {
       "line": "accessories",
@@ -49,15 +89,810 @@
       "source": "shop+craft",
       "signature": "d4a4abfc9c04ff4d130e78e8583212522f79516f2e2baff289b3b8be9339446e"
     },
+    "tsm_jgzsq": {
+      "line": "accessories",
+      "source": "shop+craft",
+      "signature": "e21b1d93fc04eaf3fad0b430442cb254828214177b0297342f7ddf9ce8803b9b"
+    },
+    "tsm_qc_ammo_box_white": {
+      "line": "storage",
+      "source": "shop+craft",
+      "signature": "17de232e1d71dc290cac20a4d9b6a7c87b5d5dedf348667ecdaf080276bc3d22"
+    },
+    "tsm_qc_ammo_box_brown": {
+      "line": "storage",
+      "source": "shop+craft",
+      "signature": "befef9f1853d8facdcd7116452cc4691c074bbdfb481b9bc125e643b76b7c367"
+    },
+    "tsm_qc_ammo_box_blue": {
+      "line": "storage",
+      "source": "shop+craft",
+      "signature": "bef13c9a4aa3f45bcb43ce44274148f2fed9e0f2e02d31acab6e7d98fb51c20c"
+    },
+    "tsm_qc_parts_box": {
+      "line": "storage",
+      "source": "shop+craft",
+      "signature": "b89a8b45128d1ebff3e2f76b77ae2af3764f5c256d18c7e53329e3ea64724d13"
+    },
+    "tsm_qc_weapon_box": {
+      "line": "storage",
+      "source": "shop+craft",
+      "signature": "641866ea016ab18eadbbd1de5ccdd647b05aa1f19d6e1cddd825de1cd77c72e0"
+    },
+    "tsm_qc_armor_box": {
+      "line": "storage",
+      "source": "shop+craft",
+      "signature": "72dc41d9d23f866814f76670a8fc82127c0039efb30651c19e4f03e3a075235e"
+    },
+    "tsm_helmet_screen": {
+      "line": "medic",
+      "source": "craft",
+      "signature": "02b2e68a5066f08300e0cd390362cfc027d1e095b16dbeb7c6db413e2243b843"
+    },
+    "tsm_medical_vest": {
+      "line": "medic",
+      "source": "craft",
+      "signature": "9d024334543cfaff19a18721c6bfbcbf86ce53b76b8fde576c4938fb3064b47f"
+    },
+    "tsm_medic_helmet": {
+      "line": "medic",
+      "source": "craft",
+      "signature": "bdc1b7b1a09a71e79a33bf90e28d3c05bd2c992c7941e87cdb55f2f168729016"
+    },
+    "tsm_sight_hamr": {
+      "line": "medic",
+      "source": "shop+craft",
+      "signature": "d61dcf15c273a9a43af87bd194789df27e1c3cc661d801207fb1b93d9e56269a"
+    },
+    "tsm_portable_armor_repair_kit": {
+      "line": "medic",
+      "source": "shop+craft",
+      "signature": "eb8e08c56d1f657cb0ca5e376ebc51352174fcf3f5e89c7ca91d44f933d2fc3a"
+    },
+    "tsm_grip_straight": {
+      "line": "handling",
+      "source": "shop+craft",
+      "signature": "6947b2a9570c40485a727cff6175dbcdc07989bd617fbb85080d4bc4bd159a57"
+    },
+    "tsm_grip_cqr": {
+      "line": "handling",
+      "source": "shop+craft",
+      "signature": "5f113ce8005e282eeda03d2adf8ff8a7538dc3abbc7b5dc1253a8cc67b4ca64f"
+    },
+    "tsm_grip_triangle": {
+      "line": "handling",
+      "source": "shop+craft",
+      "signature": "92e3441d242d0b584615c65eea8c6b71600d5972f47703c77c644edb313ef85e"
+    },
+    "tsm_grip_thumb": {
+      "line": "handling",
+      "source": "shop+craft",
+      "signature": "d2445bee494606089c86f145fa5b0b438c1904ae09416f9272b9a9c54da4b56a"
+    },
+    "tsm_grip_light": {
+      "line": "handling",
+      "source": "shop+craft",
+      "signature": "883c104b1c8e06022a68e8dd04b7ab49458b2d414b926223ed785e71fe54dcd0"
+    },
+    "tsm_grip_straight_light": {
+      "line": "handling",
+      "source": "shop+craft",
+      "signature": "cd4b45f5338739522497ae50cce8d891869bbb4dc9a17fa3308b000cbfa619a3"
+    },
+    "tsm_advanced_barrel": {
+      "line": "handling",
+      "source": "craft",
+      "signature": "d9d168cd89f0976b0bd1a8dc6221fad0e081d4bf8cc238f7115d3b46f1808f29"
+    },
+    "tsm_shotgun_choke": {
+      "line": "handling",
+      "source": "shop+craft",
+      "signature": "bf6cb3ae9439cb00dcd71ed354dc50a9f3bbe34c62a5fee2a988a81e2c69b6a3"
+    },
+    "tsm_reload_speed": {
+      "line": "handling",
+      "source": "shop+craft",
+      "signature": "6aaa2effbbd4829a57ae430aa1d4742de012f907ebaeac9e2131f321e1391d68"
+    },
+    "tsm_stock_pistols": {
+      "line": "handling",
+      "source": "shop+craft",
+      "signature": "b086cce0bf1655a117d314bd35e306e2b5b268c51de254e870b836aefb81cab9"
+    },
+    "tsm_shotgun_bulletbag": {
+      "line": "handling",
+      "source": "shop+craft",
+      "signature": "997d6fdac2d72a7e78216e4cec9c66b7c60fff2df7375f6a115b04148448a210"
+    },
+    "tsm_stunbaton_melee": {
+      "line": "riot",
+      "source": "shop+craft",
+      "signature": "2b2332721d9f358226905305cb4fae208ff866c89ebca32687046d382b39f422"
+    },
+    "tsm_round_riotshields": {
+      "line": "riot",
+      "source": "shop+craft",
+      "signature": "d1c793e2690640609c34100f256a2e9423d2d8b5f722adb4998e3667e869b0ea"
+    },
+    "tsm_square_riotshields": {
+      "line": "riot",
+      "source": "shop+craft",
+      "signature": "7c45a6780b9a330f586d416a5fe232db90b268f3616d41ab4066c28a6860e71f"
+    },
+    "tsm_handcannonround_copper": {
+      "line": "pistolammo",
+      "source": "craft",
+      "signature": "7134f532f16689acf8ca535e0a31d9d203d8a849b9bcacceee1860717a2c3a79"
+    },
+    "tsm_9_krmag": {
+      "line": "pistolammo",
+      "source": "craft",
+      "signature": "85b8ba8339840766105a39a907f6519f0f4a55a7fcf9c277f91179c862b63eab"
+    },
+    "tsm_9_drum": {
+      "line": "pistolammo",
+      "source": "craft",
+      "signature": "f96cabb5e36ffe37f8e4d6f341856907aa4ada37891f75a92ac0dbd8aae25594"
+    },
+    "tsm_1143_mag": {
+      "line": "pistolammo",
+      "source": "shop+craft",
+      "signature": "78bb6e0d271eecc510ca8805d2f6f6e7645a1b5a7a72ea9fd75a4448d8576396"
+    },
+    "tsm_127_mag": {
+      "line": "pistolammo",
+      "source": "craft",
+      "signature": "e5ac8ec9c9359939e0ba8535c42a8bb1d89b7ab570d911484f67e5ca24e59b1b"
+    },
+    "tsm_m1_mag": {
+      "line": "pistolammo",
+      "source": "craft",
+      "signature": "6126df5066ce3c1e40030a48f231acbfe7aee7116cdbe45b4daeaf24b4cfd00d"
+    },
+    "tsm_daylight": {
+      "line": "rescue",
+      "source": "shop+craft",
+      "signature": "fe5f8786c70ae920fae76a714d0fb50307c32360f1c37d6593b5ddf6520ea645"
+    },
+    "tsm_pmf_melee": {
+      "line": "rescue",
+      "source": "craft",
+      "signature": "b378295c2ca5f662e3cc0a9d42304df351090d42ad7a6c98420bbd418255f961"
+    },
+    "tsm_pqc_melee": {
+      "line": "rescue",
+      "source": "craft",
+      "signature": "d65d81e048f5c2542e34d488c425d3b4a1e1990901a48dd6ee38f35eaf7f08f0"
+    },
+    "tsm_extinguishergrenade": {
+      "line": "rescue",
+      "source": "shop+craft",
+      "signature": "5dcff4bc149b082cea79195526d39c46b70d5886bb8e4a835f607187958ff422"
+    },
+    "tsm_zy_backpack": {
+      "line": "rescue",
+      "source": "craft",
+      "signature": "7e37d702e2b7f3cfa46763221b7bd26b4e5376bfd6b41cd3f124675f11fe3a4b"
+    },
+    "tsm_helmet_thermalgoggles": {
+      "line": "helmet",
+      "source": "craft",
+      "signature": "6419dd39e05d4de493cb3ee71c77bcf74792e7b19fcf1b142da7bcd1a4c94fd1"
+    },
+    "tsm_ballistic_faceshield_aerjin": {
+      "line": "helmet",
+      "source": "craft",
+      "signature": "1a014a4e317cbbce3c907c40720c153722d833af31d453e5b5b6356d2bc0a1a4"
+    },
+    "tsm_helmet_flashlight": {
+      "line": "helmet",
+      "source": "shop+craft",
+      "signature": "dc928d80df16f44cdab9c1c0307ae9b6b0cb204de40c597d376a2d75fd95c813"
+    },
+    "tsm_helmet_nvd": {
+      "line": "helmet",
+      "source": "craft",
+      "signature": "6ddacb4ad6d87e01e4818ae560027303c99cca96ab4210e62d6fcd2982bc0b4f"
+    },
+    "tsm_sight_reddot": {
+      "line": "optics",
+      "source": "shop+craft",
+      "signature": "16b6b0c0036550ee727eb15c862eb673b6cc477a4e482d64f207fd92a17cdf67"
+    },
+    "tsm_sight_holographic": {
+      "line": "optics",
+      "source": "shop+craft",
+      "signature": "831d716b5abe92d2188cb0f82d19b79eed7fe4f9c1174ecda017d60cd2859e7f"
+    },
+    "tsm_sight_double": {
+      "line": "optics",
+      "source": "shop+craft",
+      "signature": "6ea6294f28909b7c9bfa7bcc0926db1c54511f9c2ce1247952e994ab640060cd"
+    },
+    "tsm_sight_tripled": {
+      "line": "optics",
+      "source": "shop+craft",
+      "signature": "665908ac99eeafb361832753db8a3bfb31ad9c78c751ab3af5f13fbc15d97dee"
+    },
+    "tsm_sight_pso": {
+      "line": "optics",
+      "source": "shop+craft",
+      "signature": "280c982ebf68c11bd1a98dd36b5097993711861f1eed56660420a1fdd10eb506"
+    },
+    "tsm_sight_okp7": {
+      "line": "optics",
+      "source": "shop+craft",
+      "signature": "e8ac37204221b98d7fbe0c531981a24b9de31617d265459eb53c0b788d2ef062"
+    },
+    "tsm_sight_acog": {
+      "line": "optics",
+      "source": "craft",
+      "signature": "51821136aa8631fc5765db74c51fe69e6c11990d7438776ecea4d9c7459c0a28"
+    },
+    "tsm_sight_thermal": {
+      "line": "optics",
+      "source": "shop+craft",
+      "signature": "f1ec0f938c37dfcbc50d0f79f04e72ccc22109b2dc14dff9db9388218380c746"
+    },
+    "tsm_95_sight": {
+      "line": "optics",
+      "source": "craft",
+      "signature": "1204b502c84656ff561355963370a5cd9e446d8b257c42c9059b81f75179a8d7"
+    },
+    "tsm_03_sight": {
+      "line": "optics",
+      "source": "craft",
+      "signature": "87415b717dc00694804983ec646a264888be0768a05a811a823fc3a726c39fd6"
+    },
+    "tsm_92_pistols": {
+      "line": "sidearms",
+      "source": "craft",
+      "signature": "61beb1b1250c6064c7b5f72bb76df52c83d95203867dcc09c15524dd87f2a766"
+    },
+    "tsm_pps43": {
+      "line": "sidearms",
+      "source": "craft",
+      "signature": "f3596548f08176a35eaeab87d6e82b21e7f58b0dbb57605d397ea124afebed4e"
+    },
+    "tsm_m3": {
+      "line": "sidearms",
+      "source": "craft",
+      "signature": "f0f75f9ce1ed7798de313e6bf4fb07c838611fa3f87a0baff26df5e1e65a9433"
+    },
+    "tsm_1921": {
+      "line": "sidearms",
+      "source": "craft",
+      "signature": "a14129750cdb01bc93e8b24e33957539109251dec292209d1e165bb77310451e"
+    },
+    "tsm_js9": {
+      "line": "sidearms",
+      "source": "craft",
+      "signature": "7e2e7ff657602b833b93bbd1d2a4cd6ee991310a50e73e1577a6f224dbfc0fa8"
+    },
+    "tsm_ump45": {
+      "line": "sidearms",
+      "source": "craft",
+      "signature": "f9b9cc18d8ad10729d5a84a7dc784a36b5b9e2158ea88bd529c5d06706876d7d"
+    },
+    "tsm_9_smgmag_cj": {
+      "line": "compactammo",
+      "source": "shop+craft",
+      "signature": "345602a72e813c5319cdf03ba2360e9d31df7f53b7c66f44993bb51489456510"
+    },
+    "tsm_9_smgmag_kr": {
+      "line": "compactammo",
+      "source": "shop+craft",
+      "signature": "33b66f01dd04a7420c4779c6f242654be9c2bfad82151c87ddca48b7563b4517"
+    },
+    "tsm_9_smgmag_krcj": {
+      "line": "compactammo",
+      "source": "shop+craft",
+      "signature": "0672cd6e4efc79eb9dd1c44a426604a8e1f532fae5724d6c67ae016b06de141f"
+    },
+    "tsm_9_smgmag_drum": {
+      "line": "compactammo",
+      "source": "shop+craft",
+      "signature": "67cd05f775b5a728e600eac372959c3a35b788fbec442192acfcfa80c5d3334d"
+    },
+    "tsm_57_smgmag": {
+      "line": "compactammo",
+      "source": "shop+craft",
+      "signature": "0edbad8fe0aa0623976da17d58709f0321753c3c2381e8dbde1bec7614ce481b"
+    },
+    "tsm_46_smgmag": {
+      "line": "compactammo",
+      "source": "shop+craft",
+      "signature": "664035f988f3cadc97943ee16a5f7b149fbb8bfff39a857520e08a49591136e8"
+    },
+    "tsm_45_smgmag_kr": {
+      "line": "compactammo",
+      "source": "shop+craft",
+      "signature": "65288df83cb260073d9db6f8dd511b89664c8a9dd20b8f0977052f7a0fa1581f"
+    },
+    "tsm_12_ld": {
+      "line": "shotshells",
+      "source": "shop+craft",
+      "signature": "cf350d3068a68aaef63aa7195a1cd4a9304e4c5a16626431e1b618c134d40a12"
+    },
+    "tsm_12_jx": {
+      "line": "shotshells",
+      "source": "shop+craft",
+      "signature": "b84bd70bd433d2d37b99bf9eb445c869ab7436dc0383d4eda4b29486873ca287"
+    },
+    "tsm_12_apdt": {
+      "line": "shotshells",
+      "source": "craft",
+      "signature": "8f8808301ac54caedd47b416d14f9ecae610b1f85b70d5c89273a37b2cb89583"
+    },
+    "tsm_12_lx": {
+      "line": "shotshells",
+      "source": "craft",
+      "signature": "880e169ce27f50359bbc2c7557000610487d3578da7fdccf5e0592273ecd91c9"
+    },
+    "tsm_12_hz": {
+      "line": "shotshells",
+      "source": "craft",
+      "signature": "9dc9a603027ce6885c89e359aafba164dd6dceda4bfb844fc08480d723d75f57"
+    },
+    "tsm_shotgunammo_4_db": {
+      "line": "shotshells",
+      "source": "craft",
+      "signature": "223ec7c6a01e287fe7ba57d75a8d31be42c2d90414e23547cc682418d3200ec9"
+    },
+    "tsm_sabot": {
+      "line": "shotshells",
+      "source": "shop+craft",
+      "signature": "6b73c9d9cc72f48178204f1bd7d2364feff0147ae4f24f8174ffaac4ff3bfcc7"
+    },
+    "tsm_map_suit": {
+      "line": "protection",
+      "source": "craft",
+      "signature": "172fe04829bae314544be0ab59d0200764474e967067c8b6ecfae6b0c40502db"
+    },
+    "tsm_ow_suit": {
+      "line": "protection",
+      "source": "craft",
+      "signature": "4da418dd46f8525bfe246ed7d1fc06c8d0dc5af6798bfde3b4ca5e4734d34d24"
+    },
+    "tsm_heavy_vest": {
+      "line": "protection",
+      "source": "craft",
+      "signature": "4d17b2324dc66664538acd15f4b75512466c7760d19a6b8ff1ccc9029ee96bbf"
+    },
+    "tsm_ballisticplate_vest": {
+      "line": "protection",
+      "source": "craft",
+      "signature": "e456813ac9cd2a1354c2661a85fe3acf575a53e5963aa539915ca00a04580804"
+    },
+    "tsm_mingfu_vest": {
+      "line": "protection",
+      "source": "craft",
+      "signature": "c6164270c712bb190d3d13022b45623e356a056e766ef0f5a2c2a26c640625e6"
+    },
     "tsm_lm_m249": {
       "line": "armory",
       "source": "shop+craft",
       "signature": "949b188f07506d046bec6dd39b0a7af0d4e893ec62b1583f9f307981800ef2b9"
     },
+    "tsm_fkj_jts": {
+      "line": "armory",
+      "source": "shop+craft",
+      "signature": "aff2d8f9757b9aa50169aa67d6e7315896eba648be721c5f79bfa3aaffc4a109"
+    },
     "tsm_fpss": {
       "line": "armory",
       "source": "shop+craft",
       "signature": "3e657f3482c73c955c353d2308214aeeda5e3d0bce0f2e6562ed858eaa42cc8a"
+    },
+    "tsm_fkj_saiga12": {
+      "line": "shotgun",
+      "source": "shop+craft",
+      "signature": "93ecf6e801c2a253ec14bea12978952ec1678f63bd64e3d000ff6350cdbd9425"
+    },
+    "tsm_lm_spas12": {
+      "line": "shotgun",
+      "source": "shop+craft",
+      "signature": "be6b135ecd094b01c60cb87c4ba6f7c612c66304969f5772680f9bc10271814f"
+    },
+    "tsm_lm_ecs12": {
+      "line": "shotgun",
+      "source": "shop+craft",
+      "signature": "4c1371cdb263b6ea2a80cfd970c1c632309109fc9567d0c663136c4b614a33d3"
+    },
+    "tsm_krmagazine": {
+      "line": "rifleammo",
+      "source": "craft",
+      "signature": "c566b41c1b0d8abf5345075043022c6e0e3d68e9d1057a3edca94f8586d9261f"
+    },
+    "tsm_magazinecj": {
+      "line": "rifleammo",
+      "source": "craft",
+      "signature": "2930569b2be0695336cf2ee459263de7942184d8c27727b3513c709226514a5e"
+    },
+    "tsm_drum_cj": {
+      "line": "rifleammo",
+      "source": "craft",
+      "signature": "fa9520fcdd8f599c71395eb45381ffdd1106c677b2aadd2831ac538f5f0bf8fc"
+    },
+    "tsm_58_mag_kr": {
+      "line": "rifleammo",
+      "source": "craft",
+      "signature": "0636affbc842456b9f5ed3a007b10df958c5fb71987d3eb5ee43be505dad5e3b"
+    },
+    "tsm_58_mag_drum": {
+      "line": "rifleammo",
+      "source": "craft",
+      "signature": "f3101c199e865756bb8ac1acaf13a0ac0ffcf13e4c0114c71c63021d3f0a7041"
+    },
+    "tsm_58_mag_cj": {
+      "line": "rifleammo",
+      "source": "craft",
+      "signature": "8abace253e405be47b01fefbedf4da418124fd337f72dd8891a2da8b94cf5c5a"
+    },
+    "tsm_58_drum_cj": {
+      "line": "rifleammo",
+      "source": "craft",
+      "signature": "d4eba8d0546ef70a7f969790b2b95ee8ae71b3d8f44676a9c94cbace4798b7a6"
+    },
+    "tsm_shotgun_mag": {
+      "line": "feeders",
+      "source": "shop+craft",
+      "signature": "8c78615c491132148047abfac8c521a3e85cdac1dd76f6f3791b537d49730c19"
+    },
+    "tsm_shotgun_bs_mag": {
+      "line": "feeders",
+      "source": "craft",
+      "signature": "72dbe8941e5ff768b5066fc37fadd0b3f28b3e89c85cd00f7d9b5b3c0fa213c9"
+    },
+    "tsm_shotgun_lx_mag": {
+      "line": "feeders",
+      "source": "craft",
+      "signature": "e9bb227a40da35c0a854321a4cdc632c9453bc8d813e607c99a58cb44010f47d"
+    },
+    "tsm_shotgun_hz_mag": {
+      "line": "feeders",
+      "source": "craft",
+      "signature": "078582763eb70cac5d5bcd7a2dd22dc06f7f1487a6a2a5b3547b83a10bd31b68"
+    },
+    "tsm_shotgun_sabot_mag": {
+      "line": "feeders",
+      "source": "shop+craft",
+      "signature": "ad31b85ddacdfbad1f46a6f8965b8969ffbf7dab6ae8c49a60c253a33f61c2ab"
+    },
+    "tsm_shotgun_drum": {
+      "line": "feeders",
+      "source": "shop+craft",
+      "signature": "ad02f0a5e0b4a9a424b877cc772e07ff1f6510f92fb499bacae76ea0222e9662"
+    },
+    "tsm_shotgun_bs_drum": {
+      "line": "feeders",
+      "source": "craft",
+      "signature": "ed15ccb1b73642ed1e968449b88bdc7b5178774bd08cd172708cd34deae47cce"
+    },
+    "tsm_shotgun_lx_drum": {
+      "line": "feeders",
+      "source": "craft",
+      "signature": "ccfd10405770a211ae5e8602bf13d4f635b8874323cf6437139d3d38e090b862"
+    },
+    "tsm_shotgun_hz_drum": {
+      "line": "feeders",
+      "source": "craft",
+      "signature": "a0d6d8dc87166a9d84875567e7db022487f7c48c5f5344945645647165832632"
+    },
+    "tsm_shotgun_sabot_drum": {
+      "line": "feeders",
+      "source": "craft",
+      "signature": "c91eae084f47b66d45dba22ef9c7389a35cdec0a2470aee8eee17c03be8aa765"
+    },
+    "tsm_kep": {
+      "line": "maritime",
+      "source": "craft",
+      "signature": "73c4c33eae61a292d4ad8c7b1e311ac11252d1b2afa991b88bd6af6f479ab911"
+    },
+    "tsm_kep_spear": {
+      "line": "maritime",
+      "source": "craft",
+      "signature": "10d66fa9d92ae002734e22b3ad1ce0a46711edb6853c043a34fd247f58dddc1d"
+    },
+    "tsm_kep_spear_he": {
+      "line": "maritime",
+      "source": "shop+craft",
+      "signature": "6bb4b11a165f98bd3c677652b036b025f442f112d45712a6faf75708e47ae42f"
+    },
+    "tsm_kep_spear_12": {
+      "line": "maritime",
+      "source": "shop+craft",
+      "signature": "4041c068c67a4e1ec8e9ac613857883bef9313c9c5370f195251a37b40701534"
+    },
+    "tsm_kep_spear_heat": {
+      "line": "maritime",
+      "source": "shop+craft",
+      "signature": "5e543f14b63f28f01812339aa2d948c4d600226b3cb3e3c90a6e956c63bc18a3"
+    },
+    "tsm_armor_lacerations": {
+      "line": "plates",
+      "source": "shop+craft",
+      "signature": "d1e61519fd3972e74d7f2150039b9b2e7cb9e772bf51157649f20032d089387c"
+    },
+    "tsm_armor_stun": {
+      "line": "plates",
+      "source": "shop+craft",
+      "signature": "3ccce4ca66bb9ecdedd211c6d97eb97be6dd719cea65fbb325a2dc38662e38ee"
+    },
+    "tsm_armor_blunttrauma": {
+      "line": "plates",
+      "source": "shop+craft",
+      "signature": "fb0aabdd41b86e7a049e1e231a4147924f837e8ddbd2a9651e8b09aa68170878"
+    },
+    "tsm_armor_bitewounds": {
+      "line": "plates",
+      "source": "shop+craft",
+      "signature": "834df13ba787e10ecaa547670fff7ff956a0b03ac4b32e12a9c83cbd1c0e91bb"
+    },
+    "tsm_armor_explosiondamage": {
+      "line": "plates",
+      "source": "shop+craft",
+      "signature": "f706c960534a0c202c235c90280aedde4d419fbafc96f02e491c886d3d971b67"
+    },
+    "tsm_armor_gunshotwound": {
+      "line": "plates",
+      "source": "shop+craft",
+      "signature": "9aa33196d8eaef841fa007f3ff01a9e7c64b0c76a7c18c34106ed8744be3e605"
+    },
+    "tsm_advanced_95": {
+      "line": "rifles",
+      "source": "craft",
+      "signature": "1e349f01ee265961c6b4a7fa7002e5d9a681b5ba8871eda3501cc239e92a9236"
+    },
+    "tsm_lm_l85a2": {
+      "line": "rifles",
+      "source": "shop+craft",
+      "signature": "f07f95e54dfbec1e5c83324214ce8b19939bcc793e08610265a3fa3e79a85c73"
+    },
+    "tsm_lm_famas": {
+      "line": "rifles",
+      "source": "shop+craft",
+      "signature": "5c73bc8772b0fb97365a842f1175e335ff671725f766775fde78a65f9a491c03"
+    },
+    "tsm_lm_m16": {
+      "line": "rifles",
+      "source": "shop+craft",
+      "signature": "8e8052a7e02a2371fa9af3d0a7aa48f554f87d5d30529945ba9566f640054743"
+    },
+    "tsm_lm_car15": {
+      "line": "rifles",
+      "source": "shop+craft",
+      "signature": "6a5966033e11df1af0bcd2cd5f0b1c970da886238055eab6734319d62bbcb804"
+    },
+    "tsm_fkj_9a91": {
+      "line": "rifles",
+      "source": "shop+craft",
+      "signature": "c24f2b49f3c4f80be09de36d091fefddf1b7b4d9241836e8f49d0b7ea0e1cbc0"
+    },
+    "tsm_fragmentation_grenade": {
+      "line": "grenades",
+      "source": "shop+craft",
+      "signature": "dddd941d467c9581d79c248c80b776ab61815c60e142722d089cbe65609b04db"
+    },
+    "tsm_fraggrenade": {
+      "line": "grenades",
+      "source": "shop+craft",
+      "signature": "03186fc460ba76249a090c81d7d28a4a640f9137ac152c3ce684b11b51eb192b"
+    },
+    "tsm_fraggrenade_if": {
+      "line": "grenades",
+      "source": "shop+craft",
+      "signature": "3b5395caf3470d8f873707a9edd855dd316b78ffc81e5bead3fe1ba356d6ebb9"
+    },
+    "tsm_claymore_mine": {
+      "line": "grenades",
+      "source": "shop+craft",
+      "signature": "47e22445cce7217cd6ba8cbd17a5329925821b68a6e308082666c18d7284e282"
+    },
+    "tsm_mg42_mag": {
+      "line": "sustained",
+      "source": "shop+craft",
+      "signature": "a89c6499dea7f14e95cb7bcc39ca4616d5974c4180ced94e2ae02c87953bf9d6"
+    },
+    "tsm_58_201mag": {
+      "line": "sustained",
+      "source": "shop+craft",
+      "signature": "a13bc1f0c067ac87b57d7ed4cd273e1c1ab11207768a0df63e6155cf3930b0a8"
+    },
+    "tsm_58_201cjmag": {
+      "line": "sustained",
+      "source": "craft",
+      "signature": "c5b3c1bd8a4b1967ddd17c514db85fc842ecf8367415393b655d9f04894f02e9"
+    },
+    "tsm_556_45_mgmag_cj": {
+      "line": "sustained",
+      "source": "shop+craft",
+      "signature": "f1fdd5f4b1bf74204a694e49a9cc24da121d601b3d4cc4a9cb6b8e5e95f5b638"
+    },
+    "tsm_miniammo": {
+      "line": "sustained",
+      "source": "shop+craft",
+      "signature": "cb031c7846bd80ff401b58346473af38ccb080ae0c5e4ffb00febdb78ee91fdd"
+    },
+    "tsm_12_ld_box": {
+      "line": "boxed",
+      "source": "craft",
+      "signature": "449f984f13f8311dc98bab62d6c6f892cc5511aca87b3735f9d30169ea485710"
+    },
+    "tsm_sabot_box": {
+      "line": "boxed",
+      "source": "craft",
+      "signature": "6f2e47e68cca8961f8d2bc398d6594b17f5c27a931bee3cbebf8d6a425fd61c1"
+    },
+    "tsm_jx_box": {
+      "line": "boxed",
+      "source": "craft",
+      "signature": "c6c63aca99fd7abad272d5cf559973a3d232c61a750b30d1813409f19dcd11d3"
+    },
+    "tsm_shotgunammo_4_box": {
+      "line": "boxed",
+      "source": "craft",
+      "signature": "256b57dd81672350ac474ceed31dcc92b30c00d3c9b27ba35bf72ccf15e406cf"
+    },
+    "tsm_shotgunammo_4_db_box": {
+      "line": "boxed",
+      "source": "craft",
+      "signature": "e0c56882e4a5cd7b94ee9021f29aff97fb9ea427a9587b8bffaef89300657806"
+    },
+    "tsm_snoar_shell": {
+      "line": "naval",
+      "source": "shop+craft",
+      "signature": "5201633e835a71383f34c5587f6bf29e699a26c7e800cccddb63ab6286c13756"
+    },
+    "tsm_yx_ammobox": {
+      "line": "naval",
+      "source": "craft",
+      "signature": "1f504aad9407f523a14429acec7c842cfd6a6167717a5304b0dc6ab5ddc80c55"
+    },
+    "tsm_sniper_ammobox": {
+      "line": "naval",
+      "source": "shop+craft",
+      "signature": "5e4d4ebad26f067eb804dc41ca5ec1bf528cfc89189fb28a7cdb132fbbce27e5"
+    },
+    "tsm_sniper_ammobox_sj": {
+      "line": "naval",
+      "source": "shop+craft",
+      "signature": "e93fd74034d4051b1b17e16b848eccf386b07c4017a8a610df9ba488392edd9d"
+    },
+    "tsm_armor_huskinfection": {
+      "line": "hazard",
+      "source": "shop+craft",
+      "signature": "9016809ed5a6580671f4653b32009f5a1bfd0854defe047b5afc0726cd1aa906"
+    },
+    "tsm_armor_paralysis": {
+      "line": "hazard",
+      "source": "shop+craft",
+      "signature": "4ed76b212fd2d014aab590c89e24abb884e1670d27763bcccdc0e196fe4aba88"
+    },
+    "tsm_armor_triton": {
+      "line": "hazard",
+      "source": "shop+craft",
+      "signature": "a31d1448ec7ec4cb818851f9a6bccc8f497c17a74449c323a2dcd7df13308597"
+    },
+    "tsm_armor_poisons": {
+      "line": "hazard",
+      "source": "shop+craft",
+      "signature": "ea624da81a2d15edf8339447c7abda5e863ea3c4becd92ad3d82a0bc89340e54"
+    },
+    "tsm_fkj_fal": {
+      "line": "marksman",
+      "source": "craft",
+      "signature": "9c3be4446794f52842ac8f09704c4489800bc43382c162861899b19cdee4fcf2"
+    },
+    "tsm_lm_spg1": {
+      "line": "marksman",
+      "source": "craft",
+      "signature": "95950001daa79b3f647a192356516cee3bde26ab07ad0696105a82f40525dae8"
+    },
+    "tsm_grenade_heat": {
+      "line": "breach",
+      "source": "shop+craft",
+      "signature": "95704d9d92398dc616f55ee8aec61a80f9fc685ec3802e5147f270382cccb2c2"
+    },
+    "tsm_jz_c4": {
+      "line": "breach",
+      "source": "craft",
+      "signature": "ef597936977ff997a76f847fbda0bd5171cb2aa4c2f2456836baf5acf219dc7a"
+    },
+    "tsm_jz_m57detonator": {
+      "line": "breach",
+      "source": "craft",
+      "signature": "432033a0b79e4b5b5af0b2d0dde7a2bb6526096adac31da00de5a4d309eb47e1"
+    },
+    "tsm_c2": {
+      "line": "breach",
+      "source": "craft",
+      "signature": "12126e559899a6919513097d2b2096aecba1893c32e6198641bcf64cc7ff6e9b"
+    },
+    "tsm_58ammo_mag": {
+      "line": "precision",
+      "source": "craft",
+      "signature": "e6a2bda78e459421e02d0670b773e861d7af5c9b932bf2469fe327bd93859b30"
+    },
+    "tsm_762ammo_mag": {
+      "line": "precision",
+      "source": "craft",
+      "signature": "8635a9ec21d940216e3207bf6f9898f9b68e015962483f6c8027fd2656ee58be"
+    },
+    "tsm_86_mag": {
+      "line": "precision",
+      "source": "craft",
+      "signature": "33e8aa61839944e414813d5d5863a15b2c39146f7da94edada8fbc785b2840fd"
+    },
+    "tsm_127ammo_mag": {
+      "line": "precision",
+      "source": "craft",
+      "signature": "5292bc4a03252449964f255319f443874b32c5100897defe3485390430f6bec2"
+    },
+    "tsm_127_108_mag": {
+      "line": "precision",
+      "source": "craft",
+      "signature": "5ebb2040def05b4dfa4673de5de72835f3f528fd08675d5e6e0417e6150159f8"
+    },
+    "tsm_1036_77_mag": {
+      "line": "precision",
+      "source": "craft",
+      "signature": "f701752b623fc4eb1b3c6be805595bfb591b7164f0faea92bf433698df32e455"
+    },
+    "tsm_58_fulgurium_mag": {
+      "line": "special",
+      "source": "craft",
+      "signature": "b0efe35905b4251015331a5a888d07b1887236a32600debd62254621d90b11d0"
+    },
+    "tsm_58_physicorium_mag": {
+      "line": "special",
+      "source": "craft",
+      "signature": "bf4ae1854846d504fb85740b72feee17a1d297343dce2de77f96459f24172a25"
+    },
+    "tsm_58_sulphuriteshard_mag": {
+      "line": "special",
+      "source": "craft",
+      "signature": "463eedee206b901184ffab7ded5820780eab6d039ffe0d03f55f0ee23a39d523"
+    },
+    "tsm_58_incendium_mag": {
+      "line": "special",
+      "source": "craft",
+      "signature": "42d084da81e706fa3983e94cb2a1db84f47a5049ad549d9e6ce71545279a4864"
+    },
+    "tsm_magazine_fulgurium": {
+      "line": "special",
+      "source": "shop+craft",
+      "signature": "09fb05690f81749099b5a29f6bc4f6f2b21b9cfbea5cdf4ffc8aa0e12ae40f1f"
+    },
+    "tsm_magazine_physicorium": {
+      "line": "special",
+      "source": "shop+craft",
+      "signature": "1de22482a49680070b7fc160e567ac5b0cbd86fd49d8cba91abe6b7a9938047e"
+    },
+    "tsm_magazine_sulphuriteshard": {
+      "line": "special",
+      "source": "shop+craft",
+      "signature": "a29121c379e2581409ce2dd8385f55bec32c45592dfaa6028c691d31fc0d21bc"
+    },
+    "tsm_magazine_incendium": {
+      "line": "special",
+      "source": "shop+craft",
+      "signature": "abde7c0bd072a680ba25f7abb76e4f04da4ced0024470f5e0cd27821aa462bb5"
+    },
+    "tsm_grenade_mag": {
+      "line": "heavy",
+      "source": "craft",
+      "signature": "c6aa5e905e4ee7fe764e6246641f1cf24516596879e61ba3a579b2105c54f56a"
+    },
+    "tsm_20_ammo": {
+      "line": "heavy",
+      "source": "craft",
+      "signature": "2e904db22f7cefe00f486a35adaf650668dcbc412bbd250bd727a3238c1e57c0"
+    },
+    "tsm_b_rocket": {
+      "line": "heavy",
+      "source": "shop+craft",
+      "signature": "794c1f3afed82eb1f5519f85cfb3c0b6ff4b612270e93ec135b51ad8089b667f"
     }
   }
 }

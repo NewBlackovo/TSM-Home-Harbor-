@@ -15,8 +15,16 @@ PREFIX = "tsmhh_"
 LOT = PREFIX + "supplylot"
 GOODS = "workstation_goods"
 COLUMNS = {
+    "logistics": ("#73cab5", "Colony2", "后勤与舰务", "Logistics"),
     "quartermaster": ("#92c9bd", "WorkCampMining1", "被装保障", "Quartermaster"),
-    "industry": ("#e2ad72", "WorkCampMilitary2", "军械供应", "Armory"),
+    "industry": ("#e2ad72", "WorkCampMilitary2", "军械与光学", "Armory and optics"),
+    "security": ("#e78876", "WorkCampMilitary", "安保勤务", "Security"),
+    "ammunition": ("#a39fd8", "HabitationOutpost", "弹药勤务", "Ammunition"),
+    "specialty": ("#d8b580", "WorkCampResearchFacility1", "专项补给", "Special supplies"),
+}
+CATALOG = {
+    "security": ("安保", "Security"), "devicesmaintenance": ("设备维护", "Maintenance"),
+    "storage": ("储存", "Storage"), "medical": ("医疗", "Medical")
 }
 TIERS = {
     "basic": ("#ffbf00", "outpostmanagerworkstation"),
@@ -42,6 +50,7 @@ def load(root, name):
 
 def check_lines(lines, approved):
     seen, slots, outputs = set(), set(), set()
+    positions = {}
     for line in lines:
         key, column, tier, row = (line[k] for k in ("key", "category", "tier", "row"))
         require(re.fullmatch("[a-z]+", key) and key not in seen, "Duplicate or invalid station")
@@ -52,6 +61,12 @@ def check_lines(lines, approved):
         needs = line["needs"]
         require(len(set(needs)) == len(needs) and set(needs) <= seen and
                 bool(needs) == bool(seen), "Missing, cyclic or disconnected prerequisite")
+        position = (list(TIERS).index(tier), row)
+        require(all(positions[k] < position for k in needs), "Non-ascending prerequisite")
+        positions[key] = position
+        require(line["catalog"] in CATALOG, "Invalid catalog section")
+        require(re.fullmatch(r"#[0-9a-fA-F]{6}", line["color"]) and len(line["sprite"]) == 2
+                and all(type(x) is int and x >= 0 for x in line["sprite"]), "Invalid station sprite")
         seen.add(key)
         require(all(type(n) is int and n > 0 for n in
                     [line["cost"], line["points"], line["fpga"], line["steel"]]), "Invalid cost")
@@ -59,9 +74,13 @@ def check_lines(lines, approved):
         for product, lots in line["products"].items():
             require(re.fullmatch("tsm_[a-z0-9_]+", product) and product not in outputs
                     and approved.get(product, {}).get("line") == key, "Unapproved or duplicate output")
-            require(type(lots) is int and 1 <= lots <= 16, "Invalid lot count")
+            record = approved[product]
+            require(record.get("source") in {"craft", "shop+craft"} and
+                    re.fullmatch("[a-f0-9]{64}", record.get("signature", "")), "Incomplete source review")
+            require(type(lots) is int and 1 <= lots <= 20, "Invalid lot count")
             outputs.add(product)
-    require(outputs == set(approved) and seen == {"outfit", "armor", "accessories", "armory"},
+    require(outputs == set(approved) and {"outfit", "armor", "accessories", "armory"} <= seen
+            and {c for _, _, c in slots} == set(COLUMNS),
             "Incomplete production coverage")
     for tier in TIERS:
         rows = {r for t, r, _ in slots if t == tier}
@@ -111,16 +130,32 @@ def add_station(items, line, item_id, order):
 def summary(root=ROOT):
     lines = load(root, "industry")
     names = {s["key"]: s["tech"][0] for s in lines}
-    rows = ["| 课题 | 层级 | 前置课题 | 点数 | 工位 | 造价（马克 / 钢 / 电路） | 项目数 | 每件料包数 |",
-            "|---|---|---|---:|---|---:|---:|---:|"]
+    rows = ["| 课题 | 层级 | 前置课题 | 点数 | 工位 | 目录 | 造价（马克 / 钢 / 电路） | 项目数 | 每件料包数 |",
+            "|---|---|---|---:|---|---|---:|---:|---:|"]
     for line in lines:
         needs = "、".join(names[k] for k in line["needs"]) or "无"
         stage = {"basic": "基础", "advanced": "进阶"}[line["tier"]]
         amounts = list(line["products"].values())
         rows.append(f"| {line['tech'][0]} | {stage} | {needs} | {line['points']} | {line['bench'][0]} | "
-                    f"{line['cost']} / {line['steel']} / {line['fpga']} | {len(amounts)} | "
+                    f"{CATALOG[line['catalog']][0]} | {line['cost']} / {line['steel']} / {line['fpga']} | {len(amounts)} | "
                     f"{min(amounts)}–{max(amounts)} |")
     return "\n".join(rows)
+
+
+def product_guide(root=ROOT):
+    """Public guide uses identifiers only. Resolve workshop names locally with guide.py."""
+    lines = load(root, "industry")
+    total = sum(len(line["products"]) for line in lines)
+    rows = ["# 军工成品与单件消耗", "",
+            f"共 {len(lines)} 个工位、{total} 种成品。查找原物品 ID 即可定位工位。"
+            "每次只产一件，钢和塑料是制作料包的等价投入，不含建设成本。"
+            "回到[科研路线与建设清单](INDUSTRY.md)。"]
+    for line in lines:
+        rows.extend(["", f"## {line['bench'][0]} · {line['tech'][0]}", "",
+                     "| TSM 标识 | 料包 | 钢 | 塑料 |", "|---|---:|---:|---:|"])
+        for item, lots in line["products"].items():
+            rows.append(f"| `{item}` | {lots} | {2 * lots} | {lots} |")
+    return "\n".join(rows) + "\n"
 
 
 def render(root=ROOT):
@@ -128,15 +163,18 @@ def render(root=ROOT):
     check_lines(lines, load(root, "approved")["products"])
     items = ET.parse(root / "data/base.xml").getroot()
     catalog = items.find("Item/ItemCatalog")
-    support = ET.SubElement(catalog, "Category", identifier="devicesmaintenance")
-    add_entry(support, PREFIX + "packingbench", "engineering", 650, 3, 1)
+    sections = {c.get("identifier"): c for c in catalog.findall("Category")}
+    for section in CATALOG:
+        if section not in sections:
+            sections[section] = ET.SubElement(catalog, "Category", identifier=section)
+    add_entry(sections["devicesmaintenance"], PREFIX + "packingbench", "engineering", 650, 3, 1)
     tree = ET.Element("TechnologyTree", identifier="tsmhh_industry")
     techs = ET.Element("Technologies")
     texts = {
         "tsmhh_industry": ("TSM 军工", "TSM Industry"),
         "entityname.tsmhh_dispatch": ("TSM 军工目录", "TSM Industry Catalog"),
-        "entitydescription.tsmhh_dispatch": ("安保分类建造专业工位，设备维护分类建造备料台。",
-                                             "Specialist benches are in Security. Find the supply bench in maintenance."),
+        "entitydescription.tsmhh_dispatch": ("先在设备维护建备料台。各课题说明列出工位分类和料包用量。",
+                                             "Start with the supply bench in Maintenance. Research descriptions list categories and lot costs."),
         "tsmhh_dispatch.tooltip": ("完成工程研究后打开。各工位的课题在 TSM 军工页。",
                                    "Requires Engineering. Research each bench on the TSM Industry tab."),
         "entityname.tsmhh_packingbench": ("军需备料台", "Supply bench"),
@@ -166,14 +204,17 @@ def render(root=ROOT):
                           comparison="and")
         unlock = ET.SubElement(tech, "Unlock", tag="technologyunlock.catalogitem")
         ET.SubElement(unlock, "Replace", tag="[item]", value="entityname." + item_id)
-        add_entry(catalog.find("Category"), item_id, key, line["cost"], line["steel"], line["fpga"])
+        add_entry(sections[line["catalog"]], item_id, key, line["cost"], line["steel"], line["fpga"])
         add_station(items, line, item_id, order)
         cn, en = line["bench"]
         n = len(line["products"])
+        lo, hi = min(line["products"].values()), max(line["products"].values())
+        span = str(lo) if lo == hi else f"{lo}–{hi}"
+        section, area = CATALOG[line["catalog"]]
         texts["technologyname." + key] = line["tech"]
         texts["technologydescription." + key] = (
-            f"完成工程研究后，可在军工目录建造{cn}，也可在军事制造间安装。共 {n} 个项目。",
-            f"With Engineering, build the {en.lower()} from the catalog or fit it in the manufacturing room. Includes {n} projects.")
+            f"工程解锁后，在「{section}」建造{cn}或在制造间换装。共 {n} 项，每件消耗 {span} 份军需料包。",
+            f"With Engineering, build the {en.lower()} in {area} or fit it in the manufacturing room. {n} projects, {span} supply lots per item.")
         texts["entityname." + item_id] = line["bench"]
         texts["entitydescription." + item_id] = (
             "派一名居民并开启项目。全站共用军需料包，同款库存达到一件后暂停。",
@@ -197,4 +238,5 @@ if __name__ == "__main__":
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
         print(path)
+    (ROOT / "docs/PRODUCTS.md").write_bytes(product_guide().encode("utf-8"))
     print(summary())

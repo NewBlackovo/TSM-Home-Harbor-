@@ -1,16 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <TechnologyTree identifier="tsmhh_industry">
+  <Category identifier="tsmhh_logistics" color="#73cab5">
+    <Portrait texture="Content/Map/LocationPortraits/Colony2.png" origin="0.5,0" sourcerect="0,0,2160,1080" premultiplyalpha="false"/>
+  </Category>
   <Category identifier="tsmhh_quartermaster" color="#92c9bd">
     <Portrait texture="Content/Map/LocationPortraits/WorkCampMining1.png" origin="0.5,0" sourcerect="0,0,2160,1080" premultiplyalpha="false"/>
   </Category>
   <Category identifier="tsmhh_industry" color="#e2ad72">
     <Portrait texture="Content/Map/LocationPortraits/WorkCampMilitary2.png" origin="0.5,0" sourcerect="0,0,2160,1080" premultiplyalpha="false"/>
   </Category>
+  <Category identifier="tsmhh_security" color="#e78876">
+    <Portrait texture="Content/Map/LocationPortraits/WorkCampMilitary.png" origin="0.5,0" sourcerect="0,0,2160,1080" premultiplyalpha="false"/>
+  </Category>
+  <Category identifier="tsmhh_ammunition" color="#a39fd8">
+    <Portrait texture="Content/Map/LocationPortraits/HabitationOutpost.png" origin="0.5,0" sourcerect="0,0,2160,1080" premultiplyalpha="false"/>
+  </Category>
+  <Category identifier="tsmhh_specialty" color="#d8b580">
+    <Portrait texture="Content/Map/LocationPortraits/WorkCampResearchFacility1.png" origin="0.5,0" sourcerect="0,0,2160,1080" premultiplyalpha="false"/>
+  </Category>
   <Tier identifier="basic" color="#ffbf00" unlocktext="entityname.outpostmanagerworkstation">
     <Row prefabs="tsmhh_outfit"/>
-    <Row prefabs="tsmhh_armor,tsmhh_accessories"/>
+    <Row prefabs="tsmhh_cargo,tsmhh_armor,tsmhh_accessories"/>
+    <Row prefabs="tsmhh_storage,tsmhh_medic,tsmhh_handling,tsmhh_riot,tsmhh_pistolammo"/>
+    <Row prefabs="tsmhh_rescue,tsmhh_helmet,tsmhh_optics,tsmhh_sidearms,tsmhh_compactammo,tsmhh_shotshells"/>
   </Tier>
   <Tier identifier="advanced" color="#b6ffdb" unlocktext="entityname.op_researchterminal">
-    <Row prefabs="tsmhh_armory"/>
+    <Row prefabs="tsmhh_protection,tsmhh_armory,tsmhh_shotgun,tsmhh_rifleammo,tsmhh_feeders"/>
+    <Row prefabs="tsmhh_maritime,tsmhh_plates,tsmhh_rifles,tsmhh_grenades,tsmhh_sustained,tsmhh_boxed"/>
+    <Row prefabs="tsmhh_naval,tsmhh_hazard,tsmhh_marksman,tsmhh_breach,tsmhh_precision,tsmhh_special"/>
+    <Row prefabs="tsmhh_heavy"/>
   </Tier>
 </TechnologyTree>

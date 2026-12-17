@@ -5,6 +5,12 @@
       <Replace tag="[item]" value="entityname.tsmhh_outfit_bench"/>
     </Unlock>
   </Technology>
+  <Technology identifier="tsmhh_cargo" category="tsmhh_logistics" tier="basic" row="1" cost="5">
+    <Prerequisite identifiers="tsmhh_outfit" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_cargo_bench"/>
+    </Unlock>
+  </Technology>
   <Technology identifier="tsmhh_armor" category="tsmhh_quartermaster" tier="basic" row="1" cost="6">
     <Prerequisite identifiers="tsmhh_outfit" comparison="and"/>
     <Unlock tag="technologyunlock.catalogitem">
@@ -17,10 +23,178 @@
       <Replace tag="[item]" value="entityname.tsmhh_accessories_bench"/>
     </Unlock>
   </Technology>
+  <Technology identifier="tsmhh_storage" category="tsmhh_logistics" tier="basic" row="2" cost="6">
+    <Prerequisite identifiers="tsmhh_cargo" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_storage_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_medic" category="tsmhh_quartermaster" tier="basic" row="2" cost="7">
+    <Prerequisite identifiers="tsmhh_armor" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_medic_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_handling" category="tsmhh_industry" tier="basic" row="2" cost="6">
+    <Prerequisite identifiers="tsmhh_accessories" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_handling_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_riot" category="tsmhh_security" tier="basic" row="2" cost="6">
+    <Prerequisite identifiers="tsmhh_armor" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_riot_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_pistolammo" category="tsmhh_ammunition" tier="basic" row="2" cost="5">
+    <Prerequisite identifiers="tsmhh_accessories" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_pistolammo_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_rescue" category="tsmhh_logistics" tier="basic" row="3" cost="7">
+    <Prerequisite identifiers="tsmhh_storage" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_rescue_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_helmet" category="tsmhh_quartermaster" tier="basic" row="3" cost="8">
+    <Prerequisite identifiers="tsmhh_armor,tsmhh_accessories" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_helmet_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_optics" category="tsmhh_industry" tier="basic" row="3" cost="8">
+    <Prerequisite identifiers="tsmhh_handling" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_optics_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_sidearms" category="tsmhh_security" tier="basic" row="3" cost="8">
+    <Prerequisite identifiers="tsmhh_riot,tsmhh_pistolammo" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_sidearms_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_compactammo" category="tsmhh_ammunition" tier="basic" row="3" cost="6">
+    <Prerequisite identifiers="tsmhh_pistolammo" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_compactammo_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_shotshells" category="tsmhh_specialty" tier="basic" row="3" cost="6">
+    <Prerequisite identifiers="tsmhh_pistolammo" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_shotshells_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_protection" category="tsmhh_quartermaster" tier="advanced" row="0" cost="12">
+    <Prerequisite identifiers="tsmhh_medic,tsmhh_helmet" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_protection_bench"/>
+    </Unlock>
+  </Technology>
   <Technology identifier="tsmhh_armory" category="tsmhh_industry" tier="advanced" row="0" cost="12">
     <Prerequisite identifiers="tsmhh_armor,tsmhh_accessories" comparison="and"/>
     <Unlock tag="technologyunlock.catalogitem">
       <Replace tag="[item]" value="entityname.tsmhh_armory_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_shotgun" category="tsmhh_security" tier="advanced" row="0" cost="10">
+    <Prerequisite identifiers="tsmhh_sidearms,tsmhh_shotshells" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_shotgun_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_rifleammo" category="tsmhh_ammunition" tier="advanced" row="0" cost="9">
+    <Prerequisite identifiers="tsmhh_compactammo" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_rifleammo_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_feeders" category="tsmhh_specialty" tier="advanced" row="0" cost="9">
+    <Prerequisite identifiers="tsmhh_shotshells" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_feeders_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_maritime" category="tsmhh_logistics" tier="advanced" row="1" cost="14">
+    <Prerequisite identifiers="tsmhh_rescue,tsmhh_protection" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_maritime_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_plates" category="tsmhh_quartermaster" tier="advanced" row="1" cost="14">
+    <Prerequisite identifiers="tsmhh_protection" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_plates_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_rifles" category="tsmhh_industry" tier="advanced" row="1" cost="12">
+    <Prerequisite identifiers="tsmhh_armory,tsmhh_rifleammo" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_rifles_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_grenades" category="tsmhh_security" tier="advanced" row="1" cost="11">
+    <Prerequisite identifiers="tsmhh_armory,tsmhh_riot" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_grenades_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_sustained" category="tsmhh_ammunition" tier="advanced" row="1" cost="12">
+    <Prerequisite identifiers="tsmhh_armory,tsmhh_rifleammo" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_sustained_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_boxed" category="tsmhh_specialty" tier="advanced" row="1" cost="9">
+    <Prerequisite identifiers="tsmhh_feeders" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_boxed_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_naval" category="tsmhh_logistics" tier="advanced" row="2" cost="15">
+    <Prerequisite identifiers="tsmhh_maritime" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_naval_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_hazard" category="tsmhh_quartermaster" tier="advanced" row="2" cost="16">
+    <Prerequisite identifiers="tsmhh_plates" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_hazard_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_marksman" category="tsmhh_industry" tier="advanced" row="2" cost="14">
+    <Prerequisite identifiers="tsmhh_rifles,tsmhh_optics" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_marksman_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_breach" category="tsmhh_security" tier="advanced" row="2" cost="14">
+    <Prerequisite identifiers="tsmhh_grenades,tsmhh_rescue" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_breach_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_precision" category="tsmhh_ammunition" tier="advanced" row="2" cost="12">
+    <Prerequisite identifiers="tsmhh_sustained,tsmhh_optics" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_precision_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_special" category="tsmhh_specialty" tier="advanced" row="2" cost="14">
+    <Prerequisite identifiers="tsmhh_rifleammo,tsmhh_boxed" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_special_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_heavy" category="tsmhh_ammunition" tier="advanced" row="3" cost="16">
+    <Prerequisite identifiers="tsmhh_precision,tsmhh_breach" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_heavy_bench"/>
     </Unlock>
   </Technology>
 </Technologies>

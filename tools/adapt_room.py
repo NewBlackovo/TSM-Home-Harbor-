@@ -8,9 +8,9 @@ from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
 if __package__:
-    from .room import DESK, RECEIVER, ROOM_PATH, SLOT
+    from .room import DESK, RECEIVER, ROOM_PATH, SLOT, SLOT_RECT
 else:
-    from room import DESK, RECEIVER, ROOM_PATH, SLOT
+    from room import DESK, RECEIVER, ROOM_PATH, SLOT, SLOT_RECT
 
 ORIGINAL = "218b3499ee3b7b39c8765a4138db6cb8afcf3108bc43049b80acd6eac4684eab"
 BETA = "811bf7f3b7c5df1a76ce900c8aefff99a6736514c1a28796d79826cd0dd89ec9"
@@ -54,6 +54,7 @@ def adapt(original, beta):
     # WayPoint.Load reads the top-left corner of a 16 x 16 cell. Both end
     # nodes should be 8 units inside the hull and still inside their door.
     by_id["97"].set("x", "328")
+    by_id["36"].set("rect", ",".join(map(str, SLOT_RECT)))
     for number, key in (("35", RECEIVER), ("36", SLOT), ("105", DESK)):
         item = by_id[number]
         item.attrib.update(identifier=key, Tags=prefabs[key].get("tags"),

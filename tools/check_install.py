@@ -115,13 +115,20 @@ def audit_room(game, pack, packages):
             path = registration.get("file")
             source = directory / path[len("%ModDir%/"):] if path.startswith("%ModDir%/") else game / path
             root = ET.parse(source).getroot()
-            for node in (root if tag == "Structure" else root.iter()):
-                if tag == "Item" and node.tag.lower() != "item":
-                    continue
+            # Prefab names need not be "Item". Ignore nested recipe references.
+            for node in definitions(root):
                 attrs = {k.lower(): v.lower() for k, v in node.attrib.items()}
                 refs[tag].discard(attrs.get("identifier", node.tag.lower()))
     require(not any(refs.values()), f"Missing room definitions: {refs}")
     print("Room structure, equipment, construction and production references OK")
+
+
+def definitions(root):
+    for node in root:
+        if node.tag.lower() == "override":
+            yield from definitions(node)
+        else:
+            yield node
 
 
 def reference_files(content):

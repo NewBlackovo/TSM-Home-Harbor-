@@ -16,7 +16,7 @@
   <rect width="1240" height="530" rx="20" fill="#102432"/>
   <text x="55" y="60" font-size="30" font-weight="700">军事制造间</text>
   <text x="256" y="59" font-size="17" fill="#95bbb8">TSM  /  HOME &amp; HARBOR</text>
-  <text x="1180" y="59" text-anchor="end" class="small">0.3.1　·　功能示意　/　舱内 1089 × 208</text>
+  <text x="1180" y="59" text-anchor="end" class="small">0.3.2　·　功能示意　/　舱内 1089 × 208</text>
   <rect x="52" y="160" width="1139" height="304" rx="8" fill="#283f4f"/>
   <rect x="76" y="208" width="1089" height="208" fill="#102432" stroke="#72929e" stroke-width="2"/>
   <rect x="76" y="208" width="1089" height="208" fill="url(#grid)"/>
@@ -24,7 +24,7 @@
     <g class="hint">
       <text x="391" y="131">TSM 手动设备</text>
       <text x="644" y="112" style="fill:#f6c388">专业工位</text>
-      <text x="644" y="137" class="small">四选一</text>
+      <text x="644" y="137" class="small">33 选 1</text>
       <text x="779" y="112" style="fill:#9cdbb6">备料收货</text>
       <text x="779" y="137" class="small">固定柜</text>
       <text x="1033" y="112" style="fill:#9acdf9">基础研究</text>
@@ -43,7 +43,7 @@
       <rect x="875" y="214" width="108" height="123" rx="5"/>
       <rect x="920" y="366" width="64" height="48" rx="4"/>
       <rect x="190" y="216" width="71" height="71" rx="4"/>
-      <rect x="629" y="224" width="87" height="187" rx="5" stroke="#f3c38a" fill="#624831"/>
+      <rect x="629" y="225" width="86" height="186" rx="5" stroke="#f3c38a" fill="#624831"/>
       <rect x="717" y="224" width="87" height="187" rx="5" stroke="#9cdbb6" fill="#265748"/>
       <rect x="990" y="229" width="87" height="187" rx="5" stroke="#9acdf9" fill="#29577a"/>
     </g>

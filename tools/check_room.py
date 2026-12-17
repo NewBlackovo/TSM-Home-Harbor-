@@ -51,6 +51,16 @@ def check_layout(room, prefabs):
                 and entity.get("linked") is None, "Invalid room equipment")
     require(parts["36"].find("ItemContainer") is None and
             parts["35"].find("ItemContainer").get("contained") == "," * 19, "Invalid cabinet")
+    width, height = map(int, parts["36"].get("rect").split(",")[2:])
+    require(width % 2 == height % 2 == 0, "Half-pixel swap center")
+    for part in prefabs.values():
+        swap = part.find("SwappableItem")
+        if swap is not None:
+            sprite = part.find("Sprite")
+            size = tuple(map(int, sprite.get("sourcerect").split(",")[2:]))
+            require(float(part.get("scale")) == float(parts["36"].get("Scale")) == 0.5
+                    and size == (width*2, height*2) and swap.get("origin") == f"{width},{height}",
+                    "Inconsistent swap geometry")
     require({n.get("Text") for n in room.iter("ItemLabel")} ==
             {key for key in LABELS if key.startswith("tsmhh.label.")}, "Room signage")
     linked = {n.get("ID"): n.get("linked") for n in room.findall("Item") if n.get("linked")}

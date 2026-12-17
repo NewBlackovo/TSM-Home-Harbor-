@@ -6,6 +6,9 @@ ROOM_PATH = "Map/TSMHH_ManufacturingRoom.sub"
 MODULE = "tsmhh_manufacturing_module"
 RECEIVER = "tsmhh_room_receiving"
 SLOT = "tsmhh_room_slot"
+# Keep both dimensions even. Item.Replace rounds half-pixel centers and drifts
+# horizontally on the previous 87 x 187 footprint. Keep the original floor line.
+SLOT_RECT = (-192, 103, 86, 186)
 DESK = "tsmhh_room_research"
 SWAP = "tsmhh_room_swap"
 LABELS = {
@@ -31,8 +34,10 @@ def cabinet(items, texts, key, names, descriptions, color, tags):
 
 
 def mount(item, price):
+    width, height = SLOT_RECT[2:]
+    item.find("Sprite").set("sourcerect", f"1,1,{width*2},{height*2}")
     swap = ET.SubElement(item, "SwappableItem", price=str(price), canbebought=str(bool(price)).lower(),
-                         swapidentifier=SWAP, origin="87.5,187", blockedsubmarinetypes="Player")
+                         swapidentifier=SWAP, origin=f"{width},{height}", blockedsubmarinetypes="Player")
     if price:
         swap.set("replacementonuninstall", SLOT)
 
@@ -89,7 +94,7 @@ def render_room(items, lines, texts):
         "Assign one resident to basic research. Advanced research still needs the original facility."),
         "130,184,218,255", "workstation")
     station = ET.SubElement(desk, "WorkstationComponent", JobTitle="dwellerjob.researcher",
-                            MaxAssignedNPCs="1", IndicatorColor="130,184,218,255", MenuOrder="10")
+                            MaxAssignedNPCs="1", IndicatorColor="130,184,218,255", MenuOrder=str(6 + len(lines)))
     research = ET.SubElement(station, "ResourceGenerator", unlockresearchtiers="basic")
     ET.SubElement(research, "ProducedResource", identifier="researchpoints", amount="1", interval="1")
     return {"Map/Modules.xml": modules, "Map/SwappableInfos.xml": swaps, "Map/RoomItems.xml": room}

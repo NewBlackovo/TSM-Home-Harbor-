@@ -8,11 +8,11 @@ from zipfile import ZipFile, ZipInfo
 if __package__:
     from .check_room import validate_room
     from .room import ROOM_PATH
-    from .industry import render, require, summary
+    from .industry import load, product_guide, render, require, summary
 else:
     from check_room import validate_room
     from room import ROOM_PATH
-    from industry import render, require, summary
+    from industry import load, product_guide, render, require, summary
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = {
@@ -31,6 +31,7 @@ DOCS = {
     "docs/README", "docs/PROJECT_DESIGN", "docs/ARCHITECTURE",
     "docs/NATIVE_CAPABILITIES", "docs/LORE_REFERENCE", "docs/BALANCE",
     "docs/DECISIONS", "docs/ASSET_REQUIREMENTS", "docs/ROADMAP",
+    "docs/PRODUCTS",
     "docs/MANUFACTURING_ROOM", "docs/INDUSTRY", "docs/SAVE_COMPATIBILITY", "docs/TEST_PLAN", "docs/TEST_REPORT",
 }
 
@@ -67,10 +68,11 @@ def validate(package):
             "Unexpected registration")
 
     items = roots["Items.xml"]
+    count = len(load(package.parent, "industry"))
     catalogs = roots["Catalog.xml"]
     ids = [i.get("identifier") for i in items]
     require(items.tag == "Items" and all(i.tag == "Item" and i.get("identifier", "").startswith("tsmhh_")
-            for i in items) and len(ids) == len(set(ids)) == 7, "Unexpected item definition")
+            for i in items) and len(ids) == len(set(ids)) == count + 3, "Unexpected item definition")
     require(catalogs.tag == "OutpostCatalogs" and len(catalogs) == 1 and
             catalogs[0].tag == "OutpostCatalog" and
             catalogs[0].get("identifier") == catalogs[0].get("CatalogItemIdentifier") ==
@@ -82,12 +84,12 @@ def validate(package):
     tree = roots["TechnologyTree.xml"]
     positions = [(i, tier.get("identifier"), str(r)) for tier in tree.findall("Tier")
                  for r, row in enumerate(tier.findall("Row")) for i in row.get("prefabs").split(",")]
-    require(tree.get("identifier") == "tsmhh_industry" and len(positions) == len(nodes) == 4 and
+    require(tree.get("identifier") == "tsmhh_industry" and len(positions) == len(nodes) == count and
             set(positions) == {(i, n.get("tier"), n.get("row")) for i, n in nodes.items()},
             "Research layout mismatch")
     entries = items.findall("Item/ItemCatalog/Category/CatalogItem")
     gates = {n.get("identifier"): n.find("RequiredResearch").get("identifier") for n in entries}
-    require(len(entries) == 5 and gates == {"tsmhh_packingbench": "engineering",
+    require(len(entries) == count + 1 and gates == {"tsmhh_packingbench": "engineering",
             **{k + "_bench": k for k in nodes}}, "Research gate mismatch")
     for key, tech in nodes.items():
         unlock = tech.find("Unlock/Replace")
@@ -143,6 +145,8 @@ def check_docs(root, version):
         require(body.startswith("# ") and len(body.strip()) >= 100, f"Empty page: {page}")
         if page.name == "INDUSTRY.md":
             require(summary(root) in body, "Industry summary is out of date")
+        if page.name == "PRODUCTS.md":
+            require(product_guide(root) == body, "Product guide is out of date")
         if page.name in {"PROJECT_STATUS.md", "HANDOFF.md", "CHANGELOG.md", "TEST_REPORT.md"}:
             require(re.search(r"(?<![\d.])" + re.escape(version) + r"(?![\d.])", body),
                     f"Missing package version in {page}")

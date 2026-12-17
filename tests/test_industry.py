@@ -49,7 +49,7 @@ class IndustryTests(unittest.TestCase):
         start = {"tsmhh_outfit"}
         branches = {"tsmhh_armor", "tsmhh_accessories"}
         self.assertEqual({key for key, pre in requirements.items() if not pre}, start)
-        self.assertEqual({key for key, pre in requirements.items() if pre == start}, branches)
+        self.assertEqual({key for key, pre in requirements.items() if pre == start}, branches | {"tsmhh_cargo"})
         self.assertEqual(requirements["tsmhh_armory"], branches)
         self.assertEqual(nodes.find("./Technology[@identifier='tsmhh_armory']").get("tier"), "advanced")
 
@@ -71,4 +71,51 @@ class IndustryTests(unittest.TestCase):
             self.assertEqual(recipe.find("Requirement").attrib, {"item": output, "condition": "eq 0"})
             outputs.append(output)
         self.assertCountEqual(outputs, self.approved.keys())
-        self.assertEqual(len(outputs), 11)
+        self.assertEqual(len(outputs), 178)
+
+    def test_all_unlocks_reachable(self):
+        self.assertEqual(len(self.lines), 33)
+        paths = {}
+        for line in self.lines:
+            path = {line["key"]}
+            for pre in line["needs"]:
+                path |= paths[pre]
+            self.assertIn("outfit", path)
+            paths[line["key"]] = path
+        self.assertTrue({"optics", "rifles", "armory"} <= paths["marksman"])
+        self.assertTrue({"breach", "precision", "sustained"} <= paths["heavy"])
+        self.assertEqual(sum(line["points"] for line in self.lines), 319)
+
+    def test_unreviewed_source(self):
+        next(iter(self.approved.values()))["signature"] = "missing"
+        with self.assertRaisesRegex(ValueError, "source review"):
+            check_lines(self.lines, self.approved)
+
+    def test_no_talent_or_abandoned_outputs(self):
+        for key in ("rsmagazine", "grenade_fire", "bulletproof", "old_uniform",
+                    "old_vest", "beret", "trashcan", "plastic", "item_box", "renou"):
+            self.assertNotIn("tsm_" + key, self.approved)
+
+    def test_no_same_row_prerequisite(self):
+        self.lines[2]["needs"] = ["cargo"]
+        with self.assertRaisesRegex(ValueError, "Non-ascending"):
+            check_lines(self.lines, self.approved)
+
+    def test_catalog_assignment(self):
+        xml = ET.fromstring(render()["Items.xml"])
+        groups = {entry.get("identifier"): group.get("identifier")
+                  for group in xml.findall(".//Category") for entry in group}
+        self.assertEqual(len(groups), 34)
+        for line in self.lines:
+            self.assertEqual(groups["tsmhh_" + line["key"] + "_bench"], line["catalog"])
+
+    def test_all_projects_cost_and_cap(self):
+        for path in ("Items.xml", "Map/RoomItems.xml"):
+            xml = ET.fromstring(render()[path])
+            recipes = {r.find("ProducedItem").get("item"): r for r in xml.iter("ConvertItem")}
+            for line in self.lines:
+                for product, cost in line["products"].items():
+                    rec = recipes[product]
+                    self.assertEqual(rec.find("ConsumedItem").get("amount"), str(cost))
+                    self.assertEqual(rec.find("Requirement").attrib, {"item": product, "condition": "eq 0"})
+                    self.assertEqual(rec.find("ProducedItem").get("Amount"), "1")

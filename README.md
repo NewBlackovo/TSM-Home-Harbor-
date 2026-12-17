@@ -2,11 +2,11 @@
 
 [![构建与检查](https://github.com/NewBlackovo/TSM-Home-Harbor-/actions/workflows/verify.yml/badge.svg)](https://github.com/NewBlackovo/TSM-Home-Harbor-/actions/workflows/verify.yml)
 
-**0.3.0 军事制造间开发版**　完成工程研究后，可扩建一间带基础研究席、备料收货柜和可换工位的军事制造间。被装、防具、配件和武器共 11 个 TSM 原包项目，四种专业工位按课题解锁。独立目录仍可使用。
+**0.3.2 军工扩展开发版**　六个科研方向、33 项课题、178 种 TSM 成品。可建独立工位，也可扩建军事制造间，通过一个安装位按需换装。第一批补给从单兵装备保障和备料台开始。
 
-[制造间布局、版本分析与操作步骤](docs/MANUFACTURING_ROOM.md) · [查看科研路线、建设成本与首次生产示例](docs/INDUSTRY.md)
+[科研路线和建造成本](docs/INDUSTRY.md) · [按工位查成品](docs/PRODUCTS.md) · [制造间布局](docs/MANUFACTURING_ROOM.md)
 
-客户端与专服程序集已识别房间、左右接口、固定席位和四种换装映射。新战役中的拼接、通行、派工、取货与联机同步仍待实测。
+本体客户端与专服可读取新增预制体。本轮未完成 Home & Harbor 战役和联机验收。不要与旧 beta.1 混装。运行 `python tools/guide.py` 可生成离线查询页。
 
 **仅用于隔离的新战役。** 需要 Barotrauma、Home & Harbor、[T.S.M MISSIONS](https://steamcommunity.com/sharedfiles/filedetails/?id=2852411866) 及其依赖。仓库只提供附属包，暂用游戏内置贴图。
 

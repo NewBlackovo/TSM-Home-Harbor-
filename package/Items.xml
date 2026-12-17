@@ -8,24 +8,54 @@
     <ItemCatalog blueprintitem="blueprint" DrawHUDWhenEquipped="true" msg="ItemMsgDetach" DisallowPlacingOverAnyCatalogItemByDefault="true" DisallowAttachingOverTags="container,planter,engine,reactor,command,largeswappabledevice" RemoveIfNotInPlayerInventoryOrOutpostLevel="true" RemoveIfLevelChanged="true">
       <GUIFrame relativesize="0.3,0.7" anchor="TopRight" style="GUIFrame" hidedragicons="true"/>
       <Category identifier="security">
-        <CatalogItem identifier="tsmhh_outfit_bench" cost="850" attachestofloor="true" maxperoutpost="2">
-          <RequiredResearch identifier="tsmhh_outfit"/>
-          <ResourceCost item="steel" amount="3"/>
-          <ResourceCost item="fpgacircuit" amount="1"/>
-        </CatalogItem>
         <CatalogItem identifier="tsmhh_armor_bench" cost="1150" attachestofloor="true" maxperoutpost="2">
           <RequiredResearch identifier="tsmhh_armor"/>
           <ResourceCost item="steel" amount="4"/>
           <ResourceCost item="fpgacircuit" amount="1"/>
         </CatalogItem>
-        <CatalogItem identifier="tsmhh_accessories_bench" cost="1250" attachestofloor="true" maxperoutpost="2">
-          <RequiredResearch identifier="tsmhh_accessories"/>
-          <ResourceCost item="steel" amount="3"/>
+        <CatalogItem identifier="tsmhh_riot_bench" cost="1200" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_riot"/>
+          <ResourceCost item="steel" amount="4"/>
+          <ResourceCost item="fpgacircuit" amount="1"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_sidearms_bench" cost="1550" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_sidearms"/>
+          <ResourceCost item="steel" amount="4"/>
           <ResourceCost item="fpgacircuit" amount="2"/>
         </CatalogItem>
         <CatalogItem identifier="tsmhh_armory_bench" cost="2100" attachestofloor="true" maxperoutpost="2">
           <RequiredResearch identifier="tsmhh_armory"/>
           <ResourceCost item="steel" amount="6"/>
+          <ResourceCost item="fpgacircuit" amount="3"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_shotgun_bench" cost="2000" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_shotgun"/>
+          <ResourceCost item="steel" amount="5"/>
+          <ResourceCost item="fpgacircuit" amount="2"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_maritime_bench" cost="2400" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_maritime"/>
+          <ResourceCost item="steel" amount="6"/>
+          <ResourceCost item="fpgacircuit" amount="3"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_rifles_bench" cost="2250" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_rifles"/>
+          <ResourceCost item="steel" amount="6"/>
+          <ResourceCost item="fpgacircuit" amount="3"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_grenades_bench" cost="1700" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_grenades"/>
+          <ResourceCost item="steel" amount="4"/>
+          <ResourceCost item="fpgacircuit" amount="3"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_marksman_bench" cost="2550" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_marksman"/>
+          <ResourceCost item="steel" amount="6"/>
+          <ResourceCost item="fpgacircuit" amount="4"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_breach_bench" cost="2150" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_breach"/>
+          <ResourceCost item="steel" amount="5"/>
           <ResourceCost item="fpgacircuit" amount="3"/>
         </CatalogItem>
       </Category>
@@ -34,6 +64,125 @@
           <RequiredResearch identifier="engineering"/>
           <ResourceCost item="steel" amount="3"/>
           <ResourceCost item="fpgacircuit" amount="1"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_accessories_bench" cost="1250" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_accessories"/>
+          <ResourceCost item="steel" amount="3"/>
+          <ResourceCost item="fpgacircuit" amount="2"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_handling_bench" cost="1200" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_handling"/>
+          <ResourceCost item="steel" amount="3"/>
+          <ResourceCost item="fpgacircuit" amount="2"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_helmet_bench" cost="1500" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_helmet"/>
+          <ResourceCost item="steel" amount="4"/>
+          <ResourceCost item="fpgacircuit" amount="2"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_optics_bench" cost="1600" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_optics"/>
+          <ResourceCost item="steel" amount="3"/>
+          <ResourceCost item="fpgacircuit" amount="3"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_feeders_bench" cost="1550" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_feeders"/>
+          <ResourceCost item="steel" amount="4"/>
+          <ResourceCost item="fpgacircuit" amount="2"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_naval_bench" cost="2600" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_naval"/>
+          <ResourceCost item="steel" amount="7"/>
+          <ResourceCost item="fpgacircuit" amount="4"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_special_bench" cost="2300" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_special"/>
+          <ResourceCost item="steel" amount="5"/>
+          <ResourceCost item="fpgacircuit" amount="4"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_heavy_bench" cost="2600" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_heavy"/>
+          <ResourceCost item="steel" amount="7"/>
+          <ResourceCost item="fpgacircuit" amount="4"/>
+        </CatalogItem>
+      </Category>
+      <Category identifier="storage">
+        <CatalogItem identifier="tsmhh_outfit_bench" cost="850" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_outfit"/>
+          <ResourceCost item="steel" amount="3"/>
+          <ResourceCost item="fpgacircuit" amount="1"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_cargo_bench" cost="800" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_cargo"/>
+          <ResourceCost item="steel" amount="3"/>
+          <ResourceCost item="fpgacircuit" amount="1"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_storage_bench" cost="950" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_storage"/>
+          <ResourceCost item="steel" amount="4"/>
+          <ResourceCost item="fpgacircuit" amount="1"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_pistolammo_bench" cost="900" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_pistolammo"/>
+          <ResourceCost item="steel" amount="3"/>
+          <ResourceCost item="fpgacircuit" amount="1"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_compactammo_bench" cost="1100" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_compactammo"/>
+          <ResourceCost item="steel" amount="3"/>
+          <ResourceCost item="fpgacircuit" amount="1"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_shotshells_bench" cost="1050" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_shotshells"/>
+          <ResourceCost item="steel" amount="3"/>
+          <ResourceCost item="fpgacircuit" amount="1"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_rifleammo_bench" cost="1500" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_rifleammo"/>
+          <ResourceCost item="steel" amount="4"/>
+          <ResourceCost item="fpgacircuit" amount="2"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_sustained_bench" cost="2000" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_sustained"/>
+          <ResourceCost item="steel" amount="6"/>
+          <ResourceCost item="fpgacircuit" amount="2"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_boxed_bench" cost="1550" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_boxed"/>
+          <ResourceCost item="steel" amount="5"/>
+          <ResourceCost item="fpgacircuit" amount="2"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_precision_bench" cost="1950" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_precision"/>
+          <ResourceCost item="steel" amount="5"/>
+          <ResourceCost item="fpgacircuit" amount="3"/>
+        </CatalogItem>
+      </Category>
+      <Category identifier="medical">
+        <CatalogItem identifier="tsmhh_medic_bench" cost="1350" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_medic"/>
+          <ResourceCost item="steel" amount="4"/>
+          <ResourceCost item="fpgacircuit" amount="2"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_rescue_bench" cost="1300" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_rescue"/>
+          <ResourceCost item="steel" amount="4"/>
+          <ResourceCost item="fpgacircuit" amount="2"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_protection_bench" cost="2250" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_protection"/>
+          <ResourceCost item="steel" amount="6"/>
+          <ResourceCost item="fpgacircuit" amount="3"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_plates_bench" cost="2450" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_plates"/>
+          <ResourceCost item="steel" amount="6"/>
+          <ResourceCost item="fpgacircuit" amount="4"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_hazard_bench" cost="2750" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_hazard"/>
+          <ResourceCost item="steel" amount="6"/>
+          <ResourceCost item="fpgacircuit" amount="5"/>
         </CatalogItem>
       </Category>
     </ItemCatalog>
@@ -67,11 +216,6 @@
     <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="6" SkillIdentifier="mechanical" IndicatorColor="159,209,187,255">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
-          <Requirement item="tsm_old_uniform" condition="eq 0"/>
-          <ConsumedItem item="tsmhh_supplylot" amount="2"/>
-          <ProducedItem item="tsm_old_uniform" Amount="1"/>
-        </ConvertItem>
-        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_weaponbackpack_new" condition="eq 0"/>
           <ConsumedItem item="tsmhh_supplylot" amount="3"/>
           <ProducedItem item="tsm_weaponbackpack_new" Amount="1"/>
@@ -81,17 +225,69 @@
           <ConsumedItem item="tsmhh_supplylot" amount="4"/>
           <ProducedItem item="tsm_bag_med" Amount="1"/>
         </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_mingfu_uniform" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_mingfu_uniform" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_sundawn_uniform" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="5"/>
+          <ProducedItem item="tsm_sundawn_uniform" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_advanced_uniform" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="5"/>
+          <ProducedItem item="tsm_advanced_uniform" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_cargo_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="137,187,170,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="0,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="7" SkillIdentifier="mechanical" IndicatorColor="137,187,170,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_danger_box" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_danger_box" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_toolbox" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="5"/>
+          <ProducedItem item="tsm_toolbox" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_bag_small" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="2"/>
+          <ProducedItem item="tsm_bag_small" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_bag_medium" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_bag_medium" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_bag_big" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="5"/>
+          <ProducedItem item="tsm_bag_big" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_bag_heavy_big" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="8"/>
+          <ProducedItem item="tsm_bag_heavy_big" Amount="1"/>
+        </ConvertItem>
       </ResourceGenerator>
     </WorkstationComponent>
   </Item>
   <Item identifier="tsmhh_armor_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="128,182,199,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="7" SkillIdentifier="mechanical" IndicatorColor="128,182,199,255">
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="8" SkillIdentifier="mechanical" IndicatorColor="128,182,199,255">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
-          <Requirement item="tsm_bulletproof" condition="eq 0"/>
-          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
-          <ProducedItem item="tsm_bulletproof" Amount="1"/>
+          <Requirement item="tsm_general_vest" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_general_vest" Amount="1"/>
         </ConvertItem>
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_fast_helmet" condition="eq 0"/>
@@ -103,17 +299,17 @@
   </Item>
   <Item identifier="tsmhh_accessories_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="227,183,108,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,336,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="8" SkillIdentifier="mechanical" IndicatorColor="227,183,108,255">
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="9" SkillIdentifier="mechanical" IndicatorColor="227,183,108,255">
       <ResourceGenerator MaximumRecipesPerTick="1">
-        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
-          <Requirement item="tsm_sighting_pistols" condition="eq 0"/>
-          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
-          <ProducedItem item="tsm_sighting_pistols" Amount="1"/>
-        </ConvertItem>
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_sight_c79" condition="eq 0"/>
           <ConsumedItem item="tsmhh_supplylot" amount="7"/>
           <ProducedItem item="tsm_sight_c79" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_sighting_pistols" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_sighting_pistols" Amount="1"/>
         </ConvertItem>
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_flashlight" condition="eq 0"/>
@@ -125,12 +321,476 @@
           <ConsumedItem item="tsmhh_supplylot" amount="2"/>
           <ProducedItem item="tsm_flashlight_t" Amount="1"/>
         </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_jgzsq" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="5"/>
+          <ProducedItem item="tsm_jgzsq" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_storage_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="117,199,179,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="0,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="10" SkillIdentifier="mechanical" IndicatorColor="117,199,179,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_qc_ammo_box_white" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_qc_ammo_box_white" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_qc_ammo_box_brown" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_qc_ammo_box_brown" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_qc_ammo_box_blue" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_qc_ammo_box_blue" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_qc_parts_box" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_qc_parts_box" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_qc_weapon_box" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_qc_weapon_box" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_qc_armor_box" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_qc_armor_box" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_medic_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="139,208,221,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="11" SkillIdentifier="mechanical" IndicatorColor="139,208,221,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_helmet_screen" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="5"/>
+          <ProducedItem item="tsm_helmet_screen" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_medical_vest" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_medical_vest" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_medic_helmet" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="6"/>
+          <ProducedItem item="tsm_medic_helmet" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_sight_hamr" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="6"/>
+          <ProducedItem item="tsm_sight_hamr" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_portable_armor_repair_kit" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_portable_armor_repair_kit" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_handling_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="230,205,136,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,336,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="12" SkillIdentifier="mechanical" IndicatorColor="230,205,136,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_grip_straight" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_grip_straight" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_grip_cqr" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_grip_cqr" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_grip_triangle" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_grip_triangle" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_grip_thumb" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_grip_thumb" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_grip_light" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_grip_light" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_grip_straight_light" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_grip_straight_light" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_advanced_barrel" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="5"/>
+          <ProducedItem item="tsm_advanced_barrel" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_shotgun_choke" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_shotgun_choke" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_reload_speed" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_reload_speed" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_stock_pistols" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_stock_pistols" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_shotgun_bulletbag" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_shotgun_bulletbag" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_riot_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="137,163,214,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="1024,672,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="13" SkillIdentifier="mechanical" IndicatorColor="137,163,214,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_stunbaton_melee" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_stunbaton_melee" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_round_riotshields" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="5"/>
+          <ProducedItem item="tsm_round_riotshields" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_square_riotshields" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="7"/>
+          <ProducedItem item="tsm_square_riotshields" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_pistolammo_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="184,177,234,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="0,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="14" SkillIdentifier="mechanical" IndicatorColor="184,177,234,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_handcannonround_copper" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="1"/>
+          <ProducedItem item="tsm_handcannonround_copper" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_9_krmag" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="1"/>
+          <ProducedItem item="tsm_9_krmag" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_9_drum" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="2"/>
+          <ProducedItem item="tsm_9_drum" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_1143_mag" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="2"/>
+          <ProducedItem item="tsm_1143_mag" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_127_mag" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="2"/>
+          <ProducedItem item="tsm_127_mag" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_m1_mag" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="1"/>
+          <ProducedItem item="tsm_m1_mag" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_rescue_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="106,202,216,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="0,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="15" SkillIdentifier="mechanical" IndicatorColor="106,202,216,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_daylight" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="2"/>
+          <ProducedItem item="tsm_daylight" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_pmf_melee" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_pmf_melee" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_pqc_melee" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_pqc_melee" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_extinguishergrenade" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="1"/>
+          <ProducedItem item="tsm_extinguishergrenade" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_zy_backpack" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="5"/>
+          <ProducedItem item="tsm_zy_backpack" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_helmet_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="145,171,197,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="16" SkillIdentifier="mechanical" IndicatorColor="145,171,197,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_helmet_thermalgoggles" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="7"/>
+          <ProducedItem item="tsm_helmet_thermalgoggles" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_ballistic_faceshield_aerjin" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="5"/>
+          <ProducedItem item="tsm_ballistic_faceshield_aerjin" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_helmet_flashlight" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_helmet_flashlight" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_helmet_nvd" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_helmet_nvd" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_optics_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="233,167,92,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,336,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="17" SkillIdentifier="mechanical" IndicatorColor="233,167,92,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_sight_reddot" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_sight_reddot" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_sight_holographic" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_sight_holographic" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_sight_double" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="5"/>
+          <ProducedItem item="tsm_sight_double" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_sight_tripled" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="5"/>
+          <ProducedItem item="tsm_sight_tripled" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_sight_pso" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="5"/>
+          <ProducedItem item="tsm_sight_pso" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_sight_okp7" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="5"/>
+          <ProducedItem item="tsm_sight_okp7" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_sight_acog" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="6"/>
+          <ProducedItem item="tsm_sight_acog" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_sight_thermal" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="8"/>
+          <ProducedItem item="tsm_sight_thermal" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_95_sight" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_95_sight" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_03_sight" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="5"/>
+          <ProducedItem item="tsm_03_sight" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_sidearms_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="201,140,129,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="1024,672,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="18" SkillIdentifier="mechanical" IndicatorColor="201,140,129,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_92_pistols" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_92_pistols" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_pps43" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_pps43" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_m3" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_m3" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_1921" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="5"/>
+          <ProducedItem item="tsm_1921" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_js9" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="6"/>
+          <ProducedItem item="tsm_js9" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_ump45" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="7"/>
+          <ProducedItem item="tsm_ump45" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_compactammo_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="171,154,218,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="0,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="19" SkillIdentifier="mechanical" IndicatorColor="171,154,218,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_9_smgmag_cj" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="2"/>
+          <ProducedItem item="tsm_9_smgmag_cj" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_9_smgmag_kr" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="1"/>
+          <ProducedItem item="tsm_9_smgmag_kr" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_9_smgmag_krcj" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="2"/>
+          <ProducedItem item="tsm_9_smgmag_krcj" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_9_smgmag_drum" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="2"/>
+          <ProducedItem item="tsm_9_smgmag_drum" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_57_smgmag" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="1"/>
+          <ProducedItem item="tsm_57_smgmag" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_46_smgmag" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="1"/>
+          <ProducedItem item="tsm_46_smgmag" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_45_smgmag_kr" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="2"/>
+          <ProducedItem item="tsm_45_smgmag_kr" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_shotshells_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="186,152,99,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,336,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="20" SkillIdentifier="mechanical" IndicatorColor="186,152,99,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_12_ld" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="1"/>
+          <ProducedItem item="tsm_12_ld" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_12_jx" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="1"/>
+          <ProducedItem item="tsm_12_jx" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_12_apdt" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="1"/>
+          <ProducedItem item="tsm_12_apdt" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_12_lx" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="1"/>
+          <ProducedItem item="tsm_12_lx" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_12_hz" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="1"/>
+          <ProducedItem item="tsm_12_hz" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_shotgunammo_4_db" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="1"/>
+          <ProducedItem item="tsm_shotgunammo_4_db" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_sabot" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="1"/>
+          <ProducedItem item="tsm_sabot" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_protection_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="111,159,216,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="21" SkillIdentifier="mechanical" IndicatorColor="111,159,216,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_map_suit" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="12"/>
+          <ProducedItem item="tsm_map_suit" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_ow_suit" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="10"/>
+          <ProducedItem item="tsm_ow_suit" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_heavy_vest" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="7"/>
+          <ProducedItem item="tsm_heavy_vest" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_ballisticplate_vest" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="9"/>
+          <ProducedItem item="tsm_ballisticplate_vest" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_mingfu_vest" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="8"/>
+          <ProducedItem item="tsm_mingfu_vest" Amount="1"/>
+        </ConvertItem>
       </ResourceGenerator>
     </WorkstationComponent>
   </Item>
   <Item identifier="tsmhh_armory_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="222,145,122,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="1024,672,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="9" SkillIdentifier="mechanical" IndicatorColor="222,145,122,255">
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="22" SkillIdentifier="mechanical" IndicatorColor="222,145,122,255">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_lm_m249" condition="eq 0"/>
@@ -138,9 +798,536 @@
           <ProducedItem item="tsm_lm_m249" Amount="1"/>
         </ConvertItem>
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_fkj_jts" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="7"/>
+          <ProducedItem item="tsm_fkj_jts" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_fpss" condition="eq 0"/>
           <ConsumedItem item="tsmhh_supplylot" amount="6"/>
           <ProducedItem item="tsm_fpss" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_shotgun_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="222,134,116,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="1024,672,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="23" SkillIdentifier="mechanical" IndicatorColor="222,134,116,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_fkj_saiga12" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="12"/>
+          <ProducedItem item="tsm_fkj_saiga12" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_lm_spas12" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="7"/>
+          <ProducedItem item="tsm_lm_spas12" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_lm_ecs12" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="12"/>
+          <ProducedItem item="tsm_lm_ecs12" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_rifleammo_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="140,157,219,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="0,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="24" SkillIdentifier="mechanical" IndicatorColor="140,157,219,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_krmagazine" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="2"/>
+          <ProducedItem item="tsm_krmagazine" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_magazinecj" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_magazinecj" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_drum_cj" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_drum_cj" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_58_mag_kr" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="2"/>
+          <ProducedItem item="tsm_58_mag_kr" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_58_mag_drum" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_58_mag_drum" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_58_mag_cj" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_58_mag_cj" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_58_drum_cj" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_58_drum_cj" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_feeders_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="191,152,73,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,336,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="25" SkillIdentifier="mechanical" IndicatorColor="191,152,73,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_shotgun_mag" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="2"/>
+          <ProducedItem item="tsm_shotgun_mag" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_shotgun_bs_mag" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_shotgun_bs_mag" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_shotgun_lx_mag" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_shotgun_lx_mag" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_shotgun_hz_mag" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_shotgun_hz_mag" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_shotgun_sabot_mag" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_shotgun_sabot_mag" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_shotgun_drum" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_shotgun_drum" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_shotgun_bs_drum" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_shotgun_bs_drum" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_shotgun_lx_drum" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="5"/>
+          <ProducedItem item="tsm_shotgun_lx_drum" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_shotgun_hz_drum" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="6"/>
+          <ProducedItem item="tsm_shotgun_hz_drum" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_shotgun_sabot_drum" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="5"/>
+          <ProducedItem item="tsm_shotgun_sabot_drum" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_maritime_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="105,199,173,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="0,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="26" SkillIdentifier="mechanical" IndicatorColor="105,199,173,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_kep" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="10"/>
+          <ProducedItem item="tsm_kep" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_kep_spear" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="2"/>
+          <ProducedItem item="tsm_kep_spear" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_kep_spear_he" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="2"/>
+          <ProducedItem item="tsm_kep_spear_he" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_kep_spear_12" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="1"/>
+          <ProducedItem item="tsm_kep_spear_12" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_kep_spear_heat" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="2"/>
+          <ProducedItem item="tsm_kep_spear_heat" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_plates_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="157,169,210,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="27" SkillIdentifier="mechanical" IndicatorColor="157,169,210,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_armor_lacerations" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="15"/>
+          <ProducedItem item="tsm_armor_lacerations" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_armor_stun" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="20"/>
+          <ProducedItem item="tsm_armor_stun" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_armor_blunttrauma" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="10"/>
+          <ProducedItem item="tsm_armor_blunttrauma" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_armor_bitewounds" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="10"/>
+          <ProducedItem item="tsm_armor_bitewounds" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_armor_explosiondamage" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="20"/>
+          <ProducedItem item="tsm_armor_explosiondamage" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_armor_gunshotwound" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="15"/>
+          <ProducedItem item="tsm_armor_gunshotwound" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_rifles_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="220,121,103,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,336,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="28" SkillIdentifier="mechanical" IndicatorColor="220,121,103,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_advanced_95" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="7"/>
+          <ProducedItem item="tsm_advanced_95" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_lm_l85a2" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="5"/>
+          <ProducedItem item="tsm_lm_l85a2" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_lm_famas" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="6"/>
+          <ProducedItem item="tsm_lm_famas" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_lm_m16" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="5"/>
+          <ProducedItem item="tsm_lm_m16" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_lm_car15" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="7"/>
+          <ProducedItem item="tsm_lm_car15" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_fkj_9a91" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="6"/>
+          <ProducedItem item="tsm_fkj_9a91" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_grenades_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="216,142,99,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="1024,672,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="29" SkillIdentifier="mechanical" IndicatorColor="216,142,99,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_fragmentation_grenade" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_fragmentation_grenade" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_fraggrenade" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="2"/>
+          <ProducedItem item="tsm_fraggrenade" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_fraggrenade_if" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="2"/>
+          <ProducedItem item="tsm_fraggrenade_if" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_claymore_mine" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_claymore_mine" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_sustained_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="154,129,211,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="0,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="30" SkillIdentifier="mechanical" IndicatorColor="154,129,211,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_mg42_mag" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="6"/>
+          <ProducedItem item="tsm_mg42_mag" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_58_201mag" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_58_201mag" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_58_201cjmag" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_58_201cjmag" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_556_45_mgmag_cj" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_556_45_mgmag_cj" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_miniammo" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="5"/>
+          <ProducedItem item="tsm_miniammo" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_boxed_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="183,144,95,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,336,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="31" SkillIdentifier="mechanical" IndicatorColor="183,144,95,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_12_ld_box" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="6"/>
+          <ProducedItem item="tsm_12_ld_box" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_sabot_box" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="8"/>
+          <ProducedItem item="tsm_sabot_box" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_jx_box" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="7"/>
+          <ProducedItem item="tsm_jx_box" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_shotgunammo_4_box" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="7"/>
+          <ProducedItem item="tsm_shotgunammo_4_box" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_shotgunammo_4_db_box" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="9"/>
+          <ProducedItem item="tsm_shotgunammo_4_db_box" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_naval_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="88,183,192,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="0,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="32" SkillIdentifier="mechanical" IndicatorColor="88,183,192,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_snoar_shell" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="5"/>
+          <ProducedItem item="tsm_snoar_shell" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_yx_ammobox" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="5"/>
+          <ProducedItem item="tsm_yx_ammobox" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_sniper_ammobox" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_sniper_ammobox" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_sniper_ammobox_sj" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="5"/>
+          <ProducedItem item="tsm_sniper_ammobox_sj" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_hazard_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="142,153,191,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="33" SkillIdentifier="mechanical" IndicatorColor="142,153,191,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_armor_huskinfection" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="15"/>
+          <ProducedItem item="tsm_armor_huskinfection" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_armor_paralysis" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="15"/>
+          <ProducedItem item="tsm_armor_paralysis" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_armor_triton" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="20"/>
+          <ProducedItem item="tsm_armor_triton" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_armor_poisons" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="15"/>
+          <ProducedItem item="tsm_armor_poisons" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_marksman_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="207,108,107,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,336,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="34" SkillIdentifier="mechanical" IndicatorColor="207,108,107,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_fkj_fal" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="18"/>
+          <ProducedItem item="tsm_fkj_fal" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_lm_spg1" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="8"/>
+          <ProducedItem item="tsm_lm_spg1" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_breach_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="196,141,106,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="1024,672,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="35" SkillIdentifier="mechanical" IndicatorColor="196,141,106,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_grenade_heat" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="5"/>
+          <ProducedItem item="tsm_grenade_heat" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_jz_c4" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_jz_c4" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_jz_m57detonator" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="2"/>
+          <ProducedItem item="tsm_jz_m57detonator" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_c2" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_c2" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_precision_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="131,130,195,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="0,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="36" SkillIdentifier="mechanical" IndicatorColor="131,130,195,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_58ammo_mag" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="2"/>
+          <ProducedItem item="tsm_58ammo_mag" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_762ammo_mag" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="2"/>
+          <ProducedItem item="tsm_762ammo_mag" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_86_mag" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_86_mag" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_127ammo_mag" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_127ammo_mag" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_127_108_mag" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_127_108_mag" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_1036_77_mag" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_1036_77_mag" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_special_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="187,154,118,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,336,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="37" SkillIdentifier="mechanical" IndicatorColor="187,154,118,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_58_fulgurium_mag" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_58_fulgurium_mag" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_58_physicorium_mag" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_58_physicorium_mag" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_58_sulphuriteshard_mag" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_58_sulphuriteshard_mag" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_58_incendium_mag" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_58_incendium_mag" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_magazine_fulgurium" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_magazine_fulgurium" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_magazine_physicorium" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_magazine_physicorium" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_magazine_sulphuriteshard" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_magazine_sulphuriteshard" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_magazine_incendium" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_magazine_incendium" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_heavy_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="170,121,166,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="0,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="38" SkillIdentifier="mechanical" IndicatorColor="170,121,166,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_grenade_mag" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="7"/>
+          <ProducedItem item="tsm_grenade_mag" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_20_ammo" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="2"/>
+          <ProducedItem item="tsm_20_ammo" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_b_rocket" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_b_rocket" Amount="1"/>
         </ConvertItem>
       </ResourceGenerator>
     </WorkstationComponent>
