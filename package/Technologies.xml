@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Technologies>
+  <Technology identifier="tsmhh_outfit" category="tsmhh_quartermaster" tier="basic" row="0" cost="4">
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_outfit_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_armor" category="tsmhh_quartermaster" tier="basic" row="1" cost="6">
+    <Prerequisite identifiers="tsmhh_outfit" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_armor_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_accessories" category="tsmhh_industry" tier="basic" row="1" cost="6">
+    <Prerequisite identifiers="tsmhh_outfit" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_accessories_bench"/>
+    </Unlock>
+  </Technology>
+  <Technology identifier="tsmhh_armory" category="tsmhh_industry" tier="advanced" row="0" cost="12">
+    <Prerequisite identifiers="tsmhh_armor,tsmhh_accessories" comparison="and"/>
+    <Unlock tag="technologyunlock.catalogitem">
+      <Replace tag="[item]" value="entityname.tsmhh_armory_bench"/>
+    </Unlock>
+  </Technology>
+</Technologies>

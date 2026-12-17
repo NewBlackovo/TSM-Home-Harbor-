@@ -5,9 +5,16 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile, ZipInfo
 
+if __package__:
+    from .industry import render, require, summary
+else:
+    from industry import render, require, summary
+
 ROOT = Path(__file__).resolve().parents[1]
 FILES = {
     "Items.xml": "Item",
+    "Technologies.xml": "Technology",
+    "TechnologyTree.xml": "TechnologyTree",
     "Catalog.xml": "OutpostCatalog",
     "Texts/English.xml": "Text",
     "Texts/SimplifiedChinese.xml": "Text",
@@ -17,13 +24,8 @@ DOCS = {
     "docs/README", "docs/PROJECT_DESIGN", "docs/ARCHITECTURE",
     "docs/NATIVE_CAPABILITIES", "docs/LORE_REFERENCE", "docs/BALANCE",
     "docs/DECISIONS", "docs/ASSET_REQUIREMENTS", "docs/ROADMAP",
-    "docs/SAVE_COMPATIBILITY", "docs/TEST_PLAN", "docs/TEST_REPORT",
+    "docs/INDUSTRY", "docs/SAVE_COMPATIBILITY", "docs/TEST_PLAN", "docs/TEST_REPORT",
 }
-
-
-def require(ok, message):
-    if not ok:
-        raise ValueError(message)
 
 
 def validate(package):
@@ -57,38 +59,67 @@ def validate(package):
 
     items = roots["Items.xml"]
     catalogs = roots["Catalog.xml"]
-    require(items.tag == "Items" and [i.tag for i in items] == ["Item", "Item"] and
-            [i.get("identifier") for i in items] == ["tsmhh_dispatch", "tsmhh_packingbench"],
-            "Unexpected item definition")
+    ids = [i.get("identifier") for i in items]
+    require(items.tag == "Items" and all(i.tag == "Item" and i.get("identifier", "").startswith("tsmhh_")
+            for i in items) and len(ids) == len(set(ids)) == 7, "Unexpected item definition")
     require(catalogs.tag == "OutpostCatalogs" and len(catalogs) == 1 and
             catalogs[0].tag == "OutpostCatalog" and
             catalogs[0].get("identifier") == catalogs[0].get("CatalogItemIdentifier") ==
-            items[0].get("identifier"), "Catalog binding mismatch")
-    entry, = items[0].findall("ItemCatalog/Category/CatalogItem")
+            ids[0] == "tsmhh_dispatch", "Catalog binding mismatch")
     require(catalogs[0].get("RequiresOutpostManagement") == "true" and
-            catalogs[0].get("RequiredTechnologyIdentifier") ==
-            entry.find("RequiredResearch").get("identifier") == "engineering" and
-            entry.get("identifier") == items[1].get("identifier"), "Research gate mismatch")
-    require(entry.get("cost") == "650" and entry.get("maxperoutpost") == "2" and
-            [(n.get("item"), n.get("amount")) for n in entry.findall("ResourceCost")] ==
-            [("steel", "3"), ("fpgacircuit", "1")], "Construction budget changed")
-    station, = items[1].findall("WorkstationComponent")
-    generator, = station.findall("ResourceGenerator")
-    recipe, = generator
-    require(station.get("MaxAssignedNPCs") == generator.get("MaximumRecipesPerTick") == "1"
-            and recipe.tag == "ConvertItem" and recipe.attrib ==
-            {"resource": "goods_mining", "OutputResource": "workstation_goods",
-             "EnabledByDefault": "false"}, "Invalid conversion controls")
-    require([(n.tag, n.get("item"), n.get("amount", n.get("Amount"))) for n in recipe] == [
-        ("ConsumedItem", "steel", "2"), ("ConsumedItem", "plastic", "1"),
-        ("ProducedItem", "tsm_metalcrate", "1")], "Invalid batch")
-    keys = {f"{prefix}.{i.get('identifier')}" for i in items
-            for prefix in ("entityname", "entitydescription")} | {"tsmhh_dispatch.tooltip"}
+            catalogs[0].get("RequiredTechnologyIdentifier") == "engineering", "Research gate mismatch")
+
+    nodes = {n.get("identifier"): n for n in roots["Technologies.xml"]}
+    tree = roots["TechnologyTree.xml"]
+    positions = [(i, tier.get("identifier"), str(r)) for tier in tree.findall("Tier")
+                 for r, row in enumerate(tier.findall("Row")) for i in row.get("prefabs").split(",")]
+    require(tree.get("identifier") == "tsmhh_industry" and len(positions) == len(nodes) == 4 and
+            set(positions) == {(i, n.get("tier"), n.get("row")) for i, n in nodes.items()},
+            "Research layout mismatch")
+    entries = items.findall("Item/ItemCatalog/Category/CatalogItem")
+    gates = {n.get("identifier"): n.find("RequiredResearch").get("identifier") for n in entries}
+    require(len(entries) == 5 and gates == {"tsmhh_packingbench": "engineering",
+            **{k + "_bench": k for k in nodes}}, "Research gate mismatch")
+    for key, tech in nodes.items():
+        unlock = tech.find("Unlock/Replace")
+        require(unlock.get("value") == "entityname." + key + "_bench", "Unlock text mismatch")
+
+    stations = {i.get("identifier"): i.find("WorkstationComponent") for i in items
+                if i.find("WorkstationComponent") is not None}
+    require(set(stations) == set(gates), "Missing workstation")
+    for key, station in stations.items():
+        generator, = station.findall("ResourceGenerator")
+        require(station.get("MaxAssignedNPCs") == generator.get("MaximumRecipesPerTick") == "1"
+                and len(generator) > 0, "Invalid conversion controls")
+        for recipe in generator:
+            require(recipe.tag == "ConvertItem" and recipe.get("EnabledByDefault") == "false"
+                    and recipe.get("OutputResource") == "workstation_goods", "Invalid conversion controls")
+            if key != "tsmhh_packingbench":
+                require(recipe.get("resource") == "workstation_goods" and
+                        [n.tag for n in recipe] == ["Requirement", "ConsumedItem", "ProducedItem"] and
+                        recipe[0].get("condition") == "eq 0" and recipe[0].get("item") == recipe[2].get("item")
+                        and recipe[1].get("item") == "tsmhh_supplylot" and recipe[2].get("Amount") == "1",
+                        "Invalid stock limit or output")
+    packing = stations["tsmhh_packingbench"].find("ResourceGenerator")
+    require(len(packing) == 2, "Wrong supply options")
+    for recipe, target in zip(packing, ["tsmhh_supplylot", "tsm_metalcrate"]):
+        require(recipe.get("resource") == "goods_mining" and
+                [(n.tag, n.get("item"), n.get("amount", n.get("Amount"))) for n in recipe] == [
+                    ("ConsumedItem", "steel", "2"), ("ConsumedItem", "plastic", "1"),
+                    ("ProducedItem", target, "1")], "Invalid batch")
+
+    keys = {f"{prefix}.{i}" for i in ids for prefix in ("entityname", "entitydescription")}
+    keys.update(f"{prefix}.{i}" for i in nodes for prefix in ("technologyname", "technologydescription"))
+    keys.update("technologycategory." + c.get("identifier") for c in tree.findall("Category"))
+    keys.update(["tsmhh_dispatch.tooltip", tree.get("identifier")])
     require({catalogs[0].get("DisplayName"), catalogs[0].get("ToolTip")} <= keys, "Missing UI text")
     for file, language in [("English", "English"), ("SimplifiedChinese", "Simplified Chinese")]:
         texts = roots[f"Texts/{file}.xml"]
         require(texts.get("language") == language and len(texts) == len(keys) and
                 {n.tag for n in texts if (n.text or "").strip()} == keys, f"Check {language}")
+    for name, data in render(package.parent).items():
+        require((package / name).read_bytes().replace(b"\r\n", b"\n") == data,
+                f"Stale generated file {name}. Run python tools/industry.py")
     return version
 
 
@@ -100,6 +131,8 @@ def check_docs(root, version):
     for page in pages:
         body = page.read_text(encoding="utf-8")
         require(body.startswith("# ") and len(body.strip()) >= 100, f"Empty page: {page}")
+        if page.name == "INDUSTRY.md":
+            require(summary(root) in body, "Industry summary is out of date")
         if page.name in {"PROJECT_STATUS.md", "HANDOFF.md", "CHANGELOG.md", "TEST_REPORT.md"}:
             require(re.search(r"(?<![\d.])" + re.escape(version) + r"(?![\d.])", body),
                     f"Missing package version in {page}")

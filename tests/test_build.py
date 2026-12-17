@@ -18,7 +18,7 @@ class BuildTests(unittest.TestCase):
         for page in ROOT.glob("*.md"):
             shutil.copy(page, self.root)
         # Mirror local link targets without including them in the install archive.
-        for folder in ("tools", "tests", ".github"):
+        for folder in ("tools", "tests", ".github", "data"):
             shutil.copytree(ROOT / folder, self.root / folder)
 
     def reject_change(self, file, before, after, error):
@@ -42,17 +42,41 @@ class BuildTests(unittest.TestCase):
         self.reject_change("Items.xml", "engineering", "powergrid", "Research gate")
 
     def test_no_unpaid_batches(self):
-        self.reject_change("Items.xml", 'amount="2"', 'amount="0"', "Invalid batch")
+        self.reject_change("Items.xml", 'item="steel" amount="2"', 'item="steel" amount="0"', "Invalid batch")
 
     def test_output_id(self):
         self.reject_change("Items.xml", "tsm_metalcrate", "other", "Invalid batch")
 
     def test_localization(self):
-        self.reject_change("Texts/English.xml", "TSM Packing Bench", "", "English")
+        self.reject_change("Texts/English.xml", "Supply bench", "", "English")
 
     def test_package_boundary(self):
         (self.package / "foreign.xml").touch()
         with self.assertRaisesRegex(ValueError, "inventory"):
+            build(self.root)
+
+    def test_new_recipe_lock_not_in_manifest(self):
+        self.reject_change("filelist.xml", "<Technology ", "<TechnologyRecipeUnlock ", "Forbidden")
+
+    def test_incorrect_cap(self):
+        self.reject_change("Items.xml", 'condition="eq 0"', 'condition="lt 1"', "stock limit")
+
+    def test_template_drift(self):
+        self.reject_change("Items.xml", 'cost="850"', 'cost="1"', "Stale generated")
+
+    def test_tier_mismatch(self):
+        self.reject_change("TechnologyTree.xml", 'identifier="advanced"', 'identifier="alien"', "layout")
+
+    def test_unlock_binding(self):
+        self.reject_change("Technologies.xml", 'entityname.tsmhh_outfit_bench', 'entityname.other', "Unlock")
+
+    def test_new_station_research_gate(self):
+        self.reject_change("Items.xml", 'identifier="tsmhh_armor"', 'identifier="engineering"', "gate")
+
+    def test_industry_table(self):
+        path = self.root / "docs/INDUSTRY.md"
+        path.write_text(path.read_text(encoding="utf-8").replace("850 / 3 / 1", "0 / 0 / 0"), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "summary"):
             build(self.root)
 
     def test_docs_version(self):

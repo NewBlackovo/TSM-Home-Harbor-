@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Items>
+  <Item identifier="tsmhh_dispatch" category="Equipment" tags="smallitem,tool" scale="0.5">
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="64,0,64,64" origin="0.5,0.5"/>
+    <Sprite texture="Content/Items/Tools/tools.png" sourcerect="227,163,48,24" depth="0.55" origin="0.5,0.5"/>
+    <Body width="40" height="22" density="12"/>
+    <Holdable slots="Any,RightHand+LeftHand" handle1="-8,0" msg="ItemMsgPickUpSelect"/>
+    <ItemCatalog blueprintitem="blueprint" DrawHUDWhenEquipped="true" msg="ItemMsgDetach" DisallowPlacingOverAnyCatalogItemByDefault="true" DisallowAttachingOverTags="container,planter,engine,reactor,command,largeswappabledevice" RemoveIfNotInPlayerInventoryOrOutpostLevel="true" RemoveIfLevelChanged="true">
+      <GUIFrame relativesize="0.3,0.7" anchor="TopRight" style="GUIFrame" hidedragicons="true"/>
+      <Category identifier="security"/>
+    </ItemCatalog>
+  </Item>
+  <Item identifier="tsmhh_packingbench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="176,206,187,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="1200,0,416,336" depth="0.75" premultiplyalpha="false" origin="0.5,0.5"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="5" SkillIdentifier="mechanical" IndicatorColor="132,191,166,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="goods_mining" OutputResource="workstation_goods" EnabledByDefault="false">
+          <ConsumedItem item="steel" amount="2"/>
+          <ConsumedItem item="plastic" amount="1"/>
+          <ProducedItem item="tsmhh_supplylot" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="goods_mining" OutputResource="workstation_goods" EnabledByDefault="false">
+          <ConsumedItem item="steel" amount="2"/>
+          <ConsumedItem item="plastic" amount="1"/>
+          <ProducedItem item="tsm_metalcrate" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_supplylot" category="Material" tags="smallitem" canbepicked="true" maxstacksize="16" maxstacksizecharacterinventory="4" scale="0.5" spritecolor="164,207,173,255" inventoryiconcolor="164,207,173,255" cargocontaineridentifier="metalcrate">
+    <PreferredContainer primary="storagecab,outpoststoragecab"/>
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="896,128,64,64"/>
+    <Sprite texture="Content/Items/Materials/Minerals.png" sourcerect="202,100,43,30" depth="0.55" origin="0.5,0.5"/>
+    <Body width="40" height="27" density="12"/>
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect"/>
+  </Item>
+</Items>

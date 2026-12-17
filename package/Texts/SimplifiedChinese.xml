@@ -1,8 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<infotexts language="Simplified Chinese" nowhitespace="true" translatedname="中文(简体)">
-  <entityname.tsmhh_dispatch>TSM 后勤建设目录</entityname.tsmhh_dispatch>
-  <entitydescription.tsmhh_dispatch>在自有站点布置后勤设备。</entitydescription.tsmhh_dispatch>
-  <tsmhh_dispatch.tooltip>完成工程研究后，可在站内建造装箱台。</tsmhh_dispatch.tooltip>
-  <entityname.tsmhh_packingbench>TSM 装箱台</entityname.tsmhh_packingbench>
-  <entitydescription.tsmhh_packingbench>指派一名居民并开启生产。每批消耗两份钢和一份塑料，制造一个空货运箱。出航前记得取货。</entitydescription.tsmhh_packingbench>
+<infotexts language="Simplified Chinese" translatedname="中文(简体)" nowhitespace="true">
+  <tsmhh_industry>TSM 军工</tsmhh_industry>
+  <entityname.tsmhh_dispatch>TSM 军工目录</entityname.tsmhh_dispatch>
+  <entitydescription.tsmhh_dispatch>安保分类建造专业工位，设备维护分类建造备料台。</entitydescription.tsmhh_dispatch>
+  <tsmhh_dispatch.tooltip>完成工程研究后打开。各工位的课题在 TSM 军工页。</tsmhh_dispatch.tooltip>
+  <entityname.tsmhh_packingbench>军需备料台</entityname.tsmhh_packingbench>
+  <entitydescription.tsmhh_packingbench>派一名居民，选军需料包或空货运箱。每批消耗两份钢、一份塑料。</entitydescription.tsmhh_packingbench>
+  <entityname.tsmhh_supplylot>军需料包</entityname.tsmhh_supplylot>
+  <entitydescription.tsmhh_supplylot>供各专业工位支取。留在生产站点，避免提前装船。</entitydescription.tsmhh_supplylot>
+  <technologycategory.tsmhh_quartermaster>被装保障</technologycategory.tsmhh_quartermaster>
+  <technologycategory.tsmhh_industry>军械供应</technologycategory.tsmhh_industry>
+  <technologyname.tsmhh_outfit>单兵装备保障</technologyname.tsmhh_outfit>
+  <technologydescription.tsmhh_outfit>完成工程研究后，可在军工目录建造被装工位，开放 3 个生产项目。</technologydescription.tsmhh_outfit>
+  <entityname.tsmhh_outfit_bench>被装工位</entityname.tsmhh_outfit_bench>
+  <entitydescription.tsmhh_outfit_bench>派一名居民并开启项目。全站共用军需料包，同款库存达到一件后暂停。</entitydescription.tsmhh_outfit_bench>
+  <technologyname.tsmhh_armor>防护装备保障</technologyname.tsmhh_armor>
+  <technologydescription.tsmhh_armor>完成工程研究后，可在军工目录建造防具工位，开放 2 个生产项目。</technologydescription.tsmhh_armor>
+  <entityname.tsmhh_armor_bench>防具工位</entityname.tsmhh_armor_bench>
+  <entitydescription.tsmhh_armor_bench>派一名居民并开启项目。全站共用军需料包，同款库存达到一件后暂停。</entitydescription.tsmhh_armor_bench>
+  <technologyname.tsmhh_accessories>标准配件供应</technologyname.tsmhh_accessories>
+  <technologydescription.tsmhh_accessories>完成工程研究后，可在军工目录建造配件工位，开放 4 个生产项目。</technologydescription.tsmhh_accessories>
+  <entityname.tsmhh_accessories_bench>配件工位</entityname.tsmhh_accessories_bench>
+  <entitydescription.tsmhh_accessories_bench>派一名居民并开启项目。全站共用军需料包，同款库存达到一件后暂停。</entitydescription.tsmhh_accessories_bench>
+  <technologyname.tsmhh_armory>制式武器供应</technologyname.tsmhh_armory>
+  <technologydescription.tsmhh_armory>完成工程研究后，可在军工目录建造武器工位，开放 2 个生产项目。</technologydescription.tsmhh_armory>
+  <entityname.tsmhh_armory_bench>武器工位</entityname.tsmhh_armory_bench>
+  <entitydescription.tsmhh_armory_bench>派一名居民并开启项目。全站共用军需料包，同款库存达到一件后暂停。</entitydescription.tsmhh_armory_bench>
 </infotexts>

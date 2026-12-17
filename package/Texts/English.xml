@@ -1,8 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <infotexts language="English" translatedname="English">
-  <entityname.tsmhh_dispatch>TSM Logistics Catalog</entityname.tsmhh_dispatch>
-  <entitydescription.tsmhh_dispatch>Place logistics equipment at an outpost you own.</entitydescription.tsmhh_dispatch>
-  <tsmhh_dispatch.tooltip>Research Engineering to build a packing bench.</tsmhh_dispatch.tooltip>
-  <entityname.tsmhh_packingbench>TSM Packing Bench</entityname.tsmhh_packingbench>
-  <entitydescription.tsmhh_packingbench>Assign one resident and enable production. Each batch uses two steel and one plastic to make one empty cargo crate. Collect it before departure.</entitydescription.tsmhh_packingbench>
+  <tsmhh_industry>TSM Industry</tsmhh_industry>
+  <entityname.tsmhh_dispatch>TSM Industry Catalog</entityname.tsmhh_dispatch>
+  <entitydescription.tsmhh_dispatch>Specialist benches are in Security. Find the supply bench in maintenance.</entitydescription.tsmhh_dispatch>
+  <tsmhh_dispatch.tooltip>Requires Engineering. Research each bench on the TSM Industry tab.</tsmhh_dispatch.tooltip>
+  <entityname.tsmhh_packingbench>Supply bench</entityname.tsmhh_packingbench>
+  <entitydescription.tsmhh_packingbench>Assign one resident. Choose a supply lot or an empty cargo crate. Each costs two steel and one plastic.</entitydescription.tsmhh_packingbench>
+  <entityname.tsmhh_supplylot>Supply lot</entityname.tsmhh_supplylot>
+  <entitydescription.tsmhh_supplylot>Shared by specialist benches. Leave it at the producing outpost.</entitydescription.tsmhh_supplylot>
+  <technologycategory.tsmhh_quartermaster>Quartermaster</technologycategory.tsmhh_quartermaster>
+  <technologycategory.tsmhh_industry>Armory</technologycategory.tsmhh_industry>
+  <technologyname.tsmhh_outfit>Field supplies</technologyname.tsmhh_outfit>
+  <technologydescription.tsmhh_outfit>With Engineering, build the outfitting bench from the TSM catalog for 3 production options.</technologydescription.tsmhh_outfit>
+  <entityname.tsmhh_outfit_bench>Outfitting bench</entityname.tsmhh_outfit_bench>
+  <entitydescription.tsmhh_outfit_bench>Assign one resident and enable a project. Benches share supply lots. Production pauses at one in stock per item.</entitydescription.tsmhh_outfit_bench>
+  <technologyname.tsmhh_armor>Protective gear</technologyname.tsmhh_armor>
+  <technologydescription.tsmhh_armor>With Engineering, build the protection bench from the TSM catalog for 2 production options.</technologydescription.tsmhh_armor>
+  <entityname.tsmhh_armor_bench>Protection bench</entityname.tsmhh_armor_bench>
+  <entitydescription.tsmhh_armor_bench>Assign one resident and enable a project. Benches share supply lots. Production pauses at one in stock per item.</entitydescription.tsmhh_armor_bench>
+  <technologyname.tsmhh_accessories>Standard accessories</technologyname.tsmhh_accessories>
+  <technologydescription.tsmhh_accessories>With Engineering, build the accessories bench from the TSM catalog for 4 production options.</technologydescription.tsmhh_accessories>
+  <entityname.tsmhh_accessories_bench>Accessories bench</entityname.tsmhh_accessories_bench>
+  <entitydescription.tsmhh_accessories_bench>Assign one resident and enable a project. Benches share supply lots. Production pauses at one in stock per item.</entitydescription.tsmhh_accessories_bench>
+  <technologyname.tsmhh_armory>Standard armament</technologyname.tsmhh_armory>
+  <technologydescription.tsmhh_armory>With Engineering, build the armament bench from the TSM catalog for 2 production options.</technologydescription.tsmhh_armory>
+  <entityname.tsmhh_armory_bench>Armament bench</entityname.tsmhh_armory_bench>
+  <entitydescription.tsmhh_armory_bench>Assign one resident and enable a project. Benches share supply lots. Production pauses at one in stock per item.</entitydescription.tsmhh_armory_bench>
 </infotexts>

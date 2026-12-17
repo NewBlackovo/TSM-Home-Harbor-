@@ -1,36 +1,146 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Items>
-  <!-- Temporary references to installed vanilla sprites. Art tickets ART-01 and ART-02. -->
   <Item identifier="tsmhh_dispatch" category="Equipment" tags="smallitem,tool" scale="0.5">
-    <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="64,0,64,64" origin="0.5,0.5" />
-    <Sprite texture="Content/Items/Tools/tools.png" sourcerect="227,163,48,24" depth="0.55" origin="0.5,0.5" />
-    <Body width="40" height="22" density="12" />
-    <Holdable slots="Any,RightHand+LeftHand" handle1="-8,0" msg="ItemMsgPickUpSelect" />
-    <ItemCatalog blueprintitem="blueprint" DrawHUDWhenEquipped="true" msg="ItemMsgDetach"
-        DisallowPlacingOverAnyCatalogItemByDefault="true" DisallowAttachingOverTags="container,planter,engine,reactor,command,largeswappabledevice"
-        RemoveIfNotInPlayerInventoryOrOutpostLevel="true" RemoveIfLevelChanged="true">
-      <GUIFrame relativesize="0.3,0.7" anchor="TopRight" style="GUIFrame" hidedragicons="true" />
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="64,0,64,64" origin="0.5,0.5"/>
+    <Sprite texture="Content/Items/Tools/tools.png" sourcerect="227,163,48,24" depth="0.55" origin="0.5,0.5"/>
+    <Body width="40" height="22" density="12"/>
+    <Holdable slots="Any,RightHand+LeftHand" handle1="-8,0" msg="ItemMsgPickUpSelect"/>
+    <ItemCatalog blueprintitem="blueprint" DrawHUDWhenEquipped="true" msg="ItemMsgDetach" DisallowPlacingOverAnyCatalogItemByDefault="true" DisallowAttachingOverTags="container,planter,engine,reactor,command,largeswappabledevice" RemoveIfNotInPlayerInventoryOrOutpostLevel="true" RemoveIfLevelChanged="true">
+      <GUIFrame relativesize="0.3,0.7" anchor="TopRight" style="GUIFrame" hidedragicons="true"/>
+      <Category identifier="security">
+        <CatalogItem identifier="tsmhh_outfit_bench" cost="850" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_outfit"/>
+          <ResourceCost item="steel" amount="3"/>
+          <ResourceCost item="fpgacircuit" amount="1"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_armor_bench" cost="1150" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_armor"/>
+          <ResourceCost item="steel" amount="4"/>
+          <ResourceCost item="fpgacircuit" amount="1"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_accessories_bench" cost="1250" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_accessories"/>
+          <ResourceCost item="steel" amount="3"/>
+          <ResourceCost item="fpgacircuit" amount="2"/>
+        </CatalogItem>
+        <CatalogItem identifier="tsmhh_armory_bench" cost="2100" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="tsmhh_armory"/>
+          <ResourceCost item="steel" amount="6"/>
+          <ResourceCost item="fpgacircuit" amount="3"/>
+        </CatalogItem>
+      </Category>
       <Category identifier="devicesmaintenance">
         <CatalogItem identifier="tsmhh_packingbench" cost="650" attachestofloor="true" maxperoutpost="2">
-          <RequiredResearch identifier="engineering" />
-          <ResourceCost item="steel" amount="3" />
-          <ResourceCost item="fpgacircuit" amount="1" />
+          <RequiredResearch identifier="engineering"/>
+          <ResourceCost item="steel" amount="3"/>
+          <ResourceCost item="fpgacircuit" amount="1"/>
         </CatalogItem>
       </Category>
     </ItemCatalog>
   </Item>
-  <Item identifier="tsmhh_packingbench" category="Misc" tags="workstation" scale="0.5"
-      isshootable="true" GrabWhenSelected="true" spritecolor="176,206,187,255">
-    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="1200,0,416,336"
-        depth="0.75" premultiplyalpha="false" origin="0.5,0.5" />
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic"
-        MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="5"
-        SkillIdentifier="mechanical" IndicatorColor="132,191,166,255">
+  <Item identifier="tsmhh_packingbench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="176,206,187,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="1200,0,416,336" depth="0.75" premultiplyalpha="false" origin="0.5,0.5"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="5" SkillIdentifier="mechanical" IndicatorColor="132,191,166,255">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="goods_mining" OutputResource="workstation_goods" EnabledByDefault="false">
-          <ConsumedItem item="steel" amount="2" />
-          <ConsumedItem item="plastic" amount="1" />
-          <ProducedItem item="tsm_metalcrate" Amount="1" />
+          <ConsumedItem item="steel" amount="2"/>
+          <ConsumedItem item="plastic" amount="1"/>
+          <ProducedItem item="tsmhh_supplylot" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="goods_mining" OutputResource="workstation_goods" EnabledByDefault="false">
+          <ConsumedItem item="steel" amount="2"/>
+          <ConsumedItem item="plastic" amount="1"/>
+          <ProducedItem item="tsm_metalcrate" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_supplylot" category="Material" tags="smallitem" canbepicked="true" maxstacksize="16" maxstacksizecharacterinventory="4" scale="0.5" spritecolor="164,207,173,255" inventoryiconcolor="164,207,173,255" cargocontaineridentifier="metalcrate">
+    <PreferredContainer primary="storagecab,outpoststoragecab"/>
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="896,128,64,64"/>
+    <Sprite texture="Content/Items/Materials/Minerals.png" sourcerect="202,100,43,30" depth="0.55" origin="0.5,0.5"/>
+    <Body width="40" height="27" density="12"/>
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect"/>
+  </Item>
+  <Item identifier="tsmhh_outfit_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="159,209,187,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="0,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="6" SkillIdentifier="mechanical" IndicatorColor="159,209,187,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_old_uniform" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="2"/>
+          <ProducedItem item="tsm_old_uniform" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_weaponbackpack_new" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_weaponbackpack_new" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_bag_med" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_bag_med" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_armor_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="128,182,199,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="7" SkillIdentifier="mechanical" IndicatorColor="128,182,199,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_bulletproof" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="3"/>
+          <ProducedItem item="tsm_bulletproof" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_fast_helmet" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="5"/>
+          <ProducedItem item="tsm_fast_helmet" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_accessories_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="227,183,108,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,336,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="8" SkillIdentifier="mechanical" IndicatorColor="227,183,108,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_sighting_pistols" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="4"/>
+          <ProducedItem item="tsm_sighting_pistols" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_sight_c79" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="7"/>
+          <ProducedItem item="tsm_sight_c79" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_flashlight" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="2"/>
+          <ProducedItem item="tsm_flashlight" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_flashlight_t" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="2"/>
+          <ProducedItem item="tsm_flashlight_t" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_armory_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="222,145,122,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="1024,672,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="9" SkillIdentifier="mechanical" IndicatorColor="222,145,122,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_lm_m249" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="7"/>
+          <ProducedItem item="tsm_lm_m249" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_fpss" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="6"/>
+          <ProducedItem item="tsm_fpss" Amount="1"/>
         </ConvertItem>
       </ResourceGenerator>
     </WorkstationComponent>

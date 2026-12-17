@@ -1,0 +1,124 @@
+[
+  {
+    "key": "outfit",
+    "category": "quartermaster",
+    "points": 4,
+    "tier": "basic",
+    "row": 0,
+    "needs": [],
+    "cost": 850,
+    "steel": 3,
+    "fpga": 1,
+    "sprite": [
+      0,
+      0
+    ],
+    "color": "#9fd1bb",
+    "tech": [
+      "单兵装备保障",
+      "Field supplies"
+    ],
+    "bench": [
+      "被装工位",
+      "Outfitting bench"
+    ],
+    "products": {
+      "tsm_old_uniform": 2,
+      "tsm_weaponbackpack_new": 3,
+      "tsm_bag_med": 4
+    }
+  },
+  {
+    "key": "armor",
+    "category": "quartermaster",
+    "points": 6,
+    "tier": "basic",
+    "row": 1,
+    "needs": [
+      "outfit"
+    ],
+    "cost": 1150,
+    "steel": 4,
+    "fpga": 1,
+    "sprite": [
+      416,
+      0
+    ],
+    "color": "#80b6c7",
+    "tech": [
+      "防护装备保障",
+      "Protective gear"
+    ],
+    "bench": [
+      "防具工位",
+      "Protection bench"
+    ],
+    "products": {
+      "tsm_bulletproof": 3,
+      "tsm_fast_helmet": 5
+    }
+  },
+  {
+    "key": "accessories",
+    "category": "industry",
+    "points": 6,
+    "tier": "basic",
+    "row": 1,
+    "needs": [
+      "outfit"
+    ],
+    "cost": 1250,
+    "steel": 3,
+    "fpga": 2,
+    "sprite": [
+      416,
+      336
+    ],
+    "color": "#e3b76c",
+    "tech": [
+      "标准配件供应",
+      "Standard accessories"
+    ],
+    "bench": [
+      "配件工位",
+      "Accessories bench"
+    ],
+    "products": {
+      "tsm_sighting_pistols": 4,
+      "tsm_sight_c79": 7,
+      "tsm_flashlight": 2,
+      "tsm_flashlight_t": 2
+    }
+  },
+  {
+    "key": "armory",
+    "category": "industry",
+    "points": 12,
+    "tier": "advanced",
+    "row": 0,
+    "needs": [
+      "armor",
+      "accessories"
+    ],
+    "cost": 2100,
+    "steel": 6,
+    "fpga": 3,
+    "sprite": [
+      1024,
+      672
+    ],
+    "color": "#de917a",
+    "tech": [
+      "制式武器供应",
+      "Standard armament"
+    ],
+    "bench": [
+      "武器工位",
+      "Armament bench"
+    ],
+    "products": {
+      "tsm_lm_m249": 7,
+      "tsm_fpss": 6
+    }
+  }
+]

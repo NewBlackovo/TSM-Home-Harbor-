@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TechnologyTree identifier="tsmhh_industry">
+  <Category identifier="tsmhh_quartermaster" color="#92c9bd">
+    <Portrait texture="Content/Map/LocationPortraits/WorkCampMining1.png" origin="0.5,0" sourcerect="0,0,2160,1080" premultiplyalpha="false"/>
+  </Category>
+  <Category identifier="tsmhh_industry" color="#e2ad72">
+    <Portrait texture="Content/Map/LocationPortraits/WorkCampMilitary2.png" origin="0.5,0" sourcerect="0,0,2160,1080" premultiplyalpha="false"/>
+  </Category>
+  <Tier identifier="basic" color="#ffbf00" unlocktext="entityname.outpostmanagerworkstation">
+    <Row prefabs="tsmhh_outfit"/>
+    <Row prefabs="tsmhh_armor,tsmhh_accessories"/>
+  </Tier>
+  <Tier identifier="advanced" color="#b6ffdb" unlocktext="entityname.op_researchterminal">
+    <Row prefabs="tsmhh_armory"/>
+  </Tier>
+</TechnologyTree>

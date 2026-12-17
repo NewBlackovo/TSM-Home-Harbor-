@@ -1,0 +1,60 @@
+{
+  "tsm": "1.1.340",
+  "products": {
+    "tsm_old_uniform": {
+      "line": "outfit",
+      "source": "shop+craft",
+      "signature": "beeb79ba9b6843cd9a99f2efe90243a573afc2d1225db8b18b2124dc3b45474d"
+    },
+    "tsm_weaponbackpack_new": {
+      "line": "outfit",
+      "source": "shop+craft",
+      "signature": "8672ce1f8715fec4f154dcb9ab208f228f69a0a2ad754d4a007d2b15972bd65e"
+    },
+    "tsm_bag_med": {
+      "line": "outfit",
+      "source": "craft",
+      "signature": "09af2eecaf5af1ac14407a5888aeabf048ae8afa3b41374fa9ba50e77883371e"
+    },
+    "tsm_bulletproof": {
+      "line": "armor",
+      "source": "craft",
+      "signature": "24e467ab3204a4a82e0ef8aec3ad62270b2c26bd2a0e0759c0c50ae539a871e5"
+    },
+    "tsm_fast_helmet": {
+      "line": "armor",
+      "source": "craft",
+      "signature": "07dbc372a8ae01cc2e445236e33608896695c8ba9bd41f1bcbceb04b018ed06a"
+    },
+    "tsm_sighting_pistols": {
+      "line": "accessories",
+      "source": "shop+craft",
+      "signature": "3231cad8c294f8abf17a081b819b05ad90e88aafe0d9331ba9e430a917851811"
+    },
+    "tsm_sight_c79": {
+      "line": "accessories",
+      "source": "shop+craft",
+      "signature": "1ff1105c43b7313747d9a894846f1ebc4189231cbe1255bff0e7a6c0d787491b"
+    },
+    "tsm_flashlight": {
+      "line": "accessories",
+      "source": "shop+craft",
+      "signature": "547bdd08d108bb18c92c9b3fd9876f3f176bade49fa204da87f1551ab2c94aff"
+    },
+    "tsm_flashlight_t": {
+      "line": "accessories",
+      "source": "shop+craft",
+      "signature": "d4a4abfc9c04ff4d130e78e8583212522f79516f2e2baff289b3b8be9339446e"
+    },
+    "tsm_lm_m249": {
+      "line": "armory",
+      "source": "shop+craft",
+      "signature": "949b188f07506d046bec6dd39b0a7af0d4e893ec62b1583f9f307981800ef2b9"
+    },
+    "tsm_fpss": {
+      "line": "armory",
+      "source": "shop+craft",
+      "signature": "3e657f3482c73c955c353d2308214aeeda5e3d0bce0f2e6562ed858eaa42cc8a"
+    }
+  }
+}

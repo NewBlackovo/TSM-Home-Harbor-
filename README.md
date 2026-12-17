@@ -2,7 +2,11 @@
 
 [![构建与检查](https://github.com/NewBlackovo/TSM-Home-Harbor-/actions/workflows/verify.yml/badge.svg)](https://github.com/NewBlackovo/TSM-Home-Harbor-/actions/workflows/verify.yml)
 
-让基地为下一次出航做准备。首个开发原型沿用原生「工程」研究，增加后勤建设目录和装箱台。居民可以把站内原料制成 TSM 空货运箱，供船员打包装船。实际战役结算与收货仍待验证。
+**0.2.0 军工研发版**　新增 TSM 科研页和四类工位，为长线战役补充武器、配件、装备和防具。11 个生产项目引用原包物品。居民共用站内军需料包，玩家决定下一批物资留给哪个工位。原有货运箱作为备料台的另一项选择。
+
+[查看科研路线、建设成本与首次生产示例](docs/INDUSTRY.md)
+
+本机客户端、专服程序集已验证科研布局或归属、库存扣料和资源 XML 读回。新战役中的真实派工、取货及联机同步仍待实测。
 
 **仅用于隔离的新战役。** 需要 Barotrauma、Home & Harbor、[T.S.M MISSIONS](https://steamcommunity.com/sharedfiles/filedetails/?id=2852411866) 及其依赖。仓库只提供附属包，暂用游戏内置贴图。
 
@@ -14,7 +18,7 @@
 
 ## 本地构建
 
-使用 Python 3.8 或更高版本的标准库，在仓库根目录运行。
+使用 Python 3.8 或更高版本的标准库，在仓库根目录运行。若修改[产线表](data/industry.json)或[基础模板](data/base.xml)，先运行 `python tools/industry.py` 并把输出表格同步到[军工指南](docs/INDUSTRY.md)。
 
 ```sh
 python -m unittest discover -s tests -v
