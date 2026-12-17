@@ -11,19 +11,39 @@
   <technologycategory.tsmhh_quartermaster>被装保障</technologycategory.tsmhh_quartermaster>
   <technologycategory.tsmhh_industry>军械供应</technologycategory.tsmhh_industry>
   <technologyname.tsmhh_outfit>单兵装备保障</technologyname.tsmhh_outfit>
-  <technologydescription.tsmhh_outfit>完成工程研究后，可在军工目录建造被装工位，开放 3 个生产项目。</technologydescription.tsmhh_outfit>
+  <technologydescription.tsmhh_outfit>完成工程研究后，可在军工目录建造被装工位，也可在军事制造间安装。共 3 个项目。</technologydescription.tsmhh_outfit>
   <entityname.tsmhh_outfit_bench>被装工位</entityname.tsmhh_outfit_bench>
   <entitydescription.tsmhh_outfit_bench>派一名居民并开启项目。全站共用军需料包，同款库存达到一件后暂停。</entitydescription.tsmhh_outfit_bench>
   <technologyname.tsmhh_armor>防护装备保障</technologyname.tsmhh_armor>
-  <technologydescription.tsmhh_armor>完成工程研究后，可在军工目录建造防具工位，开放 2 个生产项目。</technologydescription.tsmhh_armor>
+  <technologydescription.tsmhh_armor>完成工程研究后，可在军工目录建造防具工位，也可在军事制造间安装。共 2 个项目。</technologydescription.tsmhh_armor>
   <entityname.tsmhh_armor_bench>防具工位</entityname.tsmhh_armor_bench>
   <entitydescription.tsmhh_armor_bench>派一名居民并开启项目。全站共用军需料包，同款库存达到一件后暂停。</entitydescription.tsmhh_armor_bench>
   <technologyname.tsmhh_accessories>标准配件供应</technologyname.tsmhh_accessories>
-  <technologydescription.tsmhh_accessories>完成工程研究后，可在军工目录建造配件工位，开放 4 个生产项目。</technologydescription.tsmhh_accessories>
+  <technologydescription.tsmhh_accessories>完成工程研究后，可在军工目录建造配件工位，也可在军事制造间安装。共 4 个项目。</technologydescription.tsmhh_accessories>
   <entityname.tsmhh_accessories_bench>配件工位</entityname.tsmhh_accessories_bench>
   <entitydescription.tsmhh_accessories_bench>派一名居民并开启项目。全站共用军需料包，同款库存达到一件后暂停。</entitydescription.tsmhh_accessories_bench>
   <technologyname.tsmhh_armory>制式武器供应</technologyname.tsmhh_armory>
-  <technologydescription.tsmhh_armory>完成工程研究后，可在军工目录建造武器工位，开放 2 个生产项目。</technologydescription.tsmhh_armory>
+  <technologydescription.tsmhh_armory>完成工程研究后，可在军工目录建造武器工位，也可在军事制造间安装。共 2 个项目。</technologydescription.tsmhh_armory>
   <entityname.tsmhh_armory_bench>武器工位</entityname.tsmhh_armory_bench>
   <entitydescription.tsmhh_armory_bench>派一名居民并开启项目。全站共用军需料包，同款库存达到一件后暂停。</entitydescription.tsmhh_armory_bench>
+  <modulecategory.tsmhh_manufacturing>军工</modulecategory.tsmhh_manufacturing>
+  <tsmhh.module.manufacturing>TSM 军事制造间</tsmhh.module.manufacturing>
+  <tsmhh.module.manufacturing.description>含备料收货柜、基础研究席和 TSM 手动设备。中部左槽可安装一台已研究的专业工位。</tsmhh.module.manufacturing.description>
+  <tsmhh.label.research>科研</tsmhh.label.research>
+  <tsmhh.label.receiving>备料收货</tsmhh.label.receiving>
+  <tsmhh.label.bay>工位</tsmhh.label.bay>
+  <entityname.tsmhh_room_receiving>备料收货柜</entityname.tsmhh_room_receiving>
+  <entitydescription.tsmhh_room_receiving>派一名居民并开启军需料包项目。可存放本站料包与专业工位成品。</entitydescription.tsmhh_room_receiving>
+  <entityname.tsmhh_room_slot>军工安装位</entityname.tsmhh_room_slot>
+  <entitydescription.tsmhh_room_slot>在站点管理中安装一台已研究的专业工位。拆下工位后恢复空位。</entitydescription.tsmhh_room_slot>
+  <entityname.tsmhh_outfit_insert>舱内被装工位</entityname.tsmhh_outfit_insert>
+  <entitydescription.tsmhh_outfit_insert>派一名居民并开启项目。全站共用军需料包，同款库存达到一件后暂停。</entitydescription.tsmhh_outfit_insert>
+  <entityname.tsmhh_armor_insert>舱内防具工位</entityname.tsmhh_armor_insert>
+  <entitydescription.tsmhh_armor_insert>派一名居民并开启项目。全站共用军需料包，同款库存达到一件后暂停。</entitydescription.tsmhh_armor_insert>
+  <entityname.tsmhh_accessories_insert>舱内配件工位</entityname.tsmhh_accessories_insert>
+  <entitydescription.tsmhh_accessories_insert>派一名居民并开启项目。全站共用军需料包，同款库存达到一件后暂停。</entitydescription.tsmhh_accessories_insert>
+  <entityname.tsmhh_armory_insert>舱内武器工位</entityname.tsmhh_armory_insert>
+  <entitydescription.tsmhh_armory_insert>派一名居民并开启项目。全站共用军需料包，同款库存达到一件后暂停。</entitydescription.tsmhh_armory_insert>
+  <entityname.tsmhh_room_research>基础研究席</entityname.tsmhh_room_research>
+  <entitydescription.tsmhh_room_research>派一名居民进行基础研究。进阶课题仍需原生进阶设施。</entitydescription.tsmhh_room_research>
 </infotexts>

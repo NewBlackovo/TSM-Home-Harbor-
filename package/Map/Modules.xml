@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PurchasableOutpostModules>
+  <PurchasableOutpostModule identifier="tsmhh_manufacturing_module" category="tsmhh_manufacturing" name="tsmhh.module.manufacturing" description="tsmhh.module.manufacturing.description" TimeStepsToBuild="2" modulefile="%ModDir%/Map/TSMHH_ManufacturingRoom.sub" price="2450" MaxCountPerCategory="1">
+    <ResourceCost item="constructionmaterials" amount="2"/>
+    <ResourceCost item="fpgacircuit" amount="2"/>
+    <ResourceCost item="steel" amount="3"/>
+    <RequiredResearch identifier="engineering"/>
+  </PurchasableOutpostModule>
+</PurchasableOutpostModules>

@@ -29,3 +29,9 @@
 MeetsRequirement 读取输入资源。ResolveItemPrefab 可能同时匹配标识和标签。原生方法测试还需要为变体加载父定义。上述三点分别决定了同账本设计、候选过滤和测试加载顺序。
 
 客户端研究页签的创建逻辑把树标识传入 RichString。若界面显示 tsmhh_industry，记录实际截图，再决定展示改进。
+
+## 0.3.0 · 房间与换装
+
+- 用附属包的 ContentFile 和 ContentXElement 构造 PurchasableOutpostModulePrefab，走实际 modulefile 路径。预先加载 TextFile 以解析名称和说明。两端均能读取房间的 Bounds、HullBounds、Gaps、Workstations、SwappableItems 和 RequiredResearch。
+- 安装件使用 OutpostSwappableInfoPrefab 读取科技关系，物品定义使用 SwappableItem 读取标价、锚点和卸载回退。目录与安装件使用同一产线表。双端解析没有执行站点管理中的实际购买、卸载和存档。
+- 原生 Bounds 包括导线物件矩形。新增校验防止舱外坐标扩大外框。具体尺寸及仍需实测的电网问题见[制造间分析](MANUFACTURING_ROOM.md)。

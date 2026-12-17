@@ -6,6 +6,7 @@
 |---|---|---|
 | 为什么做、玩家如何使用 | [产品设计](PROJECT_DESIGN.md) · [路线图](ROADMAP.md) | 改动玩法目标、验收范围或阶段门槛 |
 | 科研顺序、工位与第一批货 | [军工指南](INDUSTRY.md) · [产线表](../data/industry.json) | 配方数量、研究门槛和建设投入变动时同步表格 |
+| 舱室布局、旧版差异与工位换装 | [军事制造间](MANUFACTURING_ROOM.md) · [布局图](manufacturing-room.svg) | 接入或更换舱室、修改槽位、接线与科研条件 |
 | 哪些设定和产物能进入游戏 | [世界观与准入](LORE_REFERENCE.md) · [平衡](BALANCE.md) | 新增物资、任务或修改成本 |
 | 游戏提供哪些能力 | [原生能力](NATIVE_CAPABILITIES.md) · [架构](ARCHITECTURE.md) | 引入接口、游戏升级或依赖变更 |
 | 为什么选这条实现路径 | [技术决策](DECISIONS.md) | 新增长期约束、替换方案或废弃接口 |

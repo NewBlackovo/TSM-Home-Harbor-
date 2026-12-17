@@ -2,11 +2,11 @@
 
 [![构建与检查](https://github.com/NewBlackovo/TSM-Home-Harbor-/actions/workflows/verify.yml/badge.svg)](https://github.com/NewBlackovo/TSM-Home-Harbor-/actions/workflows/verify.yml)
 
-**0.2.0 军工研发版**　新增 TSM 科研页和四类工位，为长线战役补充武器、配件、装备和防具。11 个生产项目引用原包物品。居民共用站内军需料包，玩家决定下一批物资留给哪个工位。原有货运箱作为备料台的另一项选择。
+**0.3.0 军事制造间开发版**　完成工程研究后，可扩建一间带基础研究席、备料收货柜和可换工位的军事制造间。被装、防具、配件和武器共 11 个 TSM 原包项目，四种专业工位按课题解锁。独立目录仍可使用。
 
-[查看科研路线、建设成本与首次生产示例](docs/INDUSTRY.md)
+[制造间布局、版本分析与操作步骤](docs/MANUFACTURING_ROOM.md) · [查看科研路线、建设成本与首次生产示例](docs/INDUSTRY.md)
 
-本机客户端、专服程序集已验证科研布局或归属、库存扣料和资源 XML 读回。新战役中的真实派工、取货及联机同步仍待实测。
+客户端与专服程序集已识别房间、左右接口、固定席位和四种换装映射。新战役中的拼接、通行、派工、取货与联机同步仍待实测。
 
 **仅用于隔离的新战役。** 需要 Barotrauma、Home & Harbor、[T.S.M MISSIONS](https://steamcommunity.com/sharedfiles/filedetails/?id=2852411866) 及其依赖。仓库只提供附属包，暂用游戏内置贴图。
 
@@ -27,4 +27,4 @@ python tools/build.py
 
 将 dist 中的版本 ZIP 解压到**测试副本**的 LocalMods，确认目录为 `LocalMods/TSMHomeHarbor/filelist.xml`。按游戏依赖提示启用完整依赖和附属包。先按[测试计划](docs/TEST_PLAN.md)核对版本和加载日志，异常时停止并保留原存档。
 
-[包清单](package/filelist.xml)是版本来源。[构建脚本](tools/build.py)只打包登记的 XML。[工作流](.github/workflows/verify.yml)在推送、拉取请求和手动触发时执行，不需要私有库权限。
+[包清单](package/filelist.xml)是版本来源。[构建脚本](tools/build.py)只打包登记的 XML 和适配后的制造间 .sub。[工作流](.github/workflows/verify.yml)在推送、拉取请求和手动触发时执行，不需要私有库权限。

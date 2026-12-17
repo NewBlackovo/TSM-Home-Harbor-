@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 from zipfile import ZipFile
 
+from tools.room import ROOM_PATH
 from tools.build import FILES, ROOT, build, check_docs, validate
 
 
@@ -95,8 +96,9 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(original, build(self.root).read_bytes())
         with ZipFile(output) as archive:
             self.assertEqual(archive.namelist(),
-                             ["TSMHomeHarbor/" + n for n in sorted([*FILES, "filelist.xml"])])
+                             ["TSMHomeHarbor/" + n for n in sorted([*FILES, "filelist.xml", ROOM_PATH])])
             self.assertIsNone(archive.testzip())
             for path in archive.namelist():
                 source = self.package / path.split("/", 1)[1]
-                self.assertEqual(archive.read(path), source.read_bytes().replace(b"\r\n", b"\n"))
+                raw = source.read_bytes()
+                self.assertEqual(archive.read(path), raw if path.endswith(".sub") else raw.replace(b"\r\n", b"\n"))

@@ -6,12 +6,19 @@ from xml.etree import ElementTree as ET
 from zipfile import ZipFile, ZipInfo
 
 if __package__:
+    from .check_room import validate_room
+    from .room import ROOM_PATH
     from .industry import render, require, summary
 else:
+    from check_room import validate_room
+    from room import ROOM_PATH
     from industry import render, require, summary
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = {
+    "Map/RoomItems.xml": "Item",
+    "Map/SwappableInfos.xml": "OutpostSwappableInfo",
+    "Map/Modules.xml": "PurchasableOutpostModules",
     "Items.xml": "Item",
     "Technologies.xml": "Technology",
     "TechnologyTree.xml": "TechnologyTree",
@@ -24,18 +31,20 @@ DOCS = {
     "docs/README", "docs/PROJECT_DESIGN", "docs/ARCHITECTURE",
     "docs/NATIVE_CAPABILITIES", "docs/LORE_REFERENCE", "docs/BALANCE",
     "docs/DECISIONS", "docs/ASSET_REQUIREMENTS", "docs/ROADMAP",
-    "docs/INDUSTRY", "docs/SAVE_COMPATIBILITY", "docs/TEST_PLAN", "docs/TEST_REPORT",
+    "docs/MANUFACTURING_ROOM", "docs/INDUSTRY", "docs/SAVE_COMPATIBILITY", "docs/TEST_PLAN", "docs/TEST_REPORT",
 }
 
 
 def validate(package):
-    expected = set(FILES) | {"filelist.xml"}
+    expected = set(FILES) | {"filelist.xml", ROOM_PATH}
     files = {p.relative_to(package).as_posix() for p in package.rglob("*") if p.is_file()}
     require(files == expected, f"Package inventory mismatch: {files ^ expected}")
     roots = {}
     for path in sorted(files):
         source = package / path
         require(source.resolve() == package.resolve() / path, f"Unexpected link: {path}")
+        if path == ROOM_PATH:
+            continue
         root = roots[path] = ET.parse(source).getroot()
         for node in root.iter():
             require(node.tag.lower() not in {"override", "technologyrecipeunlock", "fabricate",
@@ -109,6 +118,7 @@ def validate(package):
                     ("ProducedItem", target, "1")], "Invalid batch")
 
     keys = {f"{prefix}.{i}" for i in ids for prefix in ("entityname", "entitydescription")}
+    keys.update(validate_room(package, roots, nodes))
     keys.update(f"{prefix}.{i}" for i in nodes for prefix in ("technologyname", "technologydescription"))
     keys.update("technologycategory." + c.get("identifier") for c in tree.findall("Category"))
     keys.update(["tsmhh_dispatch.tooltip", tree.get("identifier")])
@@ -160,11 +170,12 @@ def build(root=ROOT):
     output = root / "dist" / f"TSMHomeHarbor-{version}.zip"
     output.parent.mkdir(exist_ok=True)
     with ZipFile(output, "w") as archive:
-        for filename in sorted([*FILES, "filelist.xml"]):
+        for filename in sorted([*FILES, "filelist.xml", ROOM_PATH]):
             info = ZipInfo("TSMHomeHarbor/" + filename)
             info.create_system = 3
             info.external_attr = 0o100644 << 16
-            archive.writestr(info, (package / filename).read_bytes().replace(b"\r\n", b"\n"))
+            raw = (package / filename).read_bytes()
+            archive.writestr(info, raw if filename == ROOM_PATH else raw.replace(b"\r\n", b"\n"))
     digest = hashlib.sha256(output.read_bytes()).hexdigest()
     output.with_suffix(".zip.sha256").write_bytes(f"{digest}  {output.name}\n".encode())
     return output

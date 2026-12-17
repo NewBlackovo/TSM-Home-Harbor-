@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OutpostSwappableInfos>
+  <OutpostSwappableInfo SwappableItem="tsmhh_outfit_insert" RequiredTechnology="tsmhh_outfit"/>
+  <OutpostSwappableInfo SwappableItem="tsmhh_armor_insert" RequiredTechnology="tsmhh_armor"/>
+  <OutpostSwappableInfo SwappableItem="tsmhh_accessories_insert" RequiredTechnology="tsmhh_accessories"/>
+  <OutpostSwappableInfo SwappableItem="tsmhh_armory_insert" RequiredTechnology="tsmhh_armory"/>
+</OutpostSwappableInfos>

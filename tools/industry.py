@@ -5,6 +5,11 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 from xml.dom import minidom
 
+if __package__:
+    from .room import render_room
+else:
+    from room import render_room
+
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "tsmhh_"
 LOT = PREFIX + "supplylot"
@@ -167,13 +172,14 @@ def render(root=ROOT):
         n = len(line["products"])
         texts["technologyname." + key] = line["tech"]
         texts["technologydescription." + key] = (
-            f"完成工程研究后，可在军工目录建造{cn}，开放 {n} 个生产项目。",
-            f"With Engineering, build the {en.lower()} from the TSM catalog for {n} production options.")
+            f"完成工程研究后，可在军工目录建造{cn}，也可在军事制造间安装。共 {n} 个项目。",
+            f"With Engineering, build the {en.lower()} from the catalog or fit it in the manufacturing room. Includes {n} projects.")
         texts["entityname." + item_id] = line["bench"]
         texts["entitydescription." + item_id] = (
             "派一名居民并开启项目。全站共用军需料包，同款库存达到一件后暂停。",
             "Assign one resident and enable a project. Benches share supply lots. Production pauses at one in stock per item.")
     files = {"Items.xml": items, "TechnologyTree.xml": tree, "Technologies.xml": techs}
+    files.update(render_room(items, lines, texts))
     for index, language in enumerate(("Simplified Chinese", "English")):
         strings = ET.Element("infotexts", language=language, translatedname=("中文(简体)", "English")[index])
         if not index:
@@ -187,6 +193,8 @@ def render(root=ROOT):
 
 if __name__ == "__main__":
     for path, data in render().items():
-        (ROOT / "package" / path).write_bytes(data)
+        target = ROOT / "package" / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
         print(path)
     print(summary())

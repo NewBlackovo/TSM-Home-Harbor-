@@ -1,5 +1,6 @@
 """Read-only cross-check against a local installation. Never package external data."""
 import argparse
+import gzip
 import hashlib
 import json
 import struct
@@ -9,9 +10,11 @@ from xml.etree import ElementTree as ET
 if __package__:
     from .build import ROOT, require, validate
     from .industry import load
+    from .room import ROOM_PATH
 else:
     from build import ROOT, require, validate
     from industry import load
+    from room import ROOM_PATH
 
 
 def find(root, tag, identifier):
@@ -60,6 +63,30 @@ def audit_products(tsm, manifest):
     print(f"TSM audit: {len(paths)} registered item files, {len(seen)} approved products")
 
 
+def audit_room(game, pack, packages):
+    # Structures may have arbitrary element names (e.g. decoration groups).
+    room = ET.fromstring(gzip.decompress((pack / ROOM_PATH).read_bytes()))
+    refs = {tag: {node.get("identifier").lower() for node in room.findall(tag)}
+            for tag in ("Item", "Structure")}
+    refs["Item"].update(n.get("item") for n in ET.parse(pack / "Map/Modules.xml").iter("ResourceCost"))
+    refs["Item"].update(n.get("item") for n in ET.parse(pack / "Map/RoomItems.xml").iter("ProducedItem"))
+    for directory, manifest in packages:
+        for registration in manifest.iter():
+            tag = registration.tag
+            if tag not in refs or not registration.get("file"):
+                continue
+            path = registration.get("file")
+            source = directory / path[len("%ModDir%/"):] if path.startswith("%ModDir%/") else game / path
+            root = ET.parse(source).getroot()
+            for node in (root if tag == "Structure" else root.iter()):
+                if tag == "Item" and node.tag.lower() != "item":
+                    continue
+                attrs = {k.lower(): v.lower() for k, v in node.attrib.items()}
+                refs[tag].discard(attrs.get("identifier", node.tag.lower()))
+    require(not any(refs.values()), f"Missing room definitions: {refs}")
+    print("Room structure, equipment, construction and production references OK")
+
+
 def check(game, tsm):
     pack = ROOT / "package"
     validate(pack)
@@ -76,6 +103,7 @@ def check(game, tsm):
     print("Game", vanilla.get("gameversion"), "DLC", harbor.get("modversion"),
           "TSM", missions.get("modversion"))
     audit_products(tsm, missions)
+    audit_room(game, pack, [(game, vanilla), (dlc, harbor), (tsm, missions), (pack, manifest)])
     containers = "items/containers/containers.xml"
     require(any(n.get("file") == "%ModDir%/" + containers for n in missions.findall("Item")),
             "TSM container file not registered")
@@ -115,7 +143,8 @@ def check(game, tsm):
     find(ET.parse(game / "Content/Items/Electricity/signalitems.xml").getroot(), "Item", "fpgacircuit")
     items = ET.parse(pack / "Items.xml")
     tree = ET.parse(pack / "TechnologyTree.xml")
-    for sprite in items.findall(".//*[@texture]") + tree.findall(".//*[@texture]"):
+    equipment = ET.parse(pack / "Map/RoomItems.xml")
+    for sprite in (node for xml in (items, tree, equipment) for node in xml.findall(".//*[@texture]")):
         with (game / sprite.get("texture")).open("rb") as f:
             width, height = struct.unpack(">II", f.read(24)[16:24])
         x, y, w, h = map(int, sprite.get("sourcerect").split(","))

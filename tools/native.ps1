@@ -39,15 +39,21 @@ $file = Join-Path $pack 'filelist.xml'
 $packageCtor = $base.GetType('Barotrauma.RegularPackage', $true).GetConstructors($flags)[0]
 $package = $packageCtor.Invoke(@([Xml.Linq.XDocument]::Load($file), [string]$file))
 if ($package.FatalLoadErrors.Count -or $package.Dependencies.Count -ne 2 -or
-    @($package.AllFiles).Count -ne 6) { throw 'Unexpected content manifest' }
-$itemFile = $package.AllFiles | Where-Object { $_.GetType().Name -eq 'ItemFile' }
+    @($package.AllFiles).Count -ne 9) { throw 'Unexpected content manifest' }
+$itemFiles = @($package.AllFiles | Where-Object { $_.GetType().Name -eq 'ItemFile' })
+if ($itemFiles.Count -ne 2) { throw 'Expected two item files' }
+$roomItems = [Xml.Linq.XElement]::Load((Join-Path $pack 'Map/RoomItems.xml'))
 $itemType = $base.GetType('Barotrauma.ItemPrefab', $true)
-foreach ($item in $items.Elements()) {
-    $xml = $contentCtor.Invoke(@($package, $item.psobject.BaseObject))
-    $prefab = $itemType.GetConstructors($flags)[0].Invoke(@($xml, $itemFile.psobject.BaseObject))
-    if ([string]$prefab.Identifier -ne $item.Attribute('identifier').Value) { throw 'Wrong item ID' }
-    $itemType::Prefabs.Add($prefab, $false)
+foreach ($itemFile in $itemFiles) {
+    $definitions = [Xml.Linq.XElement]::Load($itemFile.Path.Value)
+    foreach ($item in $definitions.Elements()) {
+        $xml = $contentCtor.Invoke(@($package, $item.psobject.BaseObject))
+        $prefab = $itemType.GetConstructors($flags)[0].Invoke(@($xml, $itemFile.psobject.BaseObject))
+        if ([string]$prefab.Identifier -ne $item.Attribute('identifier').Value) { throw 'Wrong item ID' }
+        $itemType::Prefabs.Add($prefab, $false)
+    }
 }
+$itemFile = $itemFiles | Where-Object { [IO.Path]::GetFileName($_.Path.Value) -eq 'Items.xml' }
 $categoryCtor = $dlc.GetType('HomeAndHarbor.ItemCatalog+CatalogCategory', $true).GetConstructors($flags)[0]
 $entries = 0
 foreach ($group in $items.Descendants('Category')) {
@@ -119,6 +125,45 @@ foreach ($tree in $trees) {
     }
     Write-Output "$Target $($tree.Identifier) $($members.Count) nodes OK"
 }
+# Exercise DLC module discovery with the real content path and localized text.
+foreach ($text in $package.AllFiles | Where-Object { $_.GetType().Name -eq 'TextFile' }) {
+    $text.LoadFile()
+}
+$moduleFile = $package.AllFiles | Where-Object { [IO.Path]::GetFileName($_.Path.Value) -eq 'Modules.xml' }
+$moduleNode = ([Xml.Linq.XElement]::Load($moduleFile.Path.Value)).FirstNode
+$moduleXml = $contentCtor.Invoke(@($package, $moduleNode.psobject.BaseObject))
+$moduleType = $dlc.GetType('HomeAndHarbor.PurchasableOutpostModulePrefab', $true)
+$room = $moduleType.GetConstructors($flags)[0].Invoke(@($moduleFile.psobject.BaseObject, $moduleXml))
+$costs = $moduleType.GetField('resourceCosts', $flags).GetValue($room)
+if (!$room.Sold -or !$room.OverrideName.Value -or !$room.OverrideDescription.Value -or
+    [string]$room.Identifier -ne 'tsmhh_manufacturing_module' -or [string]$room.RequiredResearch -ne 'engineering' -or
+    $room.MaxCountPerCategory -ne 1 -or $room.TimeStepsToBuild -ne 2 -or $room.Price -ne 2450 -or
+    ($costs.Amount -join ',') -ne '2,2,3' -or [string]$room.OutpostInfo.Type -ne 'OutpostModule' -or
+    $room.Bounds.Height -ne 304 -or $room.Bounds.Width -ne 1139 -or
+    $room.HullBounds.Width -ne 1089 -or $room.HullBounds.Height -ne 208 -or
+    (($room.Gaps.Position | ForEach-Object { [string]$_ } | Sort-Object) -join ',') -ne 'Left,Right' -or
+    ($room.Workstations.Identifier -join ',') -ne 'tsmhh_room_receiving,tsmhh_room_research' -or
+    ($room.SwappableItems.Identifier -join ',') -ne 'tsmhh_room_slot') { throw 'Room discovery failed' }
+$bay = @($room.SwappableItems)[0].SwappableItem
+if ($bay.CanBeBought -or [string]$bay.SwapIdentifier -ne 'tsmhh_room_swap') { throw 'Invalid bay' }
+$mappings = [Xml.Linq.XElement]::Load((Join-Path $pack 'Map/SwappableInfos.xml'))
+$checked = 0
+foreach ($mapping in $mappings.Elements()) {
+    $swap = Read-HarborPrefab OutpostSwappableInfoPrefab $mapping
+    $key = [string]$swap.Identifier
+    $insert = ($itemType::Prefabs | Where-Object { [string]$_.Identifier -eq $key }).SwappableItem
+    $techId = [string]$swap.RequiredTechnology
+    $cost = ($items.Descendants('CatalogItem') | Where-Object {
+        $_.Attribute('identifier').Value -eq ($techId + '_bench')
+    }).Attribute('cost').Value
+    if ($key -ne ($techId + '_insert') -or !$insert.CanBeBought -or $insert.BasePrice -ne [int]$cost -or
+        $insert.SwapIdentifier -ne $bay.SwapIdentifier -or $insert.SwapOrigin -ne $bay.SwapOrigin -or
+        [string]$insert.ReplacementOnUninstall -ne 'tsmhh_room_slot') { throw "Invalid insert: $key" }
+    $checked++
+}
+if ($checked -ne 4) { throw 'Missing room upgrades' }
+Write-Output "$Target manufacturing room, 2 doors, 2 fixed stations, 1 bay and $checked upgrades OK"
+
 # The campaign-specific completion callback needs a live session. Stop one point short.
 $researchType = $dlc.GetType('HomeAndHarbor.Research',$true)
 $createResearch = $researchType.GetConstructors($flags) | Where-Object { $_.GetParameters().Length -eq 2 }
@@ -159,6 +204,16 @@ foreach ($node in $items.Descendants('ConvertItem')) {
     }
 }
 Write-Output "$Target $($hashes.Count) unique native conversions OK"
+
+# The same project must have the same native identity in the room and the catalog.
+$roomHashes = [Collections.Generic.HashSet[uint32]]::new()
+foreach ($n in $roomItems.Descendants('ConvertItem')) {
+    $r = $read.Invoke($null, @($n.psobject.BaseObject, $n.Parent.Parent.Parent.Attribute('identifier').Value))
+    if (!$roomHashes.Add($r.GetHash()) -or !$hashes.Contains($r.GetHash()) -or $r.EnabledByDefault -or
+        [string]$r.ProducedItems[0].Item -eq 'tsm_metalcrate') { throw 'Unexpected room conversion' }
+}
+if ($roomHashes.Count -ne 12) { throw 'Missing room project' }
+Write-Output "$Target 12 matching room conversions OK"
 
 # This harness calls individual ledger operations. No world tick, live inventory or save file.
 if (!$Tsm) { $Tsm = Join-Path $Game 'LocalMods/T.S.M MISSIONS-问君此去几时还' }
@@ -244,3 +299,18 @@ foreach ($node in $items.Descendants('ConvertItem')) {
 }
 if ($tested -ne $wanted.Count - 1) { throw 'Coverage mismatch' }
 Write-Output "$Target $tested isolated stock tests OK (debit, cap, XML round trip, restock)"
+
+# Compare operator behavior with an isolated copy of one item requirement.
+$sampleNode = $items.Descendants('ConvertItem') | Where-Object { $_.Element('Requirement') } | Select-Object -First 1
+foreach ($pair in @{'lte 0'='True,True,True';'lte 1'='False,True,True';'eq 0'='True,False,False'}.GetEnumerator()) {
+    $sample = [Xml.Linq.XElement]::new($sampleNode.psobject.BaseObject)
+    $sample.Element('Requirement').SetAttributeValue('condition', $pair.Key)
+    $rule = $read.Invoke($null, @($sample.psobject.BaseObject, 'probe'))
+    $ledger = $ctor.Invoke(@($resource.psobject.BaseObject, $rm, $null))
+    $results = foreach ($count in 0..2) {
+        if ($count) { $ledger.Modify($rule.ProducedItems[0].Item, [single]1) }
+        $rule.MeetsRequirement($ledger)
+    }
+    if (($results -join ',') -ne $pair.Value) { throw "Review comparison operator $($pair.Key)" }
+}
+Write-Output "$Target item condition matrix OK"
