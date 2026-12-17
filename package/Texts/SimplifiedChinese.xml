@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="Simplified Chinese" nowhitespace="true" translatedname="中文(简体)">
+  <entityname.tsmhh_dispatch>TSM 后勤建设目录</entityname.tsmhh_dispatch>
+  <entitydescription.tsmhh_dispatch>在自有站点布置后勤设备。</entitydescription.tsmhh_dispatch>
+  <tsmhh_dispatch.tooltip>完成工程研究后，可在站内建造装箱台。</tsmhh_dispatch.tooltip>
+  <entityname.tsmhh_packingbench>TSM 装箱台</entityname.tsmhh_packingbench>
+  <entitydescription.tsmhh_packingbench>指派一名居民并开启生产。每批消耗两份钢和一份塑料，制造一个空货运箱。出航前记得取货。</entitydescription.tsmhh_packingbench>
+</infotexts>

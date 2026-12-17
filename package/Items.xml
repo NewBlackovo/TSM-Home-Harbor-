@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Items>
+  <!-- Temporary references to installed vanilla sprites. Art tickets ART-01 and ART-02. -->
+  <Item identifier="tsmhh_dispatch" category="Equipment" tags="smallitem,tool" scale="0.5">
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="64,0,64,64" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Tools/tools.png" sourcerect="227,163,48,24" depth="0.55" origin="0.5,0.5" />
+    <Body width="40" height="22" density="12" />
+    <Holdable slots="Any,RightHand+LeftHand" handle1="-8,0" msg="ItemMsgPickUpSelect" />
+    <ItemCatalog blueprintitem="blueprint" DrawHUDWhenEquipped="true" msg="ItemMsgDetach"
+        DisallowPlacingOverAnyCatalogItemByDefault="true" DisallowAttachingOverTags="container,planter,engine,reactor,command,largeswappabledevice"
+        RemoveIfNotInPlayerInventoryOrOutpostLevel="true" RemoveIfLevelChanged="true">
+      <GUIFrame relativesize="0.3,0.7" anchor="TopRight" style="GUIFrame" hidedragicons="true" />
+      <Category identifier="devicesmaintenance">
+        <CatalogItem identifier="tsmhh_packingbench" cost="650" attachestofloor="true" maxperoutpost="2">
+          <RequiredResearch identifier="engineering" />
+          <ResourceCost item="steel" amount="3" />
+          <ResourceCost item="fpgacircuit" amount="1" />
+        </CatalogItem>
+      </Category>
+    </ItemCatalog>
+  </Item>
+  <Item identifier="tsmhh_packingbench" category="Misc" tags="workstation" scale="0.5"
+      isshootable="true" GrabWhenSelected="true" spritecolor="176,206,187,255">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="1200,0,416,336"
+        depth="0.75" premultiplyalpha="false" origin="0.5,0.5" />
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic"
+        MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="5"
+        SkillIdentifier="mechanical" IndicatorColor="132,191,166,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="goods_mining" OutputResource="workstation_goods" EnabledByDefault="false">
+          <ConsumedItem item="steel" amount="2" />
+          <ConsumedItem item="plastic" amount="1" />
+          <ProducedItem item="tsm_metalcrate" Amount="1" />
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+</Items>

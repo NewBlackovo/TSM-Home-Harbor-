@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="English" translatedname="English">
+  <entityname.tsmhh_dispatch>TSM Logistics Catalog</entityname.tsmhh_dispatch>
+  <entitydescription.tsmhh_dispatch>Place logistics equipment at an outpost you own.</entitydescription.tsmhh_dispatch>
+  <tsmhh_dispatch.tooltip>Research Engineering to build a packing bench.</tsmhh_dispatch.tooltip>
+  <entityname.tsmhh_packingbench>TSM Packing Bench</entityname.tsmhh_packingbench>
+  <entitydescription.tsmhh_packingbench>Assign one resident and enable production. Each batch uses two steel and one plastic to make one empty cargo crate. Collect it before departure.</entitydescription.tsmhh_packingbench>
+</infotexts>

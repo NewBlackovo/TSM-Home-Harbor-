@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OutpostCatalogs>
+  <OutpostCatalog identifier="tsmhh_dispatch" CatalogItemIdentifier="tsmhh_dispatch"
+    DisplayName="entityname.tsmhh_dispatch" ToolTip="tsmhh_dispatch.tooltip"
+    RequiresOutpostManagement="true" RequiredTechnologyIdentifier="engineering"
+    ButtonStyle="DeviceCatalogButton" DisabledButtonStyle="DeviceCatalogButtonDisabled" />
+</OutpostCatalogs>
