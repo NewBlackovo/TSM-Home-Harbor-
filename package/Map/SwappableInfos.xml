@@ -3,6 +3,7 @@
   <OutpostSwappableInfo SwappableItem="tsmhh_outfit_insert" RequiredTechnology="tsmhh_outfit"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_forming_insert" RequiredTechnology="tsmhh_forming"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_electronics_insert" RequiredTechnology="tsmhh_electronics"/>
+  <OutpostSwappableInfo SwappableItem="tsmhh_depot_electronics" RequiredTechnology="tsmhh_electronics"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_cargo_insert" RequiredTechnology="tsmhh_cargo"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_armor_insert" RequiredTechnology="tsmhh_armor"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_accessories_insert" RequiredTechnology="tsmhh_accessories"/>
@@ -18,6 +19,7 @@
   <OutpostSwappableInfo SwappableItem="tsmhh_compactammo_insert" RequiredTechnology="tsmhh_compactammo"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_shotshells_insert" RequiredTechnology="tsmhh_shotshells"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_armament_insert" RequiredTechnology="tsmhh_armament"/>
+  <OutpostSwappableInfo SwappableItem="tsmhh_depot_armament" RequiredTechnology="tsmhh_armament"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_rifleammo_insert" RequiredTechnology="tsmhh_rifleammo"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_feeders_insert" RequiredTechnology="tsmhh_feeders"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_protection_insert" RequiredTechnology="tsmhh_protection"/>

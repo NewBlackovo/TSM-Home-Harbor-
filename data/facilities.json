@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "modules": {
+    "manufacturing": {
+      "file": "Map/TSMHH_ManufacturingRoom.sub",
+      "research": "engineering",
+      "limit": 1,
+      "duration": 2,
+      "price": 2450,
+      "materials": {
+        "constructionmaterials": 2,
+        "fpgacircuit": 2,
+        "steel": 3
+      }
+    },
+    "depot": {
+      "file": "Map/TSMHH_ProcessingDepot.sub",
+      "research": "tsmhh_forming",
+      "limit": 1,
+      "duration": 3,
+      "price": 3650,
+      "materials": {
+        "constructionmaterials": 3,
+        "fpgacircuit": 3,
+        "steel": 5
+      }
+    }
+  }
+}

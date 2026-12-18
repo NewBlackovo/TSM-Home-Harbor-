@@ -1,4 +1,4 @@
-"""HH-14. Audit 0.4.0 -> current, optionally creating a separate fresh install and rollback copy.
+"""HH-14. Audit a supported release, optionally creating a separate fresh install and rollback copy.
 
 No in-place upgrade, save editing, game directory discovery or network access.
 """
@@ -16,11 +16,11 @@ from zipfile import BadZipFile, ZipFile
 if __package__:
     from .model import ROOT, load, require
     from .build import validate
-    from .compatibility import SCHEMA, baseline, check_compatibility, package_digest
+    from .compatibility import LATEST, RELEASES, SCHEMA, baseline, check_compatibility, package_digest
 else:
     from model import ROOT, load, require
     from build import validate
-    from compatibility import SCHEMA, baseline, check_compatibility, package_digest
+    from compatibility import LATEST, RELEASES, SCHEMA, baseline, check_compatibility, package_digest
 
 PREFIX = "TSMHomeHarbor/"
 MAX_FILE = 4 * 1024**2
@@ -28,7 +28,7 @@ MAX_XML = 64 * 1024**2
 MAX_SAVE = 512 * 1024**2
 
 
-def verify_package(source, expected):
+def _read_package(source):
     """Read small packages without extracting arbitrary ZIP members or following file links."""
     files = {}
 
@@ -52,8 +52,27 @@ def verify_package(source, expected):
                     continue
                 require(record.filename.startswith(PREFIX), "Unexpected add-on ZIP root")
                 add(record.filename[len(PREFIX):], record.file_size, lambda: archive.read(record))
-    require(package_digest(files) == expected["digest"], "Source differs from reviewed 0.4.0 package")
     return files
+
+
+def verify_package(source, expected):
+    files = _read_package(source)
+    require(package_digest(files) == expected["digest"], "Source differs from reviewed package")
+    return files
+
+
+def select_source(root, source, version):
+    """Only an exact reviewed package digest can identify the release automatically."""
+    if version is not None or not source:
+        old = baseline(root, LATEST if version is None else version)
+        return old, verify_package(source, old) if source else None
+    files = _read_package(source)
+    fingerprint = package_digest(files)
+    for release in RELEASES:
+        old = baseline(root, release)
+        if old["digest"] == fingerprint:
+            return old, files
+    raise ValueError("Unknown source package. Use an unmodified reviewed release")
 
 
 def session_xml(source):
@@ -112,8 +131,14 @@ def audit_save(raw, old, changes):
                 unknown += 1
             elif node.get("isfinished", "").lower() == "true":
                 completed.append(key)
-        if node.tag == "Data" and node.get("key") in old["ids"]["states"]:
+        if node.tag == "AccumulatedItem" and node.get("identifier", "").startswith("tsmhh_"):
+            if node.get("identifier") not in old["ids"]["items"]:
+                unknown += 1
+        if node.tag == "Data" and node.get("key", "").startswith("tsmhh_"):
             key, value = node.get("key"), node.get("value")
+            if key not in old["ids"]["states"]:
+                unknown += 1
+                continue
             require(value in ["0"] + old["bindings"]["state:" + key][1:], "Unknown order state")
             states[key] = int(value)
         station = node.get("ItemPrefabIdentifier", "")
@@ -187,12 +212,11 @@ def digest(path):
     return fingerprint.hexdigest()
 
 
-def check_upgrade(source=None, save=None, destination=None, root=ROOT):
+def check_upgrade(source=None, save=None, destination=None, root=ROOT, version=None):
     package = root / "package"
     validate(package)
-    old = baseline(root)
-    previous = verify_package(source, old) if source else None
-    report = dict(schema=SCHEMA, source_verified=bool(previous), **check_compatibility(package))
+    old, previous = select_source(root, source, version)
+    report = dict(schema=SCHEMA, source_verified=bool(previous), **check_compatibility(package, old["version"]))
     if save:
         report["save"] = audit_save(session_xml(save), old, report)
         review_switches(report["save"]["switches"], load(root, "production_index"))
@@ -207,12 +231,14 @@ def check_upgrade(source=None, save=None, destination=None, root=ROOT):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--from-package", type=Path, help="Verify a 0.4.0 directory or version ZIP")
+    parser.add_argument("--from-package", type=Path, help="Identify and verify a released directory or ZIP")
+    parser.add_argument("--from-version", choices=tuple(RELEASES),
+                        help=f"Require this release. Without a package the default is {LATEST}")
     parser.add_argument("--save", type=Path, help="Inspect an isolated test .save or exported session XML")
     parser.add_argument("--stage", type=Path, help="Create a new staging directory outside the checkout")
     args = parser.parse_args()
     try:
-        result = check_upgrade(args.from_package, args.save, args.stage)
+        result = check_upgrade(args.from_package, args.save, args.stage, version=args.from_version)
     except (ValueError, ET.ParseError, OSError, BadZipFile, EOFError) as exc:
         parser.exit(2, f"Upgrade check stopped: {exc}\n")
     print(json.dumps(result, indent=2, ensure_ascii=sys.stdout.encoding != "utf-8"))

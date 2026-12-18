@@ -6,7 +6,7 @@
 
 ## 可重复的本地检查
 
-先运行[首页](../README.md)的单元测试与构建命令。将以下 PowerShell 变量换成合法安装路径。第二个参数为 TSM 中含 filelist.xml 的目录。原生测试使用 Windows 与 PowerShell 7，客户端与专服分别起一个进程。
+先运行[首页](../README.md)的单元测试与构建命令。云端工作流也会解析 PowerShell 脚本语法，原生测试仍在本地运行。将以下 PowerShell 变量换成合法安装路径。第二个参数为 TSM 中含 filelist.xml 的目录。原生测试使用 Windows 与 PowerShell 7，客户端与专服分别起一个进程。
 
 ```powershell
 $game = 'D:\Games\Barotrauma'
@@ -40,11 +40,13 @@ pwsh -NoProfile -File tools/campaign_native.ps1 -Game $game -Tsm $tsm -LuaCs $lu
 
 ## 专服本体舱室复验
 
-在独立进程中运行两次。单舱覆盖装卸、库存、XML 读回。双侧模式用相同舱室做邻舱，主动绕开建设数量限制，只检查物理连接。
+四种组合分别在独立进程中执行。单舱覆盖装卸、库存、XML 读回。双侧模式用制造间做邻舱，中心可选制造间或加工仓储舱，主动绕开建设数量限制，只检查物理连接。
 
 ```powershell
 pwsh -NoProfile -File tools/room_native.ps1 -Game $game -Tsm $tsm
 pwsh -NoProfile -File tools/room_native.ps1 -Game $game -Tsm $tsm -JoinNeighbors
+pwsh -NoProfile -File tools/room_native.ps1 -Game $game -Tsm $tsm -Depot
+pwsh -NoProfile -File tools/room_native.ps1 -Game $game -Tsm $tsm -Depot -JoinNeighbors
 ```
 
 ## HH-06 联机前核对
@@ -75,5 +77,8 @@ python tools/check_peers.py $serverPackage $clientAPackage $clientBPackage
 | HH-14 | 用 0.4.0 测试包、压缩档及同名配套角色文件运行[升级审计](SAVE_COMPATIBILITY.md)，再测不匹配旧包和目标目录已存在 | 识别已开项目和退役项，备份可核对，拒绝覆盖旧文件 |
 | HH-15 | 按[生产复验](PRODUCTION_TESTS.md)从钢塑起步，逐项测试独立和舱内工位，任一输入少一件，满额读回与取走 | 无缺料误扣，无跨站扣料，余件可追溯，工位与安装件同成本 |
 | HH-16 | 同机双开、先产项目满额后再试。单工位预热后连续做 2,000 份，另测大站及多人负载 | 每步最多生产一批，满额时可转其他项目，分环境记录耗时 |
+| HH-17 | 先检查开局无附属舱，按不同分类和门槛分别购买，测试工程、通用备件加工、在建存读、完工进站及再次载入 | 扣款和扣料各一次。两舱均在清单中独立登记，双门通行，新舱不占用其他舱室空间 |
+| HH-18 | 加工甲乙分别试两种安装顺序与同型设备，检查锁定、收费、存回、跨族安装、解除派工和重载 | 只开放已研究的同族设备，另一槽和固定库存保持，已存同款不重复收费。显式核对居民岗位 |
+| HH-19 | 173 个 ID 逐柜验证，填满三柜后拆换、存读、取回。两台生成器争用末批和同时补货 | 每件只允许进入一个分类柜，60 格物资可还原，无库存超限、串站或少扣。另查实际自动分配落点 |
 
 证据记录版本、平台、种子、启用顺序、角色权限、站点、世界步、课题点数、库存前后值、实际落点和复现频率。公开记录先做脱敏。

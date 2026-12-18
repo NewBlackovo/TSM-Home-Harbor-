@@ -13,11 +13,21 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
+      - name: Parse native test scripts without starting the game
+        shell: pwsh
+        run: |
+          $failures = foreach ($file in Get-ChildItem tools -Filter '*.ps1') {
+            $errorsFound = $null
+            $null = [System.Management.Automation.Language.Parser]::ParseFile($file.FullName, [ref]$null, [ref]$errorsFound)
+            foreach ($errorFound in $errorsFound) { "$($file.Name) $($errorFound.Extent.StartLineNumber) $($errorFound.Message)" }
+          }
+          if ($failures) { throw ($failures -join "`n") }
+          "PowerShell syntax OK"
       - run: python -m unittest discover -s tests -v
       - name: Rebuild production, orders and reference tables
         run: |
           python tools/generate.py
-          git diff --exit-code -- package data/production_index.json docs/INDUSTRY.md docs/PRODUCTS.md
+          git diff --exit-code -- package data/production_index.json docs/INDUSTRY.md docs/PRODUCTS.md docs/FACILITIES.md
       - name: Check generated XML and industry documentation
         run: python tools/build.py
       - name: Build offline research guide with public IDs only

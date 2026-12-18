@@ -157,20 +157,35 @@ $texts = $base.GetType('Barotrauma.TextManager',$true)
 $languages = @($texts::AvailableLanguages | ForEach-Object { [string]$_ })
 if ('English' -notin $languages -or 'Simplified Chinese' -notin $languages -or
     !$texts::Get('tsmhh_industry').Value) { throw 'Missing research tab localization' }
-$slot = $equipment['tsmhh_room_slot'].SwappableItem
-if ($slot.CanBeBought -or [string]$slot.SwapIdentifier -ne 'tsmhh_room_swap') { throw 'Invalid slot' }
-foreach ($key in $stations.Keys) {
-    $bench = $equipment[$key + '_bench']
-    $insert = $equipment[$key + '_insert']
-    $swap = $insert.SwappableItem
-    if (!$bench.Name.Value -or !$insert.Name.Value -or !$swap.CanBeBought -or
-        $swap.BasePrice -ne $stations[$key].cost -or $swap.SwapIdentifier -ne $slot.SwapIdentifier -or
-        $swap.SwapOrigin -ne $slot.SwapOrigin -or [string]$swap.ReplacementOnUninstall -ne 'tsmhh_room_slot' -or
-        'Player' -notin @($swap.BlockedSubmarineTypes | ForEach-Object { [string]$_ })) {
-        throw "Invalid native station pair: $key"
+# HH-11 / HH-18. The depot has its own swap family and follows the same
+# technology, price and player-submarine restrictions as the main bay.
+$bayPlans = @{
+    manufacturing = @{ slot='tsmhh_room_slot'; family='tsmhh_room_swap'; count=1
+        fixed=@('tsmhh_room_receiving','tsmhh_room_research'); variants=@{} }
+    depot = @{ slot='tsmhh_depot_slot'; family='tsmhh_depot_swap'; count=2
+        fixed=@('tsmhh_forming_bench'); variants=@{
+            tsmhh_depot_electronics='tsmhh_electronics'; tsmhh_depot_armament='tsmhh_armament' } }
+}
+foreach ($key in $stations.Keys) { $bayPlans.manufacturing.variants.Add($key + '_insert',$key) }
+$upgrades = @{}
+foreach ($plan in $bayPlans.Values) {
+    $slot = $equipment[$plan.slot].SwappableItem
+    if ($slot.CanBeBought -or [string]$slot.SwapIdentifier -ne $plan.family) { throw "Invalid slot: $($plan.slot)" }
+    foreach ($id in $plan.variants.Keys) {
+        $key = $plan.variants[$id]
+        $bench = $equipment[$key + '_bench']
+        $insert = $equipment[$id]
+        $swap = $insert.SwappableItem
+        if (!$bench.Name.Value -or !$insert.Name.Value -or !$swap.CanBeBought -or
+            $swap.BasePrice -ne $stations[$key].cost -or $swap.SwapIdentifier -ne $slot.SwapIdentifier -or
+            $swap.SwapOrigin -ne $slot.SwapOrigin -or [string]$swap.ReplacementOnUninstall -ne $plan.slot -or
+            'Player' -notin @($swap.BlockedSubmarineTypes | ForEach-Object { [string]$_ })) {
+            throw "Invalid native station pair: $id"
+        }
+        $upgrades.Add($id,$key)
     }
 }
-Write-Output "$Target $($equipment.Count) add-on prefabs, two languages and $($stations.Count) station pairs OK"
+Write-Output "$Target $($equipment.Count) add-on prefabs, two languages and $($upgrades.Count) inserts OK"
 
 # Resolve the actual parent before registering a variant. Check the effective recipe,
 # not just the presence of a Fabricate element in the original XML.
@@ -329,39 +344,67 @@ foreach ($tree in $trees) {
     }
     Write-Output "$Target $($tree.Identifier) $($members.Count) nodes OK"
 }
-# Exercise DLC module discovery with the real content path and localized text.
+# HH-17 / HH-18. Check the DLC's loaded modules against construction data.
+$facilities = Get-Content -Raw -Encoding UTF8 (Join-Path $pack '../data/facilities.json') | ConvertFrom-Json -AsHashtable
 $moduleFile = $package.AllFiles | Where-Object { [IO.Path]::GetFileName($_.Path.Value) -eq 'Modules.xml' }
-$moduleNode = ([Xml.Linq.XElement]::Load($moduleFile.Path.Value)).FirstNode
-$moduleXml = $contentCtor.Invoke(@($package, $moduleNode.psobject.BaseObject))
 $moduleType = $dlc.GetType('HomeAndHarbor.PurchasableOutpostModulePrefab', $true)
-$room = $moduleType.GetConstructors($flags)[0].Invoke(@($moduleFile.psobject.BaseObject, $moduleXml))
-$costs = $moduleType.GetField('resourceCosts', $flags).GetValue($room)
-if (!$room.Sold -or !$room.OverrideName.Value -or !$room.OverrideDescription.Value -or
-    [string]$room.Identifier -ne 'tsmhh_manufacturing_module' -or [string]$room.RequiredResearch -ne 'engineering' -or
-    $room.MaxCountPerCategory -ne 1 -or $room.TimeStepsToBuild -ne 2 -or $room.Price -ne 2450 -or
-    ($costs.Amount -join ',') -ne '2,2,3' -or [string]$room.OutpostInfo.Type -ne 'OutpostModule' -or
-    $room.Bounds.Height -ne 304 -or $room.Bounds.Width -ne 1139 -or
-    $room.HullBounds.Width -ne 1089 -or $room.HullBounds.Height -ne 208 -or
-    (($room.Gaps.Position | ForEach-Object { [string]$_ } | Sort-Object) -join ',') -ne 'Left,Right' -or
-    ($room.Workstations.Identifier -join ',') -ne 'tsmhh_room_receiving,tsmhh_room_research' -or
-    ($room.SwappableItems.Identifier -join ',') -ne 'tsmhh_room_slot') { throw 'Room discovery failed' }
-$bay = @($room.SwappableItems)[0].SwappableItem
-if ($bay.CanBeBought -or [string]$bay.SwapIdentifier -ne 'tsmhh_room_swap') { throw 'Invalid bay' }
+$infoType = $base.GetType('Barotrauma.SubmarineInfo',$true)
+$moduleFiles = @($package.AllFiles | Where-Object { $_.GetType().Name -eq 'OutpostModuleFile' })
+if ($moduleFiles.Count -ne $facilities.modules.Count) { throw 'Incomplete saved module registrations' }
+foreach ($file in $moduleFiles) { $file.LoadFile() }
+$rooms = @{}
+foreach ($moduleNode in ([Xml.Linq.XElement]::Load($moduleFile.Path.Value)).Elements()) {
+    $moduleXml = $contentCtor.Invoke(@($package, $moduleNode.psobject.BaseObject))
+    $room = $moduleType.GetConstructors($flags)[0].Invoke(@($moduleFile.psobject.BaseObject, $moduleXml))
+    $key = ([string]$room.Category) -replace '^tsmhh_', ''
+    $rooms.Add($key,$room)
+    $terms = $facilities.modules[$key]
+    $plan = $bayPlans[$key]
+    $costs = @{}
+    foreach ($cost in $moduleType.GetField('resourceCosts', $flags).GetValue($room)) {
+        $tags = $cost.GetType().GetField('targetTags',$flags).GetValue($cost)
+        if ($tags.Length -ne 1) { throw "Ambiguous construction materials: $key" }
+        $costs.Add([string]$tags[0],$cost.Amount)
+    }
+    if (!$terms -or !$plan -or !$room.Sold -or !$room.OverrideName.Value -or !$room.OverrideDescription.Value -or
+        [string]$room.Category -ne "tsmhh_$key" -or [string]$room.Identifier -ne "tsmhh_${key}_module" -or
+        [string]$room.RequiredResearch -ne $terms.research -or $room.MaxCountPerCategory -ne $terms.limit -or
+        $room.TimeStepsToBuild -ne $terms.duration -or $room.Price -ne $terms.price -or
+        $costs.Count -ne $terms.materials.Count -or [string]$room.OutpostInfo.Type -ne 'OutpostModule' -or
+        [IO.Path]::GetFullPath($room.OutpostInfo.FilePath) -ne [IO.Path]::GetFullPath((Join-Path $pack $terms.file)) -or
+        $room.Bounds.Height -ne 304 -or $room.Bounds.Width -ne 1139 -or
+        $room.HullBounds.Width -ne 1089 -or $room.HullBounds.Height -ne 208 -or
+        (($room.Gaps.Position | ForEach-Object { [string]$_ } | Sort-Object) -join ',') -ne 'Left,Right' -or
+        ($room.Workstations.Identifier -join ',') -ne ($plan.fixed -join ',') -or
+        @($room.SwappableItems).Count -ne $plan.count) { throw "Room discovery failed: $key" }
+    # Placed modules use the base game registry when revisiting the station.
+    $saved = @($infoType::SavedSubmarines | Where-Object { $_.Name -eq $room.OutpostInfo.Name })
+    if ($saved.Count -ne 1 -or !$saved[0].IsOutpostModule -or $saved[0].IsFileCorrupted -or
+        [IO.Path]::GetFullPath($saved[0].FilePath) -ne [IO.Path]::GetFullPath($room.OutpostInfo.FilePath)) {
+        throw "Missing saved module: $key"
+    }
+    foreach ($material in $terms.materials.Keys) {
+        if ($costs[$material] -ne $terms.materials[$material]) { throw "Construction cost mismatch: $key / $material" }
+    }
+    foreach ($bay in $room.SwappableItems) {
+        if ([string]$bay.Identifier -ne $plan.slot -or $bay.SwappableItem.CanBeBought -or
+            [string]$bay.SwappableItem.SwapIdentifier -ne $plan.family) { throw "Invalid bay: $key" }
+    }
+    Write-Output "$Target $key module: registration, costs, gates, 2 doors, $($plan.fixed.Count) fixed, bays=$($plan.count) OK"
+}
+if ($facilities.schema -ne 1 -or $rooms.Count -ne $facilities.modules.Count -or
+    $rooms.Count -ne $bayPlans.Count) { throw 'Incomplete room coverage' }
 $mappings = [Xml.Linq.XElement]::Load((Join-Path $pack 'Map/SwappableInfos.xml'))
 $checked = @{}
 foreach ($mapping in $mappings.Elements()) {
     $swap = Read-HarborPrefab OutpostSwappableInfoPrefab $mapping
     $key = [string]$swap.Identifier
-    $insert = $equipment[$key].SwappableItem
     $techId = [string]$swap.RequiredTechnology
-    if (!$stations.ContainsKey($techId) -or $key -ne ($techId + '_insert') -or
-        $insert.SwapIdentifier -ne $bay.SwapIdentifier -or $insert.SwapOrigin -ne $bay.SwapOrigin) {
-        throw "Invalid insert: $key"
-    }
-    $checked.Add($techId, $key)
+    if (!$stations.ContainsKey($techId) -or $upgrades[$key] -ne $techId) { throw "Invalid insert: $key" }
+    $checked.Add($key,$techId)
 }
-if ($checked.Count -ne $stations.Count) { throw 'Missing room upgrades' }
-Write-Output "$Target manufacturing room, 2 doors, 2 fixed stations, 1 bay and $($checked.Count) upgrades OK"
+if ($checked.Count -ne $upgrades.Count) { throw 'Missing room upgrades' }
+Write-Output "$Target $($checked.Count) swap gates OK"
 
 # HH-02 / HH-07. Exercise the complete manager lifecycle in memory. Selection
 # here is an API call, not the UI. HasAllPrerequisites additionally needs an
@@ -450,11 +493,19 @@ Write-Output "$Target $($hashes.Count) unique native conversions OK"
 # The same project must have the same native identity in the room and the catalog.
 $roomHashes = [Collections.Generic.HashSet[uint32]]::new()
 $roomRecipes = @{}
+$depotRecipes = @{}
 $bulk = $null
 foreach ($n in $roomItems.Descendants('ConvertItem')) {
     $r = $read.Invoke($null, @($n.psobject.BaseObject, $n.Parent.Parent.Parent.Attribute('identifier').Value))
     $id = [string]$r.ProducedItems[0].Item
     Assert-ProductionLimit $r $id
+    $machine = $n.Parent.Parent.Parent.Attribute('identifier').Value
+    if ($bayPlans.depot.variants.ContainsKey($machine)) {
+        if ($r.EnabledByDefault -or $r.GetHash() -ne $catalogRecipes[$id].GetHash() -or
+            $bayPlans.depot.variants[$machine] -ne $verified[$id]) { throw "Unexpected depot project: $id" }
+        $depotRecipes.Add($id,$r)
+        continue
+    }
     if (!$roomHashes.Add($r.GetHash()) -or $r.EnabledByDefault) { throw "Unexpected room switch: $id" }
     if ($id -eq 'tsmhh_supplylot' -and $r.ProducedItems[0].Amount -eq 4) {
         if ($hashes.Contains($r.GetHash()) -or $r.ProducedItems[0].DisplayNameTag -ne 'tsmhh.recipe.bulklot' -or
@@ -470,6 +521,8 @@ foreach ($n in $roomItems.Descendants('ConvertItem')) {
     }
     $roomRecipes.Add($id, $r)
 }
+$wantedDepot = @($projects.Keys | Where-Object { $verified[$_] -in $bayPlans.depot.variants.Values })
+if ($depotRecipes.Count -ne $wantedDepot.Count -or !$wantedDepot.Count) { throw 'Incomplete depot projects' }
 if (!$bulk -or $roomHashes.Count -ne ($projects.Count + 2)) { throw 'Missing room project' }
 if ($Target -eq 'Client') {
     # GetItemNameWithAmount uses the DLC crafting layout in addition to our translations.
@@ -482,7 +535,7 @@ if ($Target -eq 'Client') {
     if (!$singleLabel -or !$bulkLabel -or $singleLabel -eq $bulkLabel -or
         !$bulkLabel.Contains($texts::Get('tsmhh.recipe.bulklot').Value)) { throw 'Ambiguous supply amounts' }
 }
-Write-Output "$Target $($roomRecipes.Count) shared conversions plus distinct bulk supply OK"
+Write-Output "$Target $($roomRecipes.Count) shared conversions, separate bulk supply and $($depotRecipes.Count) depot projects OK"
 
 # This harness calls individual ledger operations. No world tick, live inventory or save file.
 $resourceFile = Join-Path $Game 'DLC/Home & Harbor/Content/Economy/Resources.xml'

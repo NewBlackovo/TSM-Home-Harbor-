@@ -6,4 +6,10 @@
     <ResourceCost item="steel" amount="3"/>
     <RequiredResearch identifier="engineering"/>
   </PurchasableOutpostModule>
+  <PurchasableOutpostModule identifier="tsmhh_depot_module" category="tsmhh_depot" name="tsmhh.module.depot" description="tsmhh.module.depot.description" TimeStepsToBuild="3" modulefile="%ModDir%/Map/TSMHH_ProcessingDepot.sub" price="3650" MaxCountPerCategory="1">
+    <ResourceCost item="constructionmaterials" amount="3"/>
+    <ResourceCost item="fpgacircuit" amount="3"/>
+    <ResourceCost item="steel" amount="5"/>
+    <RequiredResearch identifier="tsmhh_forming"/>
+  </PurchasableOutpostModule>
 </PurchasableOutpostModules>

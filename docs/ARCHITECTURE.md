@@ -17,10 +17,12 @@
 | [升级审计](../tools/check_upgrade.py) · [退役清单](../data/retired.json) | 旧包、已存开关与版本差异，见[存档兼容](SAVE_COMPATIBILITY.md) |
 | [生成器](../tools/industry.py) | 输出 [物品](../package/Items.xml)、[科技](../package/Technologies.xml)、[布局](../package/TechnologyTree.xml)、[简中](../package/Texts/SimplifiedChinese.xml)和[英语](../package/Texts/English.xml) |
 | [舱内设备生成器](../tools/room.py) | 从独立工位复制转换定义，生成[室内设备](../package/Map/RoomItems.xml)、[换装映射](../package/Map/SwappableInfos.xml)和[扩建项](../package/Map/Modules.xml) |
-| [适配舱室](../package/Map/TSMHH_ManufacturingRoom.sub) | 仅由扩建项按路径引用。入口、结构、供电连接及物品由[舱室检查](../tools/check_room.py)复验 |
+| [适配舱室](../package/Map/TSMHH_ManufacturingRoom.sub) | 原制造间是固定输入，入口、结构、供电及设备由[舱室检查](../tools/check_room.py)复验 |
+| [建造表](../data/facilities.json) · [校验](../tools/facilities.py) | 单一来源维护价格、建材、工期、限购、科技与舱室路径，供原生 XML 与离线查询读取 |
+| [仓储舱生成](../tools/depot.py) · [成品舱室](../package/Map/TSMHH_ProcessingDepot.sub) | 复用制造间的舱壳和公共设施，移除手动设备及其供电分支，装配固定台、双加工位与三柜 |
 | [订单](../data/orders.json) · [事件生成器](../tools/dispatch.py) | 一套原生事件动作和两种语言的提示，库存核对与扣物共用数量和标识 |
 | [生成入口](../tools/generate.py) | 汇总各模块的输出，拒绝文件名冲突，同时更新工位表与成品指南 |
-| [构建脚本](../tools/build.py) | 复算并逐字节核对生成结果，检查依赖、引用、文档和成本表，只将十三份 XML 与一份原字节 .sub 写入 ZIP |
+| [构建脚本](../tools/build.py) | 复算并逐字节核对生成结果，检查依赖、引用、文档和成本表，只将十三份 XML 与两份原字节 .sub 写入 ZIP |
 
 变更顺序为先审查物品、更新源表，再运行 `python tools/generate.py`，检查[军工指南](INDUSTRY.md)中生成标记之间的表格。按[测试计划](TEST_PLAN.md)复验。生成器不会从私有仓库下载源码，云端 CI 使用已审核的有限引用。
 
@@ -38,7 +40,9 @@
 
 运行时复用原生 XML 事件、战役元数据和物资账本，不额外引入二进制插件、Lua 脚本或网络协议。原生系统负责研究、人员、世界步、存档和网络同步。已放置工位的使用权仍依赖游戏上下文，科技门槛明确作用于购买。
 
-工程同时解锁扩建项。每种专业工位的目录购买和舱内换装使用同一课题，空位与换装件共用 tsmhh_room_swap。固定收货柜和基础席不参与换装。舱室没有独立的随机生成注册。详见[版本对照](MANUFACTURING_ROOM.md)。
+制造间由工程解锁，通用安装位使用 tsmhh_room_swap。加工仓储舱由通用备件加工解锁，两槽使用 tsmhh_depot_swap。两种专用件和通用件复用同一工作组件、材料与课题，各自只能退回本族空位。固定库存和加工位分离。
+
+每间舱同时登记 PurchasableOutpostModule 和清单的 OutpostModule。前者负责建设，后者使再次加载时能从 SavedSubmarines 找回已建模块。登记文件名与舱内名称需一致，标识和局部设备编号纳入[版本审计](SAVE_COMPATIBILITY.md)。舱室保留专属 flags，测试普通站开局无附属设施，避免建站前免费生成。详见[建站指南](FACILITIES.md)。
 
 ## 扩展时的约定
 

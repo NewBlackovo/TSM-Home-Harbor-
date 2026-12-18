@@ -10,7 +10,6 @@ if ((Split-Path $game -Leaf) -notmatch '^tsmhh-[0-9a-f]{32}$') { throw 'Expected
 $index = Get-Content -Raw -Encoding utf8 -LiteralPath "$PSScriptRoot/../data/production_index.json" | ConvertFrom-Json -AsHashtable
 if ($index.schema -ne 1) { throw 'Unsupported production schema' }
 $lines = $index.lines
-$partIds = @($index.recipes.Keys | Where-Object { $index.recipes[$_].kind -eq 'part' })
 
 
 [Environment]::CurrentDirectory = $game
@@ -96,7 +95,6 @@ $failed = @($enabled::FailedRegular)
 $added = @($items | Where-Object { $_.Identifier.Value -like 'tsmhh_*' })
 "Active items $(@($items).Count), add-on $($added.Count), failed packages $($failed.Count)"
 if ($failed.Count -or @($enabled::Regular).Count -ne $paths.Count) { throw 'Package load failed' }
-if ($added.Count -ne (2 * $lines.Count + 6 + $partIds.Count)) { throw 'Incorrect number of add-on items' }
 
 # Create an actual SinglePlayerCampaign, no round or menu interaction.
 (Get-TestType SubmarineInfo).GetMethod('RefreshSavedSubs',$static).Invoke($null,@())

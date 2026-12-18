@@ -29,9 +29,9 @@ foreach ($root in $items,$roomItems) {
         $definitions.Add($node.Parent.Parent.Attribute('identifier').Value,$node)
     }
 }
-function New-TestGenerator([string]$name) {
+function New-TestGenerator([string]$name, $owner = $manager) {
     $xml = $definitions[$name]
-    return $generatorCtor.Invoke(@($xml.psobject.BaseObject,$null,$manager,$name))
+    return $generatorCtor.Invoke(@($xml.psobject.BaseObject,$null,$owner,$name))
 }
 function Invoke-ProductionStep($generator) {
     $shared.Clear()
@@ -267,6 +267,84 @@ foreach ($line in $lines) {
     }
 }
 Write-Output "$Target $throttle two-project throttle and full-stock handoffs passed"
+
+# HH-18 / HH-19. The depot has a fixed forming bench and two configurable
+# stations. Probe every depot insert recipe with exactly one funded batch.
+function New-DepotGenerator([string]$id, $owner = $manager) {
+    $name = if ($projects[$id].line -eq 'forming') { 'tsmhh_forming_bench' }
+        else { 'tsmhh_depot_' + $projects[$id].line }
+    $machine = New-TestGenerator $name $owner
+    if (!$machine.SetConversionState($catalogRecipes[$id].GetHash(),$enabled)) { throw "Cannot enable $id" }
+    $active.SetValue($machine,$true)
+    return $machine
+}
+foreach ($id in $depotRecipes.Keys) {
+    $stock = $ctor.Invoke(@($resource.psobject.BaseObject,$manager,$null))
+    $ledgers[$prep.OutputResource] = $stock
+    $recipe = $depotRecipes[$id]
+    $machine = New-DepotGenerator $id
+    foreach ($part in $recipe.ConsumedItems) { $stock.Modify($part.Item,[single]$part.Amount) }
+    Invoke-ProductionStep $machine
+    Assert-InputBalance $stock $recipe 0
+    if ($stock.CountItems($recipe.ProducedItems[0].Item) -ne $projects[$id].amount) { throw "Depot yield: $id" }
+    Assert-StationIdle $machine $recipe
+}
+# HH-04 / HH-09. Use a single buffer per round. Different stages share one
+# manager, and another station has enough stock to cover any missing batch.
+$blank,$circuit,$mechanism,$optic = foreach ($id in 'tsmhh_blank','tsmhh_circuit','tsmhh_mechanism','tsmhh_optic') {
+    $catalogRecipes[$id].ProducedItems[0].Item
+}
+$press = New-DepotGenerator tsmhh_blank
+$board = New-DepotGenerator tsmhh_circuit
+$lens = New-DepotGenerator tsmhh_optic
+$drive = New-DepotGenerator tsmhh_mechanism
+$twin = New-DepotGenerator tsmhh_mechanism
+$stock = $ctor.Invoke(@($resource.psobject.BaseObject,$manager,$null))
+$ledgers[$prep.OutputResource] = $stock
+$stock.Modify($lot,[single]25)
+$peerSite = [Runtime.CompilerServices.RuntimeHelpers]::GetUninitializedObject($siteType)
+$siteType.GetProperty('ResourceManager',$flags).SetValue($peerSite,$secondManager)
+$peerStock = $ctor.Invoke(@($resource.psobject.BaseObject,$secondManager,$null))
+$peerLedgers = $secondManager.GetType().GetField('ResourcesByIdentifier',$flags).GetValue($secondManager)
+$peerLedgers[$prep.OutputResource] = $peerStock
+$peerStock.Modify($blank,[single]2)
+$peerStock.Modify($circuit,[single]1)
+$peerDrive = New-DepotGenerator tsmhh_mechanism $secondManager
+function Assert-DepotRound([array]$order, [int]$lots, [int]$blanks, [int]$boards, [int]$drives, [int]$lenses) {
+    $shared.Clear()
+    foreach ($machine in $order) { $null = $tick.Invoke($machine,@($site,$shared)) }
+    if ($stock.CountItems($lot) -ne $lots -or $stock.CountItems($blank) -ne $blanks -or
+        $stock.CountItems($circuit) -ne $boards -or $stock.CountItems($mechanism) -ne $drives -or
+        $stock.CountItems($optic) -ne $lenses -or $peerStock.CountItems($blank) -ne 2 -or
+        $peerStock.CountItems($circuit) -ne 1 -or $peerStock.CountItems($mechanism) -or $peerStock.CountItems($optic)) {
+        throw "Unexpected depot stock: expected $lots lots, $blanks blanks, $boards boards, $drives drives, $lenses lenses"
+    }
+}
+# Compete for two blanks in both orders, changing electronics projects
+# between rounds. No round runs more than the fixed bench and two inserts.
+Assert-DepotRound @($press,$board) 21 2 2 0 0
+Assert-DepotRound @($drive,$lens) 21 0 1 1 0
+Assert-DepotRound @($press,$board) 17 2 3 1 0
+Assert-DepotRound @($lens,$drive) 16 1 3 1 1
+foreach ($n in 1..3) { Assert-DepotRound @($press,$drive) (16-2*$n) 1 (3-$n) (1+$n) 1 }
+Assert-DepotRound @($press,$board,$drive) 6 1 1 5 1
+$active.SetValue($drive,$false)
+Assert-DepotRound @($press,$board,$drive) 2 3 3 5 1
+$active.SetValue($twin,$false)
+Assert-DepotRound @($press,$twin,$drive) 0 5 3 5 1
+foreach ($machine in $drive,$twin) { $active.SetValue($machine,$true) }
+Assert-DepotRound @($drive,$twin) 0 3 2 6 1
+$stock = $ctor.Invoke(@($resource.psobject.BaseObject,$manager,$stock.Save()))
+$ledgers[$prep.OutputResource] = $stock
+Assert-DepotRound @($twin,$drive) 0 3 2 6 1
+$stock.Modify($mechanism,[single]-1)
+Assert-DepotRound @($twin,$drive) 0 1 1 6 1
+$shared.Clear()
+$null = $tick.Invoke($peerDrive,@($peerSite,$shared))
+if ($peerStock.CountItems($blank) -or $peerStock.CountItems($circuit) -or $peerStock.CountItems($mechanism) -ne 1 -or
+    $stock.CountItems($blank) -ne 1 -or $stock.CountItems($circuit) -ne 1 -or $stock.CountItems($mechanism) -ne 6 -or
+    $stock.CountItems($optic) -ne 1 -or $stock.CountItems($lot)) { throw 'Peer production leaked across sites' }
+Write-Output "$Target $($depotRecipes.Count) depot projects, both orders, pause, twin cap, XML reload and peer production OK"
 
 # HH-16 timing sample. Time only the active generator loop, including
 # reflection and resetting the per-step result buffer. Never gate on speed.

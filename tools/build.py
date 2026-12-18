@@ -7,17 +7,19 @@ from zipfile import ZipFile, ZipInfo
 
 if __package__:
     from .generate import generated_files
+    from .facilities import construction_table
     from .production import condition, index_bytes
     from .compatibility import check_compatibility
     from .check_room import validate_room
-    from .room import ROOM_PATH
+    from .room import ROOM_FILES
     from .industry import load, product_guide, require, summary
 else:
     from generate import generated_files
+    from facilities import construction_table
     from production import condition, index_bytes
     from compatibility import check_compatibility
     from check_room import validate_room
-    from room import ROOM_PATH
+    from room import ROOM_FILES
     from industry import load, product_guide, require, summary
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,20 +42,20 @@ DOCS = {
     "docs/README", "docs/PROJECT_DESIGN", "docs/ARCHITECTURE",
     "docs/NATIVE_CAPABILITIES", "docs/LORE_REFERENCE", "docs/BALANCE",
     "docs/DECISIONS", "docs/ASSET_REQUIREMENTS", "docs/ROADMAP",
-    "docs/PRODUCTS", "docs/PRODUCTION_TESTS", "docs/DISPATCH", "docs/STATION", "docs/PERSISTENCE",
+    "docs/FACILITIES", "docs/PRODUCTS", "docs/PRODUCTION_TESTS", "docs/DISPATCH", "docs/STATION", "docs/PERSISTENCE",
     "docs/MANUFACTURING_ROOM", "docs/INDUSTRY", "docs/SAVE_COMPATIBILITY", "docs/TEST_PLAN", "docs/TEST_REPORT",
 }
 
 
 def validate(package):
-    expected = set(FILES) | {"filelist.xml", ROOM_PATH}
+    expected = set(FILES) | {"filelist.xml", *ROOM_FILES}
     files = {p.relative_to(package).as_posix() for p in package.rglob("*") if p.is_file()}
     require(files == expected, f"Package inventory mismatch: {files ^ expected}")
     roots = {}
     for path in sorted(files):
         source = package / path
         require(source.resolve() == package.resolve() / path, f"Unexpected link: {path}")
-        if path == ROOM_PATH:
+        if path in ROOM_FILES:
             continue
         root = roots[path] = ET.parse(source).getroot()
         for node in root.iter():
@@ -72,8 +74,10 @@ def validate(package):
             and all(n.get("isoptional") == "False" for n in (tsm, dlc)), "Dependency mismatch")
     require(group[0].tag == "Conditional" and group[0].attrib ==
             {"dependencies": "tsm,homeandharbor", "operator": "And"}, "Expected AND gate")
-    require(len(group) == len(FILES) + 1 and
-            {n.get("file"): n.tag for n in group[1:]} == {"%ModDir%/" + k: v for k, v in FILES.items()},
+    # PlacedModule resolves the saved submarine by name on the next outpost visit.
+    registrations = {**FILES, **{p: "OutpostModule" for p in ROOM_FILES}}
+    require(len(group) == len(registrations) + 1 and
+            {n.get("file"): n.tag for n in group[1:]} == {"%ModDir%/" + k: v for k, v in registrations.items()},
             "Unexpected registration")
 
     items = roots["Items.xml"]
@@ -173,6 +177,8 @@ def check_docs(root, version):
     for page in pages:
         body = page.read_text(encoding="utf-8")
         require(body.startswith("# ") and len(body.strip()) >= 100, f"Empty page: {page}")
+        if page.name == "FACILITIES.md":
+            require(construction_table(root) in body, "Facility summary is out of date")
         if page.name == "INDUSTRY.md":
             require(summary(root) in body, "Industry summary is out of date")
         if page.name == "PRODUCTS.md":
@@ -204,12 +210,12 @@ def build(root=ROOT):
     output = root / "dist" / f"TSMHomeHarbor-{version}.zip"
     output.parent.mkdir(exist_ok=True)
     with ZipFile(output, "w") as archive:
-        for filename in sorted([*FILES, "filelist.xml", ROOM_PATH]):
+        for filename in sorted([*FILES, "filelist.xml", *ROOM_FILES]):
             info = ZipInfo("TSMHomeHarbor/" + filename)
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             raw = (package / filename).read_bytes()
-            archive.writestr(info, raw if filename == ROOM_PATH else raw.replace(b"\r\n", b"\n"))
+            archive.writestr(info, raw if filename in ROOM_FILES else raw.replace(b"\r\n", b"\n"))
     digest = hashlib.sha256(output.read_bytes()).hexdigest()
     output.with_suffix(".zip.sha256").write_bytes(f"{digest}  {output.name}\n".encode())
     return output

@@ -10,7 +10,6 @@ if ((Split-Path $game -Leaf) -notmatch '^tsmhh-[0-9a-f]{32}$') { throw 'Expected
 $index = Get-Content -Raw -Encoding utf8 -LiteralPath "$PSScriptRoot/../data/production_index.json" | ConvertFrom-Json -AsHashtable
 if ($index.schema -ne 1) { throw 'Unsupported production schema' }
 $lines = $index.lines
-$partIds = @($index.recipes.Keys | Where-Object { $index.recipes[$_].kind -eq 'part' })
 $noDlc = $Case -in 'NoDlc','Neither'
 $noTsm = $Case -in 'NoTsm','Neither'
 $control = $Case -eq 'Control'
@@ -83,7 +82,6 @@ if ($control) {
     if ($added.Count) { throw 'Unexpected control items' }
     return
 }
-if ($added.Count -ne (2 * $lines.Count + 6 + $partIds.Count)) { throw 'Incorrect number of add-on items' }
 
 # Construct the server context and campaign without starting a network listener.
 (Get-TestType SubmarineInfo).GetMethod('RefreshSavedSubs',$static).Invoke($null,@())
@@ -130,7 +128,53 @@ foreach ($key in @('powergrid','engineering') + @($lines | ForEach-Object { 'tsm
 }
 "Session XML reload passed: $($reloaded.Map.Locations.Count) locations, $($done + 2) research gates, two separate balances"
 
+# Save and reopen at the start and after both construction orders. Use a
+# different archive and two fresh working directories for each checkpoint.
+function Open-CampaignCheckpoint([string]$name) {
+    if ((Split-Path $game -Leaf) -notmatch '^tsmhh-[0-9a-f]{32}$' -or $name -notin 'initial','expanded') {
+        throw 'Unexpected archive context'
+    }
+    if (!$main::GameScreen) {
+        $screen = (Get-TestType GameScreen).GetConstructors($instance)[0].Invoke(@())
+        $main.GetField('GameScreen',$static).SetValue($null,$screen)
+    }
+
+    $saveRoot = (New-Item -ItemType Directory -Path "$game/Data/Saves/$name").FullName
+    $targetPath = (Get-TestType CampaignDataPath).GetMethod('CreateRegular',$static).Invoke(
+        $null,@([string](Join-Path $saveRoot 'matrix.save')))
+    $saveUtil = Get-TestType SaveUtil
+    $saveCfg = $configField.GetValue($null)
+    $saveCfg.SavePath = $saveRoot
+    $configField.SetValue($null,$saveCfg)
+    $scratch = [IO.Path]::GetFullPath($saveUtil::TempPath)
+    if ($scratch -ne (Join-Path $saveRoot 'temp_server')) { throw 'Unexpected archive scratch folder' }
+    if ($targetPath.SavePath -ne (Join-Path $saveRoot 'matrix.save')) { throw 'Unexpected archive path' }
+    $saveUtil::SaveGame($targetPath,$false)
+    if (!(Test-Path -LiteralPath $targetPath.SavePath -PathType Leaf)) { throw 'SaveGame did not write an archive' }
+    $contents = @($saveUtil::EnumerateContainedFiles($targetPath.SavePath))
+    if ('gamesession.xml' -notin $contents -or 'Dugong.sub' -notin $contents) { throw 'Incomplete campaign archive' }
+
+    # Open into a second, empty directory. A stale session XML cannot pass.
+    $readRoot = (New-Item -Type Directory -Path (Join-Path $saveRoot 'reopen')).FullName
+    $saveCfg.SavePath = $readRoot
+    $configField.SetValue($null,$saveCfg)
+    if ([IO.Path]::GetFullPath($saveUtil::TempPath) -ne (Join-Path $readRoot 'temp_server')) { throw 'Unexpected archive extraction folder' }
+    $saveUtil::LoadGame($targetPath)
+    $restoredSession = $main::GameSession
+    $restoredCampaign = $restoredSession.Campaign
+    if (!$restoredSession -or $restoredSession -eq $session -or
+        [IO.Path]::GetDirectoryName($restoredSession.SubmarineInfo.FilePath) -ne (Join-Path $readRoot 'temp_server') -or
+        $restoredSession.SubmarineInfo.Name -ne 'Dugong' -or
+        $restoredCampaign.Map.Locations.Count -ne $map.Locations.Count -or
+        !$restoredCampaign.Map.CurrentLocation.Discovered -or
+        $restoredCampaign.Map.CurrentLocation.Type.Identifier.Value -ne 'PlayerOutpost') {
+        throw 'Wrong session, submarine, map or ownership after LoadGame'
+    }
+    return $restoredSession
+}
+
 # Verify save and message handling before the in-world fixture changes the station.
 & (Join-Path $PSScriptRoot 'persistence_case.ps1')
 . (Join-Path $PSScriptRoot 'station_case.ps1')
 & (Join-Path $PSScriptRoot 'dispatch_case.ps1') -Carrier $worker
+& (Join-Path $PSScriptRoot 'swap_case.ps1')

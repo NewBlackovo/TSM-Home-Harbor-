@@ -35,11 +35,11 @@
   <entityname.tsmhh_outfit_bench>Outfitting bench</entityname.tsmhh_outfit_bench>
   <entitydescription.tsmhh_outfit_bench>Uses supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_outfit_bench>
   <technologyname.tsmhh_forming>Common components</technologyname.tsmhh_forming>
-  <technologydescription.tsmhh_forming>Build the materials bench in Maintenance or fit it in the manufacturing room. 3 projects, 1 lot equivalents per item.</technologydescription.tsmhh_forming>
+  <technologydescription.tsmhh_forming>Build the materials bench in Maintenance or fit it in the manufacturing room. 3 projects, 1 lot equivalents per item. Unlocks the processing depot with a built-in materials bench.</technologydescription.tsmhh_forming>
   <entityname.tsmhh_forming_bench>Materials bench</entityname.tsmhh_forming_bench>
   <entitydescription.tsmhh_forming_bench>Makes Metal blank, Reinforced fabric, Ammunition unit. Assign one resident. Batch 2/4, stock target 10/12. Requires room in the target for a full batch.</entitydescription.tsmhh_forming_bench>
   <technologyname.tsmhh_electronics>Precision electronics</technologyname.tsmhh_electronics>
-  <technologydescription.tsmhh_electronics>Build the precision bench in Maintenance or fit it in the manufacturing room. 2 projects, 1–2 lot equivalents per item.</technologydescription.tsmhh_electronics>
+  <technologydescription.tsmhh_electronics>Build the precision bench in Maintenance or fit it in the manufacturing room. 2 projects, 1–2 lot equivalents per item. Also fits either processing bay in the depot.</technologydescription.tsmhh_electronics>
   <entityname.tsmhh_electronics_bench>Precision bench</entityname.tsmhh_electronics_bench>
   <entitydescription.tsmhh_electronics_bench>Makes Control board, Optical module. Assign one resident. Batch 1/2, stock target 6/8. Requires room in the target for a full batch.</entitydescription.tsmhh_electronics_bench>
   <technologyname.tsmhh_cargo>Load carriage</technologyname.tsmhh_cargo>
@@ -99,7 +99,7 @@
   <entityname.tsmhh_shotshells_bench>Shell bench</entityname.tsmhh_shotshells_bench>
   <entitydescription.tsmhh_shotshells_bench>Uses Ammunition unit. Assign one resident. Batch 4, stock target 8. Requires room in the target for a full batch.</entitydescription.tsmhh_shotshells_bench>
   <technologyname.tsmhh_armament>Composite and precision assembly</technologyname.tsmhh_armament>
-  <technologydescription.tsmhh_armament>Build the composite assembly bench in Maintenance or fit it in the manufacturing room. 3 projects, 2–4 lot equivalents per item.</technologydescription.tsmhh_armament>
+  <technologydescription.tsmhh_armament>Build the composite assembly bench in Maintenance or fit it in the manufacturing room. 3 projects, 2–4 lot equivalents per item. Also fits either processing bay in the depot.</technologydescription.tsmhh_armament>
   <entityname.tsmhh_armament_bench>Composite assembly bench</entityname.tsmhh_armament_bench>
   <entitydescription.tsmhh_armament_bench>Makes Mechanical assembly, Composite plate, Barrier core. Assign one resident. Batch 1, stock target 6/8. Requires room in the target for a full batch.</entitydescription.tsmhh_armament_bench>
   <technologyname.tsmhh_rifleammo>Rifle magazines</technologyname.tsmhh_rifleammo>
@@ -174,89 +174,110 @@
   <technologydescription.tsmhh_heavy>Build the heavy supply bench in Maintenance or fit it in the manufacturing room. 3 projects, 2–10 lot equivalents per item.</technologydescription.tsmhh_heavy>
   <entityname.tsmhh_heavy_bench>Heavy supply bench</entityname.tsmhh_heavy_bench>
   <entitydescription.tsmhh_heavy_bench>Uses Metal blank, Ammunition unit, Control board, Mechanical assembly, Optical module, supply lot. Assign one resident. Batch 1/2, stock target 1/2. Requires room in the target for a full batch.</entitydescription.tsmhh_heavy_bench>
+  <modulecategory.tsmhh_depot>Processing and storage</modulecategory.tsmhh_depot>
+  <tsmhh.module.depot>TSM Processing Depot</tsmhh.module.depot>
+  <tsmhh.module.depot.description>Materials bench, two processing bays and three lockers. Supply lots separately. Leave 1140 × 304 clear beyond the door.</tsmhh.module.depot.description>
+  <tsmhh.label.forming>Materials</tsmhh.label.forming>
+  <tsmhh.label.auxa>Bay A</tsmhh.label.auxa>
+  <tsmhh.label.auxb>Bay B</tsmhh.label.auxb>
+  <tsmhh.label.parts>Parts</tsmhh.label.parts>
+  <tsmhh.label.ammo>Ammo</tsmhh.label.ammo>
+  <tsmhh.label.gear>Gear</tsmhh.label.gear>
   <modulecategory.tsmhh_manufacturing>Military industry</modulecategory.tsmhh_manufacturing>
   <tsmhh.module.manufacturing>TSM Manufacturing Room</tsmhh.module.manufacturing>
-  <tsmhh.module.manufacturing.description>Includes a supply locker, basic research desk and manual TSM equipment. Fit one researched station in the left bay.</tsmhh.module.manufacturing.description>
+  <tsmhh.module.manufacturing.description>Supply locker, basic research, one bay and manual TSM equipment. Leave 1140 × 304 clear beyond the door.</tsmhh.module.manufacturing.description>
   <tsmhh.label.research>Research</tsmhh.label.research>
   <tsmhh.label.receiving>Supply</tsmhh.label.receiving>
   <tsmhh.label.bay>Bay</tsmhh.label.bay>
   <tsmhh.recipe.bulklot>Supply lots (bulk)</tsmhh.recipe.bulklot>
   <entityname.tsmhh_room_receiving>Supply locker</entityname.tsmhh_room_receiving>
   <entitydescription.tsmhh_room_receiving>20-slot locker. Assign one resident. Choose 1 or 4 lots per step at 2 steel and 1 plastic each. Leave space for goods. Contents stay during swaps.</entitydescription.tsmhh_room_receiving>
+  <entityname.tsmhh_depot_parts>Parts locker</entityname.tsmhh_depot_parts>
+  <entitydescription.tsmhh_depot_parts>Fixed 20-slot storage for supply lots and intermediate parts. Contents stay during refits.</entitydescription.tsmhh_depot_parts>
+  <entityname.tsmhh_depot_ammo>Ammo locker</entityname.tsmhh_depot_ammo>
+  <entitydescription.tsmhh_depot_ammo>Fixed 20-slot storage for ammunition, throwables and naval supplies. Contents stay during refits.</entitydescription.tsmhh_depot_ammo>
+  <entityname.tsmhh_depot_gear>Gear locker</entityname.tsmhh_depot_gear>
+  <entitydescription.tsmhh_depot_gear>Fixed 20-slot storage for gear, accessories, weapons and other finished goods. Contents stay during refits.</entitydescription.tsmhh_depot_gear>
   <entityname.tsmhh_room_slot>Production bay</entityname.tsmhh_room_slot>
   <entitydescription.tsmhh_room_slot>Install one researched station in outpost management. Removing it restores the empty bay.</entitydescription.tsmhh_room_slot>
+  <entityname.tsmhh_depot_slot>Processing bay</entityname.tsmhh_depot_slot>
+  <entitydescription.tsmhh_depot_slot>Fit a precision or composite station. Unassign staff before refitting.</entitydescription.tsmhh_depot_slot>
   <entityname.tsmhh_outfit_insert>Outfitting bench (bay)</entityname.tsmhh_outfit_insert>
-  <entitydescription.tsmhh_outfit_insert>Uses supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_outfit_insert>
+  <entitydescription.tsmhh_outfit_insert>Unassign before refitting. Uses supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_outfit_insert>
   <entityname.tsmhh_forming_insert>Materials bench (bay)</entityname.tsmhh_forming_insert>
-  <entitydescription.tsmhh_forming_insert>Makes Metal blank, Reinforced fabric, Ammunition unit. Assign one resident. Batch 2/4, stock target 10/12. Requires room in the target for a full batch.</entitydescription.tsmhh_forming_insert>
+  <entitydescription.tsmhh_forming_insert>Unassign before refitting. Makes Metal blank, Reinforced fabric, Ammunition unit. Assign one resident. Batch 2/4, stock target 10/12. Requires room in the target for a full batch.</entitydescription.tsmhh_forming_insert>
   <entityname.tsmhh_electronics_insert>Precision bench (bay)</entityname.tsmhh_electronics_insert>
-  <entitydescription.tsmhh_electronics_insert>Makes Control board, Optical module. Assign one resident. Batch 1/2, stock target 6/8. Requires room in the target for a full batch.</entitydescription.tsmhh_electronics_insert>
+  <entitydescription.tsmhh_electronics_insert>Unassign before refitting. Makes Control board, Optical module. Assign one resident. Batch 1/2, stock target 6/8. Requires room in the target for a full batch.</entitydescription.tsmhh_electronics_insert>
+  <entityname.tsmhh_depot_electronics>Precision bench (depot)</entityname.tsmhh_depot_electronics>
+  <entitydescription.tsmhh_depot_electronics>Unassign before refitting. Makes Control board, Optical module. Assign one resident. Batch 1/2, stock target 6/8. Requires room in the target for a full batch.</entitydescription.tsmhh_depot_electronics>
   <entityname.tsmhh_cargo_insert>Field pack bench (bay)</entityname.tsmhh_cargo_insert>
-  <entitydescription.tsmhh_cargo_insert>Uses Metal blank, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_cargo_insert>
+  <entitydescription.tsmhh_cargo_insert>Unassign before refitting. Uses Metal blank, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_cargo_insert>
   <entityname.tsmhh_armor_insert>Protection bench (bay)</entityname.tsmhh_armor_insert>
-  <entitydescription.tsmhh_armor_insert>Uses Metal blank, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_armor_insert>
+  <entitydescription.tsmhh_armor_insert>Unassign before refitting. Uses Metal blank, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_armor_insert>
   <entityname.tsmhh_accessories_insert>Accessories bench (bay)</entityname.tsmhh_accessories_insert>
-  <entitydescription.tsmhh_accessories_insert>Uses Metal blank, Control board, Optical module, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_accessories_insert>
+  <entitydescription.tsmhh_accessories_insert>Unassign before refitting. Uses Metal blank, Control board, Optical module, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_accessories_insert>
   <entityname.tsmhh_storage_insert>Storage bench (bay)</entityname.tsmhh_storage_insert>
-  <entitydescription.tsmhh_storage_insert>Uses Metal blank, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_storage_insert>
+  <entitydescription.tsmhh_storage_insert>Unassign before refitting. Uses Metal blank, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_storage_insert>
   <entityname.tsmhh_medic_insert>Medical gear bench (bay)</entityname.tsmhh_medic_insert>
-  <entitydescription.tsmhh_medic_insert>Uses Control board, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_medic_insert>
+  <entitydescription.tsmhh_medic_insert>Unassign before refitting. Uses Control board, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_medic_insert>
   <entityname.tsmhh_riot_insert>Riot gear bench (bay)</entityname.tsmhh_riot_insert>
-  <entitydescription.tsmhh_riot_insert>Uses Metal blank, Control board, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_riot_insert>
+  <entitydescription.tsmhh_riot_insert>Unassign before refitting. Uses Metal blank, Control board, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_riot_insert>
   <entityname.tsmhh_handling_insert>Fittings bench (bay)</entityname.tsmhh_handling_insert>
-  <entitydescription.tsmhh_handling_insert>Uses Metal blank, Control board, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_handling_insert>
+  <entitydescription.tsmhh_handling_insert>Unassign before refitting. Uses Metal blank, Control board, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_handling_insert>
   <entityname.tsmhh_pistolammo_insert>Sidearm magazine bench (bay)</entityname.tsmhh_pistolammo_insert>
-  <entitydescription.tsmhh_pistolammo_insert>Uses Metal blank, Ammunition unit. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_pistolammo_insert>
+  <entitydescription.tsmhh_pistolammo_insert>Unassign before refitting. Uses Metal blank, Ammunition unit. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_pistolammo_insert>
   <entityname.tsmhh_rescue_insert>Rescue bench (bay)</entityname.tsmhh_rescue_insert>
-  <entitydescription.tsmhh_rescue_insert>Uses Metal blank, Control board, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_rescue_insert>
+  <entitydescription.tsmhh_rescue_insert>Unassign before refitting. Uses Metal blank, Control board, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_rescue_insert>
   <entityname.tsmhh_helmet_insert>Helmet systems bench (bay)</entityname.tsmhh_helmet_insert>
-  <entitydescription.tsmhh_helmet_insert>Uses Metal blank, Control board, Reinforced fabric, Optical module, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_helmet_insert>
+  <entitydescription.tsmhh_helmet_insert>Unassign before refitting. Uses Metal blank, Control board, Reinforced fabric, Optical module, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_helmet_insert>
   <entityname.tsmhh_optics_insert>Optics bench (bay)</entityname.tsmhh_optics_insert>
-  <entitydescription.tsmhh_optics_insert>Uses Control board, Optical module, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_optics_insert>
+  <entitydescription.tsmhh_optics_insert>Unassign before refitting. Uses Control board, Optical module, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_optics_insert>
   <entityname.tsmhh_sidearms_insert>Personal defense bench (bay)</entityname.tsmhh_sidearms_insert>
-  <entitydescription.tsmhh_sidearms_insert>Uses Metal blank, Control board, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_sidearms_insert>
+  <entitydescription.tsmhh_sidearms_insert>Unassign before refitting. Uses Metal blank, Control board, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_sidearms_insert>
   <entityname.tsmhh_compactammo_insert>Compact magazine bench (bay)</entityname.tsmhh_compactammo_insert>
-  <entitydescription.tsmhh_compactammo_insert>Uses Metal blank, Ammunition unit. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_compactammo_insert>
+  <entitydescription.tsmhh_compactammo_insert>Unassign before refitting. Uses Metal blank, Ammunition unit. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_compactammo_insert>
   <entityname.tsmhh_shotshells_insert>Shell bench (bay)</entityname.tsmhh_shotshells_insert>
-  <entitydescription.tsmhh_shotshells_insert>Uses Ammunition unit. Assign one resident. Batch 4, stock target 8. Requires room in the target for a full batch.</entitydescription.tsmhh_shotshells_insert>
+  <entitydescription.tsmhh_shotshells_insert>Unassign before refitting. Uses Ammunition unit. Assign one resident. Batch 4, stock target 8. Requires room in the target for a full batch.</entitydescription.tsmhh_shotshells_insert>
   <entityname.tsmhh_armament_insert>Composite assembly bench (bay)</entityname.tsmhh_armament_insert>
-  <entitydescription.tsmhh_armament_insert>Makes Mechanical assembly, Composite plate, Barrier core. Assign one resident. Batch 1, stock target 6/8. Requires room in the target for a full batch.</entitydescription.tsmhh_armament_insert>
+  <entitydescription.tsmhh_armament_insert>Unassign before refitting. Makes Mechanical assembly, Composite plate, Barrier core. Assign one resident. Batch 1, stock target 6/8. Requires room in the target for a full batch.</entitydescription.tsmhh_armament_insert>
+  <entityname.tsmhh_depot_armament>Composite assembly bench (depot)</entityname.tsmhh_depot_armament>
+  <entitydescription.tsmhh_depot_armament>Unassign before refitting. Makes Mechanical assembly, Composite plate, Barrier core. Assign one resident. Batch 1, stock target 6/8. Requires room in the target for a full batch.</entitydescription.tsmhh_depot_armament>
   <entityname.tsmhh_rifleammo_insert>Rifle magazine bench (bay)</entityname.tsmhh_rifleammo_insert>
-  <entitydescription.tsmhh_rifleammo_insert>Uses Metal blank, Ammunition unit, supply lot. Assign one resident. Batch 2, stock target 2. Requires room in the target for a full batch.</entitydescription.tsmhh_rifleammo_insert>
+  <entitydescription.tsmhh_rifleammo_insert>Unassign before refitting. Uses Metal blank, Ammunition unit, supply lot. Assign one resident. Batch 2, stock target 2. Requires room in the target for a full batch.</entitydescription.tsmhh_rifleammo_insert>
   <entityname.tsmhh_feeders_insert>Shotgun magazine bench (bay)</entityname.tsmhh_feeders_insert>
-  <entitydescription.tsmhh_feeders_insert>Uses Metal blank, Ammunition unit, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_feeders_insert>
+  <entitydescription.tsmhh_feeders_insert>Unassign before refitting. Uses Metal blank, Ammunition unit, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_feeders_insert>
   <entityname.tsmhh_protection_insert>Heavy protection bench (bay)</entityname.tsmhh_protection_insert>
-  <entitydescription.tsmhh_protection_insert>Uses Reinforced fabric, Composite plate, Barrier core, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_protection_insert>
+  <entitydescription.tsmhh_protection_insert>Unassign before refitting. Uses Reinforced fabric, Composite plate, Barrier core, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_protection_insert>
   <entityname.tsmhh_armory_insert>Armament bench (bay)</entityname.tsmhh_armory_insert>
-  <entitydescription.tsmhh_armory_insert>Uses Metal blank, Mechanical assembly, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_armory_insert>
+  <entitydescription.tsmhh_armory_insert>Unassign before refitting. Uses Metal blank, Mechanical assembly, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_armory_insert>
   <entityname.tsmhh_shotgun_insert>Shotgun bench (bay)</entityname.tsmhh_shotgun_insert>
-  <entitydescription.tsmhh_shotgun_insert>Uses Metal blank, Mechanical assembly, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_shotgun_insert>
+  <entitydescription.tsmhh_shotgun_insert>Unassign before refitting. Uses Metal blank, Mechanical assembly, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_shotgun_insert>
   <entityname.tsmhh_boxed_insert>Boxed supply bench (bay)</entityname.tsmhh_boxed_insert>
-  <entitydescription.tsmhh_boxed_insert>Uses Metal blank, Ammunition unit, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_boxed_insert>
+  <entitydescription.tsmhh_boxed_insert>Unassign before refitting. Uses Metal blank, Ammunition unit, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_boxed_insert>
   <entityname.tsmhh_maritime_insert>Underwater gear bench (bay)</entityname.tsmhh_maritime_insert>
-  <entitydescription.tsmhh_maritime_insert>Uses Metal blank, Ammunition unit, Control board, Reinforced fabric, Mechanical assembly, Optical module, supply lot. Assign one resident. Batch 1/2, stock target 1/2. Requires room in the target for a full batch.</entitydescription.tsmhh_maritime_insert>
+  <entitydescription.tsmhh_maritime_insert>Unassign before refitting. Uses Metal blank, Ammunition unit, Control board, Reinforced fabric, Mechanical assembly, Optical module, supply lot. Assign one resident. Batch 1/2, stock target 1/2. Requires room in the target for a full batch.</entitydescription.tsmhh_maritime_insert>
   <entityname.tsmhh_plates_insert>Composite plate bench (bay)</entityname.tsmhh_plates_insert>
-  <entitydescription.tsmhh_plates_insert>Uses Metal blank, Composite plate, Barrier core, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_plates_insert>
+  <entitydescription.tsmhh_plates_insert>Unassign before refitting. Uses Metal blank, Composite plate, Barrier core, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_plates_insert>
   <entityname.tsmhh_rifles_insert>Rifle bench (bay)</entityname.tsmhh_rifles_insert>
-  <entitydescription.tsmhh_rifles_insert>Uses Metal blank, Mechanical assembly, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_rifles_insert>
+  <entitydescription.tsmhh_rifles_insert>Unassign before refitting. Uses Metal blank, Mechanical assembly, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_rifles_insert>
   <entityname.tsmhh_grenades_insert>Ordnance bench (bay)</entityname.tsmhh_grenades_insert>
-  <entitydescription.tsmhh_grenades_insert>Uses Metal blank, Ammunition unit, Control board, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_grenades_insert>
+  <entitydescription.tsmhh_grenades_insert>Unassign before refitting. Uses Metal blank, Ammunition unit, Control board, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_grenades_insert>
   <entityname.tsmhh_sustained_insert>Support magazine bench (bay)</entityname.tsmhh_sustained_insert>
-  <entitydescription.tsmhh_sustained_insert>Uses Metal blank, Ammunition unit, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_sustained_insert>
+  <entitydescription.tsmhh_sustained_insert>Unassign before refitting. Uses Metal blank, Ammunition unit, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_sustained_insert>
   <entityname.tsmhh_special_insert>Special magazine bench (bay)</entityname.tsmhh_special_insert>
-  <entitydescription.tsmhh_special_insert>Uses Metal blank, Ammunition unit, Control board. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_special_insert>
+  <entitydescription.tsmhh_special_insert>Unassign before refitting. Uses Metal blank, Ammunition unit, Control board. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_special_insert>
   <entityname.tsmhh_naval_insert>Ship supply bench (bay)</entityname.tsmhh_naval_insert>
-  <entitydescription.tsmhh_naval_insert>Uses Ammunition unit, Control board, Optical module, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_naval_insert>
+  <entitydescription.tsmhh_naval_insert>Unassign before refitting. Uses Ammunition unit, Control board, Optical module, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_naval_insert>
   <entityname.tsmhh_hazard_insert>Hazard plate bench (bay)</entityname.tsmhh_hazard_insert>
-  <entitydescription.tsmhh_hazard_insert>Uses Composite plate, Barrier core, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_hazard_insert>
+  <entitydescription.tsmhh_hazard_insert>Unassign before refitting. Uses Composite plate, Barrier core, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_hazard_insert>
   <entityname.tsmhh_marksman_insert>Marksman bench (bay)</entityname.tsmhh_marksman_insert>
-  <entitydescription.tsmhh_marksman_insert>Uses Metal blank, Control board, Mechanical assembly, Optical module, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_marksman_insert>
+  <entitydescription.tsmhh_marksman_insert>Unassign before refitting. Uses Metal blank, Control board, Mechanical assembly, Optical module, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_marksman_insert>
   <entityname.tsmhh_breach_insert>Breach support bench (bay)</entityname.tsmhh_breach_insert>
-  <entitydescription.tsmhh_breach_insert>Uses Metal blank, Ammunition unit, Control board, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_breach_insert>
+  <entitydescription.tsmhh_breach_insert>Unassign before refitting. Uses Metal blank, Ammunition unit, Control board, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_breach_insert>
   <entityname.tsmhh_precision_insert>Precision supply bench (bay)</entityname.tsmhh_precision_insert>
-  <entitydescription.tsmhh_precision_insert>Uses Metal blank, Ammunition unit, Control board, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_precision_insert>
+  <entitydescription.tsmhh_precision_insert>Unassign before refitting. Uses Metal blank, Ammunition unit, Control board, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_precision_insert>
   <entityname.tsmhh_heavy_insert>Heavy supply bench (bay)</entityname.tsmhh_heavy_insert>
-  <entitydescription.tsmhh_heavy_insert>Uses Metal blank, Ammunition unit, Control board, Mechanical assembly, Optical module, supply lot. Assign one resident. Batch 1/2, stock target 1/2. Requires room in the target for a full batch.</entitydescription.tsmhh_heavy_insert>
+  <entitydescription.tsmhh_heavy_insert>Unassign before refitting. Uses Metal blank, Ammunition unit, Control board, Mechanical assembly, Optical module, supply lot. Assign one resident. Batch 1/2, stock target 1/2. Requires room in the target for a full batch.</entitydescription.tsmhh_heavy_insert>
   <entityname.tsmhh_room_research>Basic research desk</entityname.tsmhh_room_research>
   <entitydescription.tsmhh_room_research>Assign one resident to basic research. Advanced research still needs the original facility.</entitydescription.tsmhh_room_research>
 </infotexts>

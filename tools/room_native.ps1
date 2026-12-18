@@ -1,9 +1,10 @@
 #Requires -Version 7.2
-# HH-10 / HH-11 / HH-12 / HH-15. Run each mode in a fresh pwsh process. Only the base game's
+# HH-10 / HH-11 / HH-12 / HH-15 / HH-17 / HH-18 / HH-19. Run each mode in a fresh pwsh process. Only the base game's
 # server assembly is used. No network, campaign, DLC activation or saved settings.
 param(
     [Parameter(Mandatory)][string]$Game,
     [Parameter(Mandatory)][string]$Tsm,
+    [switch]$Depot,
     [switch]$JoinNeighbors
 )
 $ErrorActionPreference = 'Stop'
@@ -18,11 +19,18 @@ $static = [Reflection.BindingFlags]'Public,NonPublic,Static'
 function Get-RoomTestType([string]$Name) { $base.GetType("Barotrauma.$Name", $true) }
 
 $infoType = Get-RoomTestType 'SubmarineInfo'
-$path = Join-Path $pack 'Map/TSMHH_ManufacturingRoom.sub'
+$facilities = Get-Content -Raw -Encoding UTF8 (Join-Path $pack '../data/facilities.json') | ConvertFrom-Json -AsHashtable
+$module = if ($Depot) { 'depot' } else { 'manufacturing' }
+$path = Join-Path $pack $facilities.modules[$module].file
 $infoCtor = $infoType.GetConstructors($instance).Where({ $_.GetParameters().Length -eq 5 })[0]
 $info = $infoCtor.Invoke(@([string]$path, $null, $null, $true, $false))
-if ($info.IsFileCorrupted -or !$info.IsOutpostModule -or $info.OutpostModuleInfo.MaxCount -ne 1) {
+if ($info.IsFileCorrupted -or !$info.IsOutpostModule -or $info.OutpostModuleInfo.MaxCount -ne $facilities.modules[$module].limit) {
     throw 'Invalid outpost module'
+}
+$neighbor = $info
+if ($Depot -and $JoinNeighbors) {
+    $other = Join-Path $pack $facilities.modules.manufacturing.file
+    $neighbor = $infoCtor.Invoke(@([string]$other, $null, $null, $true, $false))
 }
 $worldType = $physics.GetType('FarseerPhysics.Dynamics.World', $true)
 (Get-RoomTestType 'GameMain').GetProperty('World', $static).SetValue($null, [Activator]::CreateInstance($worldType))
@@ -36,10 +44,13 @@ $config.Language = (Get-RoomTestType 'TextManager')::DefaultLanguage
 $configField.SetValue($null, $config)
 $approval = Get-Content -Raw -Encoding UTF8 (Join-Path $pack '../data/approved.json') | ConvertFrom-Json -AsHashtable
 $swaps = [Xml.Linq.XElement]::Load((Join-Path $pack 'Map/SwappableInfos.xml'))
-$inserts = @($swaps.Elements() | ForEach-Object { $_.Attribute('SwappableItem').Value })
+$allInserts = @($swaps.Elements() | ForEach-Object { $_.Attribute('SwappableItem').Value })
+$inserts = @($allInserts | Where-Object { $_ -like 'tsmhh_*_insert' })
+$depotInserts = @($allInserts | Where-Object { $_ -like 'tsmhh_depot_*' })
 $production = Get-Content -Raw -Encoding UTF8 (Join-Path $pack '../data/production_index.json') | ConvertFrom-Json -AsHashtable
 $parts = @($production.recipes.Keys | Where-Object { $production.recipes[$_].kind -eq 'part' })
-if ($production.schema -ne 1 -or !$parts.Count -or $inserts.Count -ne $production.lines.Count) {
+if ($depotInserts.Count -ne 2 -or $allInserts.Count -ne 2 + $inserts.Count -or
+    $production.schema -ne 1 -or !$parts.Count -or $inserts.Count -ne $production.lines.Count) {
     throw 'Room and production index do not agree'
 }
 $accepted = @($approval.products.Keys) + $parts + 'tsmhh_supplylot'
@@ -71,8 +82,11 @@ foreach ($source in @(
         $prefabCtor = $prefabType.GetConstructors($instance)[0]
         $fileCtor = (Get-RoomTestType ($tag + 'File')).GetConstructors($instance)[0]
         $wanted = @($info.SubmarineElement.Elements($tag) | ForEach-Object { $_.Attribute('identifier').Value })
+        if ($Depot -and $JoinNeighbors) {
+            $wanted += @($neighbor.SubmarineElement.Elements($tag) | ForEach-Object { $_.Attribute('identifier').Value })
+        }
         if ($JoinNeighbors -and $tag -eq 'Item') { $wanted += 'bluewire' }
-        if (!$JoinNeighbors -and $tag -eq 'Item') { $wanted += $inserts + $cargo }
+        if (!$JoinNeighbors -and $tag -eq 'Item') { $wanted += $allInserts + $cargo }
         foreach ($reg in $manifest.Descendants($tag)) {
             $file = $reg.Attribute('file').Value
             if (!$file) { continue }
@@ -100,7 +114,9 @@ foreach ($source in @(
         }
     }
 }
-$expectedSkipped = if ($JoinNeighbors) { 2 } else { 2 + $inserts.Count }
+$expectedSkipped = if ($Depot) { 1 } else { 2 }
+if ($Depot -and $JoinNeighbors) { $expectedSkipped += 2 }
+if (!$JoinNeighbors) { $expectedSkipped += $allInserts.Count }
 if ($skipped -ne $expectedSkipped) { throw 'Review isolated workstation fixture' }
 
 $subType = Get-RoomTestType 'Submarine'
@@ -122,7 +138,8 @@ if ($JoinNeighbors) {
         $parent = $null
         foreach ($side in 'None','Right','Left') {
             $index = $ship.OutpostModules.Count
-            $part = $placedCtor.Invoke(@($index, $info, $parent, [Enum]::Parse($gapType, $side)))
+            $layout = if ($index) { $neighbor } else { $info }
+            $part = $placedCtor.Invoke(@($index, $layout, $parent, [Enum]::Parse($gapType, $side)))
             $ship.OutpostModules.Add($part)
             $arguments = @($ship, $part, $index, $options, $idOffset, $null, $null)
             $null = $outpost.GetMethod('LoadModule', $static).Invoke($null, $arguments)
@@ -145,6 +162,10 @@ if ($JoinNeighbors) {
     $center = $sub.OutpostModules[0].Entities
     foreach ($index in 1,2) {
         $part = $sub.OutpostModules[$index]
+        $mustHave = 'tsmhh_room_receiving'
+        if (@($part.Entities | Where-Object { $_.Prefab.Identifier -eq $mustHave }).Count -ne 1) {
+            throw 'Missing manufacturing neighbor'
+        }
         if ($part.Offset.X -ne (2 * $index - 3) * 1089 -or $part.Offset.Y -ne 0 -or
             $part.ThisGap.linkedTo.Count -ne 2 -or $part.PreviousGap.linkedTo.Count -ne 2 -or
             $part.HallwayEntities.Count -ne 8) { throw "Failed neighbor join $index" }
@@ -172,7 +193,7 @@ foreach ($tag in 'Structure','Item','WayPoint','Gap','Hull') {
         if (Compare-Object $keys $actual) { throw 'Wrong native item identifiers' }
     }
 }
-Write-Output 'Base server: loaded 31 items, 49 structures, 2 interfaces and 1 hull. DLC workstations excluded.'
+Write-Output "Base server: $module, $(@($info.SubmarineElement.Elements('Item')).Count) items, 2 interfaces. DLC workstations excluded."
 
 $pathType = Get-RoomTestType 'PathFinder'
 $finder = $pathType.GetConstructors($instance)[0].Invoke(@((Get-RoomTestType 'WayPoint')::WayPointList, $true))
@@ -201,20 +222,23 @@ $oxygen = $components | Where-Object { $_.GetType().Name -eq 'OxygenGenerator' }
 $vent = $oxygen.Item.linkedTo.Components | Where-Object { $_.GetType().Name -eq 'Vent' }
 if (!$vent -or !$pump.IsOn -or !$oxygen.IsActive -or $battery.Charge -ne 2000) { throw 'Missing utilities' }
 if ($JoinNeighbors) { $battery.Charge = 0 }
-$fabricator.IsActive = $true
+if ($Depot) {
+    if ($fabricator) { throw 'Unexpected depot fabricator' }
+} else { $fabricator.IsActive = $true }
 $powered::UpdateGrids($true)
 $dt = [float](1/60)
 for ($i=0; $i -lt 600; $i++) { $powered::UpdatePower($dt) }
 $grids = @($powered::Grids.Values)
 $expectedLoad = if ($JoinNeighbors) { 1415 } else { 805 }
+if ($Depot) { $expectedLoad -= 500 }
 if ($grids.Count -ne 1 -or $grids[0].Load -ne $expectedLoad -or $grids[0].Power -ne $expectedLoad -or
-    $grids[0].Voltage -ne 1 -or $fabricator.CurrPowerConsumption -ne 500) { throw 'Unexpected power balance' }
+    $grids[0].Voltage -ne 1 -or (!$Depot -and $fabricator.CurrPowerConsumption -ne 500)) { throw 'Unexpected power balance' }
 if ($JoinNeighbors) {
     $sources = @($powered::PoweredList | Where-Object { $_.GetType().Name -eq 'PowerContainer' -and $_ -ne $battery })
-    if ($battery.Charge -ne 0 -or $sources.Count -ne 2 -or @($sources.Where({ $_.CurrPowerOutput -ne 707.5 })).Count) {
+    if ($battery.Charge -ne 0 -or $sources.Count -ne 2 -or @($sources.Where({ $_.CurrPowerOutput -ne $expectedLoad / 2 })).Count) {
         throw 'Expected power from two neighbors with central battery empty'
     }
-} elseif ($battery.Charge -ge 2000 -or $battery.CurrPowerOutput -ne 805) { throw 'Isolated battery disconnected' }
+} elseif ($battery.Charge -ge 2000 -or $battery.CurrPowerOutput -ne $expectedLoad) { throw 'Isolated battery disconnected' }
 Write-Output "600 grid updates: load and supply $expectedLoad, voltage 1, center charge $($battery.Charge)"
 
 # Exercise the components against a partially flooded, oxygen-depleted hull.
@@ -231,6 +255,11 @@ Write-Output "60 utility updates: water 5000 to 0, oxygen 10000 to $($hull.Oxyge
 if (!$JoinNeighbors) {
     $prefabs = @{}
     foreach ($prefab in (Get-RoomTestType 'ItemPrefab')::Prefabs) { $prefabs[[string]$prefab.Identifier] = $prefab }
+    $makeItem = (Get-RoomTestType 'Item').GetConstructors($instance).Where({
+        $_.GetParameters()[0].ParameterType.Name -eq 'ItemPrefab'
+    })[0]
+}
+if (!$JoinNeighbors -and !$Depot) {
     $cabinet = $center | Where-Object { $_.Prefab.Identifier -eq 'tsmhh_room_receiving' }
     $storage = $cabinet.Components | Where-Object { $_.GetType().Name -eq 'ItemContainer' }
     foreach ($key in $accepted) {
@@ -240,9 +269,6 @@ if (!$JoinNeighbors) {
         throw 'Incorrect cabinet filter or size'
     }
     Write-Output "Cabinet accepts $($approval.products.Count) products, $($parts.Count) components and supply lots and rejects control. Fabricate excluded."
-    $makeItem = (Get-RoomTestType 'Item').GetConstructors($instance).Where({
-        $_.GetParameters()[0].ParameterType.Name -eq 'ItemPrefab'
-    })[0]
     # Prefer ordinary accessories, but tolerate changes to the approved roster.
     $sampleKeys = @('tsm_sight_c79','tsm_flashlight') + @($approval.products.Keys)
     $sampleKey = $sampleKeys | Where-Object { $approval.products.Contains($_) } | Select-Object -First 1
@@ -256,6 +282,9 @@ if (!$JoinNeighbors) {
         }
     }
     $slot = $center | Where-Object { $_.Prefab.Identifier -eq 'tsmhh_room_slot' }
+    foreach ($id in $depotInserts) {
+        if ($slot.CanBeSwappedTo($prefabs[$id],$null)) { throw "Depot upgrade crossed families: $id" }
+    }
     $origin = $slot.Rect
     $offset = $slot.Position - $hull.Position
     # Install, replace directly, uninstall. Exercise every mapping twice.
@@ -318,7 +347,16 @@ if (!$JoinNeighbors) {
         $inventory.Contains($extra) -or @($restored.ContainedItems).Count -ne 38) {
         throw 'Full cabinet accepted an incompatible stack or lost an existing item'
     }
-    $extra.Remove()
+    # HH-09 / HH-12. Retry the same refused item after clearing exactly one
+    # slot. Check its identity again after loading the room XML.
+    $last = $storage.Capacity - 1
+    $removed = $inventory.GetItemAt($last)
+    $inventory.RemoveItem($removed)
+    if (!$inventory.CanBePut($extra) -or
+        !$inventory.TryPutItem($extra, $last, $false, $false, $null, $false, $false, $false, $false, $false) -or
+        $inventory.GetItemAt($last) -ne $extra -or $inventory.Contains($removed) -or
+        @($restored.ContainedItems).Count -ne 38) { throw 'Refused item could not use a vacated slot' }
+    $removed.Remove()
     $snapshot = [Xml.Linq.XElement]::Parse('<Submarine/>')
     $clone.SaveToXElement($snapshot)
     $second = $subType::Load($infoCtor.Invoke(@([string]$path, $null, $snapshot, $true, $false)), $false, $null)
@@ -329,10 +367,124 @@ if (!$JoinNeighbors) {
     if ($lotItems.Count -ne 20 -or @($copyCabinet.ContainedItems).Count -ne 38 -or
         @($copyCabinet.OwnInventory.GetItemsAt(0)).Count -ne 16 -or
         @($copyCabinet.OwnInventory.GetItemsAt(1)).Count -ne 4) { throw 'Stack loss on reload' }
+    for ($index = 2; $index -le $last; $index++) {
+        $expected = if ($index -eq $last) { $extraKey } else { $sampleKey }
+        if ([string]$copyCabinet.OwnInventory.GetItemAt($index).Prefab.Identifier -ne $expected) {
+            throw "Unexpected full cabinet contents at $index after reload"
+        }
+    }
     foreach ($lotItem in $lotItems) { $copyCabinet.OwnInventory.RemoveItem($lotItem) }
     if (@($copyCabinet.ContainedItems).Count -ne 18 -or @($restored.ContainedItems).Count -ne 38 -or
         @($cabinet.ContainedItems).Count -ne $samples.Count) { throw 'Cabinet state leaked between independent loads' }
-    Write-Output 'Full cabinet: 16 + 4 lots and 18 items saved, overflow refused, three loads isolated'
+    Write-Output 'Full cabinet: 16 + 4 lots and 18 items saved, overflow refused then retried, three loads isolated'
+}
+# HH-18 / HH-19. Exercise the native item filters, then hold real samples
+# in all three cabinets while changing the two stations independently.
+if (!$JoinNeighbors -and $Depot) {
+    $assignments = @{ tsmhh_supplylot = 'parts' }
+    foreach ($line in $production.lines) {
+        foreach ($key in $line.products.Keys) {
+            $spec = $production.recipes[$key]
+            $group = if ($spec.kind -eq 'part') { 'parts' }
+                elseif ($line.category -in 'ammunition','specialty' -or $line.key -in 'naval','grenades' -or
+                    $spec.amount -gt 1) { 'ammo' } else { 'gear' }
+            $assignments.Add($key,$group)
+        }
+    }
+    $fixtures = @{parts='tsmhh_charge'; ammo='tsm_12_ld'; gear='tsm_sight_c79'}
+    $cabinets = @{}
+    foreach ($group in $fixtures.Keys) {
+        $box = @($center | Where-Object { $_.Prefab.Identifier -eq "tsmhh_depot_$group" })
+        if ($box.Count -ne 1 -or $box[0].CurrentHull -ne $hull) { throw "Missing cabinet: $group" }
+        $cabinets[$group] = $box[0]
+        $storage = $box[0].Components | Where-Object { $_.GetType().Name -eq 'ItemContainer' }
+        if ($storage.Capacity -ne 20 -or $storage.CanBeContained($prefabs['extinguisher'])) {
+            throw "Wrong capacity or open filter: $group"
+        }
+        $passed = 0
+        foreach ($key in $accepted) {
+            if (!$assignments[$key] -or !$prefabs[$key] -or
+                $storage.CanBeContained($prefabs[$key]) -ne ($assignments[$key] -eq $group)) {
+                throw "Wrong cabinet filter: $group / $key"
+            }
+            if ($assignments[$key] -eq $group) { $passed++ }
+        }
+        Write-Output "Depot $group cabinet: $passed of $($accepted.Count) accepted"
+    }
+    foreach ($group in $fixtures.Keys) {
+        $box = $cabinets[$group]
+        foreach ($index in 0..19) {
+            $item = $makeItem.Invoke(@($prefabs[$fixtures[$group]],$box.Position,$sub,[uint16]0,$true))
+            foreach ($other in $fixtures.Keys) {
+                if ($other -ne $group -and $cabinets[$other].OwnInventory.CanBePut($item)) {
+                    throw "Cross-cabinet item accepted: $group / $other"
+                }
+            }
+            if (!$box.OwnInventory.TryPutItem($item,$index,$false,$false,$null,$false,$false,$false,$false,$false)) {
+                throw "Cannot store $group sample at $index"
+            }
+        }
+    }
+    function Get-DepotBays($ship) {
+        $center | Where-Object {
+            $_.Submarine -eq $ship -and $_.Prefab.SwappableItem.SwapIdentifier -eq 'tsmhh_depot_swap'
+        } | Sort-Object { $_.Position.X }
+    }
+    $empty = 'tsmhh_depot_slot'
+    $left,$right = $depotInserts
+    $bays = @(Get-DepotBays $sub)
+    if ($bays.Count -ne 2 -or ($bays.Prefab.Identifier -join ',') -ne "$empty,$empty") { throw 'Expected two bays' }
+    $origin = $bays.Rect
+    $offsets = @($bays | ForEach-Object { $_.Position - $hull.Position })
+    foreach ($bay in $bays) {
+        foreach ($id in $inserts) {
+            if ($bay.CanBeSwappedTo($prefabs[$id],$null)) { throw "Manufacturing upgrade crossed families: $id" }
+        }
+    }
+    # Exercise both equal-pair configurations, both mixed pairs and removals.
+    $changes = @(@(0,$left),@(1,$left),@(0,$right),@(1,$right),@(0,$empty),@(1,$empty),@(0,$left),@(1,$right))
+    foreach ($change in $changes) {
+        $index,$key = $change
+        $slot = $bays[$index]
+        $peer = $bays[1 - $index]
+        if ($key -eq $empty) {
+            if ([string]$slot.Prefab.SwappableItem.ReplacementOnUninstall -ne $key) { throw 'Invalid return slot' }
+        } elseif (!$slot.CanBeSwappedTo($prefabs[$key],$null)) { throw "Cannot install $key" }
+        $slot.ReplaceWithLinkedItems($prefabs[$key])
+        $bays = @(Get-DepotBays $sub)
+        if ($bays.Count -ne 2 -or !$slot.Removed -or $bays[1 - $index] -ne $peer -or $peer.Removed -or
+            [string]$bays[$index].Prefab.Identifier -ne $key -or $bays[$index].Rect -ne $origin[$index] -or
+            $bays[$index].CurrentHull -ne $hull) { throw "Slot drift or peer replacement: $index / $key" }
+        foreach ($group in $fixtures.Keys) {
+            if (@($cabinets[$group].ContainedItems).Count -ne 20 -or
+                [string]$cabinets[$group].OwnInventory.GetItemAt(0).Prefab.Identifier -ne $fixtures[$group]) {
+                throw "Changed $group inventory during swap"
+            }
+        }
+    }
+    $saved = [Xml.Linq.XElement]::Parse('<Submarine/>')
+    $sub.SaveToXElement($saved)
+    $clone = $subType::Load($infoCtor.Invoke(@([string]$path,$null,$saved,$true,$false)), $false, $null)
+    $restored = @(Get-DepotBays $clone)
+    if ($restored.Count -ne 2 -or ($restored.Prefab.Identifier -join ',') -ne "$left,$right") {
+        throw 'Mounted depot stations lost on reload'
+    }
+    foreach ($index in 0,1) {
+        $bay = $restored[$index]
+        if (($bay.Position - $bay.CurrentHull.Position) -ne $offsets[$index]) { throw 'Bay moved on reload' }
+    }
+    foreach ($group in $fixtures.Keys) {
+        $box = $center | Where-Object { $_.Submarine -eq $clone -and $_.Prefab.Identifier -eq "tsmhh_depot_$group" }
+        foreach ($index in 0..19) {
+            $item = $box.OwnInventory.GetItemAt($index)
+            if ([string]$item.Prefab.Identifier -ne $fixtures[$group]) { throw "Lost $group sample at $index" }
+            $box.OwnInventory.RemoveItem($item)
+        }
+        if (@($box.ContainedItems).Count -or @($cabinets[$group].ContainedItems).Count -ne 20) {
+            throw "Inventory leaked between loads: $group"
+        }
+    }
+    Write-Output "Depot: $($changes.Count) independent swaps, both stations and 60 occupied slots restored"
 }
 $messages = (Get-RoomTestType 'DebugConsole').GetField('queuedMessages', $static).GetValue($null)
 if ($messages.Count) { throw "Review $($messages.Count) native diagnostic messages in isolation" }

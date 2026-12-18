@@ -21,40 +21,8 @@ try {
         $generatorType.GetProperty('ItemComponentIndex',$instance).SetValue($gen,0)
     }
 
-    if (!$main::GameScreen) {
-        $screen = (Get-TestType GameScreen).GetConstructors($instance)[0].Invoke(@())
-        $main.GetField('GameScreen',$static).SetValue($null,$screen)
-    }
-
-    $saveRoot = (Resolve-Path -LiteralPath "$game/Data/Saves").Path
-    $saveUtil = Get-TestType SaveUtil
-    $saveCfg = $configField.GetValue($null)
-    $saveCfg.SavePath = $saveRoot
-    $configField.SetValue($null,$saveCfg)
-    $scratch = [IO.Path]::GetFullPath($saveUtil::TempPath)
-    if ($scratch -ne (Join-Path $saveRoot 'temp_server')) { throw 'Unexpected archive scratch folder' }
-    if ($targetPath.SavePath -ne (Join-Path $saveRoot 'matrix.save')) { throw 'Unexpected archive path' }
-    $saveUtil::SaveGame($targetPath,$false)
-    if (!(Test-Path -LiteralPath $targetPath.SavePath -PathType Leaf)) { throw 'SaveGame did not write an archive' }
-    $contents = @($saveUtil::EnumerateContainedFiles($targetPath.SavePath))
-    if ('gamesession.xml' -notin $contents -or 'Dugong.sub' -notin $contents) { throw 'Incomplete campaign archive' }
-
-    # Open into a second, empty directory. A stale session XML cannot pass.
-    $readRoot = (New-Item -Type Directory -Path (Join-Path $saveRoot 'reopen')).FullName
-    $saveCfg.SavePath = $readRoot
-    $configField.SetValue($null,$saveCfg)
-    if ([IO.Path]::GetFullPath($saveUtil::TempPath) -ne (Join-Path $readRoot 'temp_server')) { throw 'Unexpected archive extraction folder' }
-    $saveUtil::LoadGame($targetPath)
-    $restoredSession = $main::GameSession
+    $restoredSession = Open-CampaignCheckpoint 'initial'
     $restoredCampaign = $restoredSession.Campaign
-    if (!$restoredSession -or $restoredSession -eq $session -or
-        [IO.Path]::GetDirectoryName($restoredSession.SubmarineInfo.FilePath) -ne (Join-Path $readRoot 'temp_server') -or
-        $restoredSession.SubmarineInfo.Name -ne 'Dugong' -or
-        $restoredCampaign.Map.Locations.Count -ne $map.Locations.Count -or
-        !$restoredCampaign.Map.CurrentLocation.Discovered -or
-        $restoredCampaign.Map.CurrentLocation.Type.Identifier.Value -ne 'PlayerOutpost') {
-        throw 'Wrong session, submarine, map or ownership after LoadGame'
-    }
     $restoredMap = $restoredCampaign.Map
     $restoredPair = @($restoredCampaign,$null)
     if (!$getResearch.Invoke($null,$restoredPair)) { throw 'Missing restored research manager' }

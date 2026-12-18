@@ -140,7 +140,7 @@ class PeerTests(unittest.TestCase):
     def test_same_content_different_line_endings(self):
         path = self.peer / "Items.xml"
         path.write_bytes(path.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
-        self.assertIn("14 files match", check(self.archive, self.pack, self.peer))
+        self.assertIn("15 files match", check(self.archive, self.pack, self.peer))
 
     def test_divergent_client(self):
         path = self.peer / "Technologies.xml"

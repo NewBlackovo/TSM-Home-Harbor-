@@ -81,6 +81,12 @@ $generate = $og.GetMethods($static).Where({$_.Name -eq 'Generate' -and $_.GetPar
 $originType = (Get-TestType LocationType)::Prefabs | Where-Object Identifier -eq 'outpost'
 $town = $generate.Invoke($null,@($generation.psobject.BaseObject,$originType.psobject.BaseObject,$false,$false))
 $moduleCount = $town.OutpostModules.Count
+foreach ($name in 'TSMHH_ManufacturingRoom','TSMHH_ProcessingDepot') {
+    if ($name -in $town.OutpostModules.Info.Name) { throw "Unpurchased module in generated station: $name" }
+    if (@($stationInfoType::SavedSubmarines | Where-Object Name -eq $name).Count -ne 1) {
+        throw "Module not registered exactly once for station reload: $name"
+    }
+}
 $getSide = $og.GetMethod('GetGapPosition',$static)
 $validGap = $builder.GetMethod("IsValidGapForModulePlacement",$static)
 $leftGaps = @((Get-TestType Gap)::GapList | Where-Object {

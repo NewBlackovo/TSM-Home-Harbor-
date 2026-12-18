@@ -1,6 +1,18 @@
 #Requires -Version 7.2
-# HH-02, HH-04, HH-07, HH-09. Shared setup and checks for fresh client and server campaigns.
+# HH-02, HH-04, HH-07, HH-09, HH-17, HH-18. Shared setup and checks for fresh client and server campaigns.
 # Dot-source after choosing the game and DLC assemblies. Save tests reuse this inventory.
+# Compare the loaded registry to the manifest, including fixed room hardware.
+$addonRoot = 'LocalMods/TSMHomeHarbor'
+$manifest = [Xml.Linq.XElement]::Load("$addonRoot/filelist.xml")
+$declared = foreach ($entry in $manifest.Descendants('Item')) {
+    $path = $entry.Attribute('file').Value.Replace('%ModDir%', $addonRoot)
+    foreach ($node in [Xml.Linq.XElement]::Load($path).Elements('Item')) {
+        $node.Attribute('identifier').Value
+    }
+}
+if (!$declared -or (Compare-Object @($declared) @($added.Identifier.Value))) {
+    throw 'Loaded add-on items differ from the manifest'
+}
 function Get-DlcType([string]$name) { $dlc.GetType('HomeAndHarbor.' + $name,$true) }
 $rmType = Get-DlcType ResearchManager
 $builder = Get-DlcType OutpostBuilder
@@ -14,6 +26,8 @@ $location = $map.CurrentLocation
 $site = $getSite.Invoke($null,@($location))
 $modules = (Get-DlcType PurchasableOutpostModulePrefab)::Prefabs
 $room = $modules | Where-Object { $_.Identifier.Value -eq 'tsmhh_manufacturing_module' }
+$depot = $modules | Where-Object { $_.Identifier.Value -eq 'tsmhh_depot_module' }
+if (!$depot) { throw 'Processing depot module not registered' }
 $required = $builder.GetMethod('HasRequiredResearch',$static)
 $technologies = @{}
 foreach ($t in (Get-DlcType TechnologyPrefab)::Prefabs) { $technologies.Add($t.Identifier.Value,$t) }
@@ -65,6 +79,15 @@ foreach ($item in $added) {
 if ($inserts.Count -ne $lines.Count) { throw 'Missing bay inserts' }
 $swapGate = $builder.GetMethod("CanSwapSubmarineItem",$static)
 function Test-Swap([string]$key) { $swapGate.Invoke($null,@($null,$inserts[$key + '_insert'].psobject.BaseObject,$location)) }
+function Assert-DepotGate([string]$line, [bool]$ready) {
+    if ($line -eq 'forming') {
+        $unlocked = $required.Invoke($null,@($depot.psobject.BaseObject))
+    } elseif ($line -in 'electronics','armament') {
+        $hardware = $added | Where-Object { $_.Identifier.Value -eq "tsmhh_depot_$line" }
+        $unlocked = $swapGate.Invoke($null,@($null,$hardware.psobject.BaseObject,$location))
+    } else { return }
+    if ($unlocked -ne $ready) { throw "Depot gate failed for $line, expected $ready" }
+}
 $advanced = New-Generator 'DLC/Home & Harbor/Content/Items/Extensions/ItemExtensions.xml' 'op_researchterminal'
 
 $site.ResourceGenerators.Add($advanced)
@@ -81,7 +104,9 @@ foreach ($line in $lines) {
     $research.SelectActiveResearch($tech)
     for ($i = 1; $i -lt $tech.Cost; $i++) { Invoke-GeneratorTick $desk }
     if ($research.ActiveResearch.Progress -ne ($tech.Cost - 1) -or (Test-Swap $key)) { throw "early swap $key" }
+    Assert-DepotGate $line.key $false
     Invoke-GeneratorTick $desk
+    Assert-DepotGate $line.key $true
     if (!$research.IsFinished($tech) -or !(Test-Swap $key)) { throw "failed $key" }
     $done++
     if ($key -eq 'tsmhh_armor') {

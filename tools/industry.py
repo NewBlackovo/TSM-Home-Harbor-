@@ -244,7 +244,7 @@ def render(root=ROOT):
             ("加工" if intermediate else "用料包括") + used + f"。派一名居民，每批 {units} 件，库存目标 {target}，余量不足整批空位时暂停。",
             ("Makes " if intermediate else "Uses ") + used_en + f". Assign one resident. Batch {units}, stock target {target}. Requires room in the target for a full batch.")
     files = {"Items.xml": items, "TechnologyTree.xml": tree, "Technologies.xml": techs}
-    files.update(render_room(items, lines, texts))
+    files.update(render_room(items, lines, recipes, texts, root))
     for index, language in enumerate(("Simplified Chinese", "English")):
         strings = ET.Element("infotexts", language=language, translatedname=("中文(简体)", "English")[index])
         if not index:

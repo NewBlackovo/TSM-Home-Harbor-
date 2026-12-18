@@ -21,9 +21,34 @@
       </ResourceGenerator>
     </WorkstationComponent>
   </Item>
+  <Item identifier="tsmhh_depot_parts" category="Misc" scale="0.5" pickdistance="150" tags="locker,container,outpostengcab" spritecolor="133,202,188,255">
+    <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,175,374" depth="0.84" origin="0.5,0.5"/>
+    <ItemContainer capacity="20" slotsperrow="5" canbeselected="true" hideitems="true" autofill="false" msg="ItemMsgInteractSelect">
+      <GuiFrame relativesize="0.32,0.45" anchor="Center" style="ItemUI"/>
+      <Containable items="tsmhh_supplylot,tsmhh_blank,tsmhh_fabric,tsmhh_charge,tsmhh_circuit,tsmhh_optic,tsmhh_mechanism,tsmhh_laminate,tsmhh_shield"/>
+    </ItemContainer>
+  </Item>
+  <Item identifier="tsmhh_depot_ammo" category="Misc" scale="0.5" pickdistance="150" tags="locker,container,outpostengcab" spritecolor="232,180,115,255">
+    <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,175,374" depth="0.84" origin="0.5,0.5"/>
+    <ItemContainer capacity="20" slotsperrow="5" canbeselected="true" hideitems="true" autofill="false" msg="ItemMsgInteractSelect">
+      <GuiFrame relativesize="0.32,0.45" anchor="Center" style="ItemUI"/>
+      <Containable items="tsm_9_krmag,tsm_9_drum,tsm_1143_mag,tsm_127_mag,tsm_9_smgmag_cj,tsm_9_smgmag_kr,tsm_9_smgmag_krcj,tsm_9_smgmag_drum,tsm_57_smgmag,tsm_46_smgmag,tsm_45_smgmag_kr,tsm_12_ld,tsm_12_jx,tsm_12_apdt,tsm_12_lx,tsm_12_hz,tsm_shotgunammo_4_db,tsm_sabot,tsm_krmagazine,tsm_magazinecj,tsm_drum_cj,tsm_58_mag_kr,tsm_58_mag_drum,tsm_58_mag_cj,tsm_58_drum_cj,tsm_shotgun_mag,tsm_shotgun_bs_mag,tsm_shotgun_lx_mag,tsm_shotgun_hz_mag,tsm_shotgun_sabot_mag,tsm_shotgun_drum,tsm_shotgun_bs_drum,tsm_shotgun_lx_drum,tsm_shotgun_hz_drum,tsm_shotgun_sabot_drum,tsm_12_ld_box,tsm_sabot_box,tsm_jx_box,tsm_shotgunammo_4_box,tsm_shotgunammo_4_db_box,tsm_kep_spear,tsm_kep_spear_he,tsm_kep_spear_12,tsm_kep_spear_heat,tsm_fragmentation_grenade,tsm_fraggrenade,tsm_fraggrenade_if,tsm_claymore_mine,tsm_mg42_mag,tsm_58_201mag,tsm_58_201cjmag,tsm_556_45_mgmag_cj,tsm_miniammo,tsm_58_fulgurium_mag,tsm_58_physicorium_mag,tsm_58_sulphuriteshard_mag,tsm_58_incendium_mag,tsm_magazine_fulgurium,tsm_magazine_physicorium,tsm_magazine_sulphuriteshard,tsm_magazine_incendium,tsm_snoar_shell,tsm_yx_ammobox,tsm_sniper_ammobox,tsm_sniper_ammobox_sj,tsm_58ammo_mag,tsm_762ammo_mag,tsm_86_mag,tsm_127ammo_mag,tsm_127_108_mag,tsm_1036_77_mag,tsm_grenade_mag,tsm_20_ammo,tsm_b_rocket"/>
+    </ItemContainer>
+  </Item>
+  <Item identifier="tsmhh_depot_gear" category="Misc" scale="0.5" pickdistance="150" tags="locker,container,outpostengcab" spritecolor="142,181,224,255">
+    <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,175,374" depth="0.84" origin="0.5,0.5"/>
+    <ItemContainer capacity="20" slotsperrow="5" canbeselected="true" hideitems="true" autofill="false" msg="ItemMsgInteractSelect">
+      <GuiFrame relativesize="0.32,0.45" anchor="Center" style="ItemUI"/>
+      <Containable items="tsm_weaponbackpack_new,tsm_bag_med,tsm_advanced_uniform,tsm_danger_box,tsm_toolbox,tsm_bag_medium,tsm_bag_big,tsm_bag_heavy_big,tsm_general_vest,tsm_fast_helmet,tsm_sight_c79,tsm_flashlight_t,tsm_jgzsq,tsm_qc_ammo_box_blue,tsm_qc_parts_box,tsm_qc_weapon_box,tsm_qc_armor_box,tsm_helmet_screen,tsm_medical_vest,tsm_medic_helmet,tsm_sight_hamr,tsm_portable_armor_repair_kit,tsm_stunbaton_melee,tsm_round_riotshields,tsm_square_riotshields,tsm_grip_straight,tsm_grip_cqr,tsm_grip_triangle,tsm_grip_thumb,tsm_grip_light,tsm_grip_straight_light,tsm_advanced_barrel,tsm_shotgun_choke,tsm_reload_speed,tsm_shotgun_bulletbag,tsm_daylight,tsm_pmf_melee,tsm_pqc_melee,tsm_extinguishergrenade,tsm_zy_backpack,tsm_helmet_thermalgoggles,tsm_ballistic_faceshield_aerjin,tsm_helmet_flashlight,tsm_helmet_nvd,tsm_sight_reddot,tsm_sight_holographic,tsm_sight_double,tsm_sight_tripled,tsm_sight_pso,tsm_sight_okp7,tsm_sight_acog,tsm_sight_thermal,tsm_95_sight,tsm_03_sight,tsm_js9,tsm_ump45,tsm_map_suit,tsm_ow_suit,tsm_heavy_vest,tsm_ballisticplate_vest,tsm_mingfu_vest,tsm_lm_m249,tsm_fkj_jts,tsm_fpss,tsm_fkj_saiga12,tsm_lm_spas12,tsm_lm_ecs12,tsm_kep,tsm_armor_lacerations,tsm_armor_stun,tsm_armor_blunttrauma,tsm_armor_bitewounds,tsm_armor_explosiondamage,tsm_armor_gunshotwound,tsm_advanced_95,tsm_lm_l85a2,tsm_lm_famas,tsm_lm_m16,tsm_lm_car15,tsm_fkj_9a91,tsm_armor_huskinfection,tsm_armor_paralysis,tsm_armor_triton,tsm_armor_poisons,tsm_fkj_fal,tsm_lm_spg1,tsm_grenade_heat,tsm_jz_c4,tsm_jz_m57detonator,tsm_c2"/>
+    </ItemContainer>
+  </Item>
   <Item identifier="tsmhh_room_slot" category="Misc" scale="0.5" pickdistance="150" tags="tsmhh_bay" spritecolor="166,171,182,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="0" canbebought="false" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player"/>
+  </Item>
+  <Item identifier="tsmhh_depot_slot" category="Misc" scale="0.5" pickdistance="150" tags="tsmhh_depot_bay" spritecolor="171,189,207,255">
+    <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
+    <SwappableItem price="0" canbebought="false" swapidentifier="tsmhh_depot_swap" origin="86,186" blockedsubmarinetypes="Player"/>
   </Item>
   <Item identifier="tsmhh_outfit_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="159,209,187,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
@@ -74,6 +99,25 @@
   <Item identifier="tsmhh_electronics_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="229,184,120,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="1100" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="8" SkillIdentifier="mechanical" IndicatorColor="229,184,120,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsmhh_circuit" condition="lte 6"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="2"/>
+          <ProducedItem item="tsmhh_circuit" Amount="2"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsmhh_optic" condition="lte 5"/>
+          <ConsumedItem item="tsmhh_blank" amount="1"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="1"/>
+          <ProducedItem item="tsmhh_optic" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_depot_electronics" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_depot_bay" spritecolor="229,184,120,255">
+    <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
+    <SwappableItem price="1100" canbebought="true" swapidentifier="tsmhh_depot_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_depot_slot"/>
     <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="8" SkillIdentifier="mechanical" IndicatorColor="229,184,120,255">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
@@ -665,6 +709,33 @@
   <Item identifier="tsmhh_armament_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="222,146,124,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="1750" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="23" SkillIdentifier="mechanical" IndicatorColor="222,146,124,255">
+      <ResourceGenerator MaximumRecipesPerTick="1">
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsmhh_mechanism" condition="lte 5"/>
+          <ConsumedItem item="tsmhh_blank" amount="2"/>
+          <ConsumedItem item="tsmhh_circuit" amount="1"/>
+          <ProducedItem item="tsmhh_mechanism" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsmhh_laminate" condition="lte 7"/>
+          <ConsumedItem item="tsmhh_blank" amount="1"/>
+          <ConsumedItem item="tsmhh_fabric" amount="1"/>
+          <ProducedItem item="tsmhh_laminate" Amount="1"/>
+        </ConvertItem>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsmhh_shield" condition="lte 5"/>
+          <ConsumedItem item="tsmhh_blank" amount="1"/>
+          <ConsumedItem item="tsmhh_fabric" amount="2"/>
+          <ConsumedItem item="tsmhh_circuit" amount="1"/>
+          <ProducedItem item="tsmhh_shield" Amount="1"/>
+        </ConvertItem>
+      </ResourceGenerator>
+    </WorkstationComponent>
+  </Item>
+  <Item identifier="tsmhh_depot_armament" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_depot_bay" spritecolor="222,146,124,255">
+    <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
+    <SwappableItem price="1750" canbebought="true" swapidentifier="tsmhh_depot_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_depot_slot"/>
     <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="23" SkillIdentifier="mechanical" IndicatorColor="222,146,124,255">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">

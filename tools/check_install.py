@@ -10,11 +10,11 @@ from xml.etree import ElementTree as ET
 if __package__:
     from .build import ROOT, require, validate
     from .industry import load
-    from .room import ROOM_PATH
+    from .room import ROOM_FILES
 else:
     from build import ROOT, require, validate
     from industry import load
-    from room import ROOM_PATH
+    from room import ROOM_FILES
 
 
 def find(root, tag, identifier):
@@ -102,8 +102,8 @@ def audit_products(tsm, manifest):
 
 def audit_room(game, pack, packages):
     # Structures may have arbitrary element names (e.g. decoration groups).
-    room = ET.fromstring(gzip.decompress((pack / ROOM_PATH).read_bytes()))
-    refs = {tag: {node.get("identifier").lower() for node in room.findall(tag)}
+    rooms = [ET.fromstring(gzip.decompress((pack / path).read_bytes())) for path in ROOM_FILES]
+    refs = {tag: {node.get("identifier").lower() for room in rooms for node in room.findall(tag)}
             for tag in ("Item", "Structure")}
     refs["Item"].update(n.get("item") for n in ET.parse(pack / "Map/Modules.xml").iter("ResourceCost"))
     refs["Item"].update(n.get("item") for n in ET.parse(pack / "Map/RoomItems.xml").iter("ProducedItem"))

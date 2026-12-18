@@ -8,9 +8,13 @@ from xml.etree import ElementTree as ET
 if __package__:
     from .production import plan_batch, production_index
     from .model import LOT, load
+    from .facilities import read_modules
+    from .depot import LOCKERS, CAPACITY, storage_groups, UPGRADES
 else:
     from production import plan_batch, production_index
     from model import LOT, load
+    from facilities import read_modules
+    from depot import LOCKERS, CAPACITY, storage_groups, UPGRADES
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -69,7 +73,18 @@ def render(root=ROOT, tsm=None):
     version = ET.parse(package / "filelist.xml").getroot().get("modversion")
     dispatch = ET.parse(package / "Texts/DispatchSimplifiedChinese.xml")
     offers = [node.text for node in dispatch.getroot() if node.tag.endswith(".offer")]
-    data = dict(version=version, lines=lines, columns=columns, offers=offers,
+    rooms = read_modules(root)
+    packing = ET.parse(package / "Items.xml").find(".//CatalogItem[@identifier='tsmhh_packingbench']")
+    # These fees apply to a first purchase in the 1.29.5.0 DLC. A stored copy is reusable.
+    inserts = {n.get("identifier"): int(n.find("SwappableItem").get("price")) // 10
+               for n in ET.parse(package / "Map/RoomItems.xml").getroot() if n.find("SwappableItem") is not None}
+    costs = {row["key"]: inserts["tsmhh_" + row["key"] + "_insert"] for row in lines}
+    depot = {k: inserts["tsmhh_depot_" + k] for k in UPGRADES}
+    storage = {item: LOCKERS[group][0] for group, ids in storage_groups(lines, recipes).items() for item in ids}
+    site = dict(rooms=rooms, fees=costs, upgrades=depot, locker=storage, slots=CAPACITY,
+                packing=dict(price=int(packing.get("cost")), materials={
+                    r.get("item"): int(r.get("amount")) for r in packing.findall("ResourceCost")}))
+    data = dict(site=site, version=version, lines=lines, columns=columns, offers=offers,
                 recipes=recipes, parts=parts, plans=plans, products=len(wanted),
                 names=product_names(tsm, wanted) if tsm else {})
     # Prevent names or identifiers from terminating the script element.
@@ -114,12 +129,17 @@ overflow-wrap:anywhere;transition:background .12s}.tile b{font-size:15px;text-wr
 .tile.path{background:#11393d;border-color:#3c9a8b}.tile.path b{color:var(--mint)}
 .tile[aria-pressed=true]{border-color:var(--gold);background:#3b3329;box-shadow:inset 0 0 0 1px var(--gold)}
 .tile[aria-pressed=true] b,.gold{color:var(--gold)}.legend{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0 16px}
+@media(min-width:1181px){
+ main.focused{grid-template-columns:minmax(320px,38%) minmax(0,1fr)}
+ main.focused .matrix{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
+}
+#prior{display:flex;align-items:center;gap:6px;font-size:14px}#prior input{accent-color:var(--mint)}
 aside{background:#0c202c;border:1px solid var(--edge);padding:20px;border-radius:12px;
 position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scroll-margin-top:12px}
 .links{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}.links button{padding:5px 8px;font-size:13px}
 .links .direct{border-color:var(--mint);color:var(--mint)}.row{gap:4px;margin:8px 0}
 .line{padding:10px 0;border-bottom:1px solid var(--edge);gap:4px}.line span{font-size:13px;color:var(--muted)}
-#goods{width:100%;font-size:14px}#itemid{display:block;overflow-wrap:anywhere;margin:6px 0;color:var(--muted)}
+#goods,#layout{width:100%;font-size:14px}#store{padding:6px 0;color:var(--gold)}#itemid{display:block;overflow-wrap:anywhere;margin:6px 0;color:var(--muted)}
 #steps{padding-left:20px;font-size:14px;margin:10px 0}#steps li{padding:3px 0;overflow-wrap:anywhere}
 #steps li::marker{color:var(--gold)}#direct{margin-top:6px}#limit{color:var(--mint)}
 .price{border-left:3px solid var(--mint);padding:8px 12px;background:#13363d;margin:10px 0}
@@ -148,22 +168,28 @@ aside{padding:15px}#q{flex-basis:100%}#result{width:100%}input,select,#goods{fon
 <div class="line"><span>本项 / 累计科研点</span><strong id="points"></strong></div>
 <h3><label for="goods">选择项目</label></h3><select id="goods"></select><code id="itemid"></code>
 <p class="note" id="limit"></p><div id="direct"></div>
-<h3>首批工序 <small> · 按零库存起步</small></h3>
+<h3><label for="layout">首批工序</label> <small> · 从零库存起步</small></h3>
+<select id="layout">
+<option value="one">制造间 · 单槽轮换</option>
+<option value="pair">制造间 + 加工仓储舱 · 固定分工</option>
+<option value="standalone">独立工位 · 按需建造</option>
+</select>
 <div id="materials" class="price"></div><p class="note" id="batches"></p><ol id="steps"></ol>
 <h3>前置路线 <small> · 亮色为直接前置</small></h3><div id="chain" class="links"></div>
 <p class="note" id="condition"></p>
-<h3>开工投入 <small> · 含所需加工台，按各一台计</small></h3>
-<div id="benchCost" class="line"></div><div id="roomCost" class="line"></div>
-<p class="note" id="extra"></p>
+<h3>建设预算 <small> · 按安装件首购计算</small></h3>
+<label id="prior"><input id="built" type="checkbox">已有制造间，扣除首期造价和工期</label>
+<div id="budget" class="line"></div><p class="note" id="extra"></p>
+<p class="note" id="store"></p>
 <h3>派工与补货</h3>
-<p class="note">每个工位派一名居民。料包备齐后手动停机，按工序生产。库存目标容不下整批时自动暂停。独立备料台还可用 2 份料包做一个空货运箱。</p>
+<p class="note">换装前先解除派工。每个在用工位派一名居民。扩建前检查外门朝向，预留 1140 × 304 空地。料包备齐后手动停机，按工序生产。库存目标容不下整批时自动暂停。独立备料台还可用 2 份料包做一个空货运箱。</p>
 <details><summary>换防队调拨 · 自有站点</summary><div class="note" id="orders"></div></details>
 </aside></main>
-<footer><span>仅供隔离新档规划。科研点按不同课题去重，另计原生电网与工程。价格为配置标价，未计折扣。</span>
+<footer><span>仅供隔离新档规划。科研点按不同课题去重，另计原生电网与工程。建造按标价，换装按 DLC 1.29.5.0 首购估算，未计已有库存和折扣。</span>
 <span id="labels"></span></footer>
 <script>
 "use strict";
-const {lines,columns,names,version,offers,parts,plans,recipes,products}=__GUIDE_DATA__;
+const {lines,columns,names,version,offers,parts,plans,recipes,products,site}=__GUIDE_DATA__;
 for (const message of offers) {
  const line=document.createElement("p");
  line.textContent=message;
@@ -206,7 +232,7 @@ function choose(x,jump=false){
   const b=add($("chain"),"button",y.tech[0]+" "+y.points,x.needs.includes(y.key)?"direct":"");
   b.onclick=()=>{clearFilters();draw(y);reveal()};
  }
- $("condition").textContent="原生工程开放目录和制造间。"+(x.tier==="advanced"?"还需原生进阶研究设施。":"基础席可用于本层。");
+ $("condition").textContent="工程开放目录和制造间，通用备件加工开放仓储舱。"+(x.tier==="advanced"?"还需原生进阶研究设施。":"基础席可用于本层。");
  const goods=$("goods");goods.replaceChildren();
  for(const k of Object.keys(x.products)){
   if(!modeFilters.has(term)||matchesProduct(k))add(goods,"option",label(k)).value=k;
@@ -225,25 +251,45 @@ function cost(id,title,price,material){
 }
 function showMaterials(){
  const key=$("goods").value,r=recipes[key], [lots,steps]=plans[key];
+ const mode=$("layout").value, pair=mode==="pair", solo=mode==="standalone";
+ const {manufacturing:room,depot}=site.rooms;
+ $("prior").hidden=solo;
+ const built=!solo&&$("built").checked;
  $("itemid").textContent=key;
  $("limit").textContent="每批 "+r.amount+" 件 · 库存目标 "+r.cap+" 件 · 单件折合 "+r.lots+" 包";
  $("direct").textContent="每批投入 "+Object.entries(r.inputs).map(([id,n])=>label(id)+" × "+n).join("、");
  const bulk=Math.floor(lots/4),single=lots%4;
  const plan=[bulk && bulk+" 次四份批量",single && single+" 次单份"].filter(Boolean).join(" ＋ ");
- $("batches").textContent="独立台需 "+lots+" 次备料。制造间用 "+plan+"。"+(lots>16?"给料包预留两格。":"");
+ $("batches").textContent=(solo?"备料台用 "+lots+" 次单份。":"制造间收货柜用 "+plan+"。")+(lots>16?"给料包预留两格。":"");
  $("materials").textContent=lots+" 份料包　=　"+(lots*2)+" 钢 ＋ "+lots+" 塑料";
  const stations=new Set();
  $("steps").replaceChildren();
  for(const [id,batches,rest] of steps){
   const step=recipes[id],line=index.get(step.line);
   stations.add(line);
-  const li=add($("steps"),"li",line.bench[0]+" · "+label(id)+" × "+(batches*step.amount));
+  let slot=solo?"独立": "制造间";
+  if(pair&&step.kind==="part")slot=line.key==="forming"?"仓储舱固定":line.key==="electronics"?"加工甲":"加工乙";
+  const li=add($("steps"),"li",slot+" · "+line.bench[0]+" · "+label(id)+" × "+(batches*step.amount));
   add(li,"small","　"+batches+" 批"+(rest?"，余 "+rest+" 件可留用":""));
  }
- const sites=[...stations],fees=total(sites,"cost");
- cost("benchCost","备料台 + "+sites.length+" 种工位",650+fees,(3+total(sites,"steel"))+" 钢 · "+(1+total(sites,"fpga"))+" 电路");
- cost("roomCost","制造间 + 依次换装",2450+fees,"2 建材 · 3 钢 · 2 电路");
- $("extra").textContent="当前工位单价 "+money(selected.cost)+"。制造间仅一个槽，工期两步。先加工后换装，按各工位标价估算，未计退款。";
+ const sites=[...stations], base=solo?site.packing:room;
+ const fee=sites.reduce((sum,x)=>sum+(solo?x.cost:pair&&x.key==="forming"?0:
+     pair&&x.key in site.upgrades?site.upgrades[x.key]:site.fees[x.key]),0);
+ const totals=built?{}:{...base.materials};
+ function include(k,n){totals[k]=(totals[k]||0)+n}
+ if(pair)for(const [k,n] of Object.entries(depot.materials))include(k,n);
+ if(solo){include("steel",total(sites,"steel"));include("fpgacircuit",total(sites,"fpga"))}
+ const resources={steel:"钢",fpgacircuit:"电路",constructionmaterials:"建材"};
+ const material=Object.entries(totals).map(([k,n])=>n+" "+(resources[k]||k)).join(" · ")||"无需另备建材";
+ const title=built?(pair?"第二期及换装":"仅换装"):solo?"独立工位":pair?"两舱合计":"制造间";
+ cost("budget",title,(built?0:base.price)+(pair?depot.price:0)+fee,material);
+ $("extra").textContent=solo?"备料台和 "+sites.length+" 个专业工位，全部同时启用需 "+(sites.length+1)+" 人。":
+  "工期 "+(built?(pair?depot.duration:0):room.duration+(pair?" + "+depot.duration:""))+" 步，首购换装 "+money(fee)+"。"+
+  (pair?"基础加工台随舱交付。全线同时启用需 "+(sites.length+1)+" 人，科研另计。":
+  "单槽按顺序安装 "+sites.length+" 种工位，备料与生产共需 2 人。");
+ $("store").textContent=pair?"本项可放入"+site.locker[key]+"柜（"+site.slots+" 格）。实际收货位置由站点分配。"+
+   (sites.length===1&&r.kind==="product"?"本项目无需加工，单舱即可完成。":""):
+   solo?"不要求扩建。":"取回已存的同款安装件可免首购费。";
 }
 const modeFilters=new Map([
  ["批量",r=>r.kind==="product"&&r.amount>1],
@@ -258,6 +304,7 @@ function draw(preferred=selected){
   &&(!$("catalog").value||$("catalog").value===cat(x))
   &&(Object.keys(x.products).some(matchesProduct)||
      (!modeFilters.has(term)&&[x.key,...x.tech,...x.bench,columns[x.category]].join(" ").toLowerCase().includes(term))));
+ document.querySelector("main").classList.toggle("focused",hits.length>0&&hits.length<=8);
  const tree=$("tree");tree.replaceChildren();$("result").textContent="匹配 "+hits.length+" / "+lines.length+" 个工位";
  $("empty").hidden=!!hits.length;$("detail").hidden=!hits.length;
  for(const [tier,tierName] of Object.entries(tiers)){
@@ -278,7 +325,7 @@ function draw(preferred=selected){
 }
 function clearFilters(){for(const id of ["q","tier","catalog"])$(id).value=""}
 $("q").oninput=()=>draw();$("tier").onchange=()=>draw();$("catalog").onchange=()=>draw();
-$("goods").onchange=showMaterials;$("reset").onclick=()=>{clearFilters();draw()};
+$("built").onchange=showMaterials;$("layout").onchange=showMaterials;$("goods").onchange=showMaterials;$("reset").onclick=()=>{clearFilters();draw()};
 $("back").onclick=()=>{$("controls").scrollIntoView();$("q").focus({preventScroll:true})};
 draw();
 </script></body></html>"""

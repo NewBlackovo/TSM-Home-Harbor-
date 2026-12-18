@@ -6,10 +6,16 @@ from collections import Counter, defaultdict
 from xml.etree import ElementTree as ET
 
 if __package__:
-    from .industry import require
+    from .model import require, load
+    from .depot import (CAPACITY, DEPOT_PATH, DEPOT_SLOT, DEPOT_SWAP, EQUIPMENT, LOCKERS,
+                         UPGRADES, depot_layout, storage_groups)
+    from .facilities import read_modules
     from .room import DESK, LABELS, MODULE, RECEIVER, ROOM_PATH, SLOT, SWAP
 else:
-    from industry import require
+    from model import require, load
+    from depot import (CAPACITY, DEPOT_PATH, DEPOT_SLOT, DEPOT_SWAP, EQUIPMENT, LOCKERS,
+                         UPGRADES, depot_layout, storage_groups)
+    from facilities import read_modules
     from room import DESK, LABELS, MODULE, RECEIVER, ROOM_PATH, SLOT, SWAP
 
 
@@ -17,13 +23,14 @@ def geometry(node):
     return [node.tag, sorted(node.attrib.items()), [geometry(child) for child in node]]
 
 
-def check_layout(room, prefabs):
-    require(room.get("type") == "OutpostModule" and room.get("flags") == MODULE
+def check_layout(room, prefabs, depot=False):
+    module = "tsmhh_depot_module" if depot else MODULE
+    require(room.get("type") == "OutpostModule" and room.get("flags") == module
             and room.get("initialsuppliesspawned") == "true" and room.get("MaxCount") == "1"
             and room.get("GapPositions") == "Right, Left" and room.get("dimensions") == "1136,304",
             "Module header mismatch")
     require(Counter(n.tag for n in room) ==
-            {"Structure": 49, "Item": 31, "Hull": 1, "WayPoint": 12, "Gap": 2}, "Room inventory")
+            {"Structure": 49, "Item": 30 if depot else 31, "Hull": 1, "WayPoint": 12, "Gap": 2}, "Room inventory")
     parts = {n.get("ID"): n for n in room}
     require(len(parts) == len(room) and None not in parts, "Duplicate entity ID")
     shapes = [geometry(n) for n in room.findall("Structure")]
@@ -41,16 +48,19 @@ def check_layout(room, prefabs):
             expected = "43" if n.get("ID") == "42" else ""
             require(container.get("contained", "").strip(",") == expected
                     and container.get("AutoFill", "False").lower() == "false", "Unexpected initial stock")
-    require({n.get("ID"): n.get("identifier") for n in room.findall("Item")
-             if n.get("identifier").startswith("tsmhh_")} == {"35": RECEIVER, "36": SLOT, "105": DESK},
-            "Unbound room equipment")
-    for number, key in (("35", RECEIVER), ("36", SLOT), ("105", DESK)):
-        entity = parts[number]
-        require(entity.get("AllowSwapping") == str(key == SLOT) and entity.get("Tags") == prefabs[key].get("tags")
-                and entity.get("SpriteColor") == prefabs[key].get("spritecolor")
-                and entity.get("linked") is None, "Invalid room equipment")
-    require(parts["36"].find("ItemContainer") is None and
-            parts["35"].find("ItemContainer").get("contained") == "," * 19, "Invalid cabinet")
+    if depot:
+        check_depot_equipment(parts, prefabs)
+    else:
+        require({n.get("ID"): n.get("identifier") for n in room.findall("Item")
+                 if n.get("identifier").startswith("tsmhh_")} == {"35": RECEIVER, "36": SLOT, "105": DESK},
+                "Unbound room equipment")
+        for number, key in (("35", RECEIVER), ("36", SLOT), ("105", DESK)):
+            entity = parts[number]
+            require(entity.get("AllowSwapping") == str(key == SLOT) and entity.get("Tags") == prefabs[key].get("tags")
+                    and entity.get("SpriteColor") == prefabs[key].get("spritecolor")
+                    and entity.get("linked") is None, "Invalid room equipment")
+        require(parts["36"].find("ItemContainer") is None and
+                parts["35"].find("ItemContainer").get("contained") == "," * 19, "Invalid cabinet")
     width, height = map(int, parts["36"].get("rect").split(",")[2:])
     require(width % 2 == height % 2 == 0, "Half-pixel swap center")
     for part in prefabs.values():
@@ -61,17 +71,20 @@ def check_layout(room, prefabs):
             require(float(part.get("scale")) == float(parts["36"].get("Scale")) == 0.5
                     and size == (width*2, height*2) and swap.get("origin") == f"{width},{height}",
                     "Inconsistent swap geometry")
-    require({n.get("Text") for n in room.iter("ItemLabel")} ==
-            {key for key in LABELS if key.startswith("tsmhh.label.")}, "Room signage")
+    labels = [n.get("Text") for n in room.iter("ItemLabel")]
+    expected_labels = [entry[2] for entry in EQUIPMENT.values()] if depot else ["research", "receiving", "bay"]
+    require(sorted(labels) == sorted("tsmhh.label." + key for key in expected_labels), "Room signage")
     linked = {n.get("ID"): n.get("linked") for n in room.findall("Item") if n.get("linked")}
-    require(linked == {"44": "71", "71": "44", "53": "79", "54": "80", "98": "79,80",
-                       "99": "100", "100": "99"}, "Room links")
-    require([parts[k].get("identifier") for k in ("42", "43", "44", "46", "48", "49", "98")] ==
-            ["extinguisherbracket", "extinguisher", "securesteelcabinet", "junctionbox",
-             "lightfluorescentl02", "shuttlebattery", "junctionbox"], "Missing utilities")
-    require([parts[k].get("identifier") for k in ("71", "72", "73", "99", "100", "101")] ==
-            ["tsm_fabricator", "tsm_fabricator_quality", "tsm_fabricator_skin",
-             "outpostoxygenerator", "vent", "smallpump"], "Missing equipment")
+    expected_links = {"53": "79", "54": "80", "98": "79,80", "99": "100", "100": "99"}
+    fixed = {"42": "extinguisherbracket", "43": "extinguisher", "46": "junctionbox",
+             "48": "lightfluorescentl02", "49": "shuttlebattery", "98": "junctionbox",
+             "99": "outpostoxygenerator", "100": "vent", "101": "smallpump"}
+    if not depot:
+        expected_links.update({"44": "71", "71": "44"})
+        fixed.update({"44": "securesteelcabinet", "71": "tsm_fabricator",
+                      "72": "tsm_fabricator_quality", "73": "tsm_fabricator_skin"})
+    require(linked == expected_links, "Room links")
+    require(all(parts[k].get("identifier") == item for k, item in fixed.items()), "Missing utilities")
     for gap, door, rect in (("79", "53", "332,120,24,208"), ("80", "54", "-757,120,24,208")):
         require(parts[gap].tag == "Gap" and parts[gap].get("IsDisabled") == "false"
                 and parts[gap].get("rect") == parts[door].get("rect") == rect
@@ -97,25 +110,70 @@ def check_layout(room, prefabs):
                 "83": ("72", "power_in", "46"), "84": ("71", "power_in", "46"),
                 "102": ("46", "power", "98"), "103": ("99", "power_in", "98"),
                 "104": ("101", "power_in", "98")}
+    if depot:
+        del expected["83"], expected["84"]
     require(wires == set(edges) == set(expected) and all(
         sorted(edges[k]) == [("0", a, port), ("1", b, "power")] for k, (a, port, b) in expected.items()),
         "Invalid power connections")
 
 
+def check_depot_equipment(parts, prefabs):
+    occupied = []
+    for number, (key, bounds, _) in EQUIPMENT.items():
+        item = parts[number]
+        require(item.get("identifier") == key and item.get("AllowSwapping") == str(key == DEPOT_SLOT)
+                and item.get("Tags") == prefabs[key].get("tags") and item.get("linked") is None,
+                "Invalid depot equipment")
+        rect = tuple(map(int, item.get("rect").split(",")))
+        require(rect == bounds, "Depot footprint changed")
+        x, y, w, h = rect
+        for a, b, c, d in occupied:
+            require(x+w <= a or a+c <= x or y-h >= b or b-d >= y, "Overlapping depot equipment")
+        occupied.append(rect)
+        bin_node = item.find("ItemContainer")
+        if key in {"tsmhh_depot_" + k for k in LOCKERS}:
+            require(bin_node is not None and bin_node.get("contained") == "," * (CAPACITY - 1),
+                    "Depot locker must be empty")
+        else:
+            require(bin_node is None, "Unexpected depot storage")
+
+
 def validate_room(package, roots, techs):
-    module, = roots["Map/Modules.xml"]
-    require(module.get("identifier") == MODULE and module.get("modulefile") == "%ModDir%/" + ROOM_PATH
-            and module.find("RequiredResearch").get("identifier") == "engineering"
-            and module.get("MaxCountPerCategory") == "1", "Invalid construction gate")
+    settings = read_modules(package.parent)
+    specs = {"manufacturing": (ROOM_PATH, "engineering"), "depot": (DEPOT_PATH, "tsmhh_forming")}
+    modules = roots["Map/Modules.xml"]
+    require(len(modules) == len(settings) == len(specs) and specs.keys() == settings.keys(),
+            "Invalid module inventory")
+    for module, (name, (path, gate)) in zip(modules, specs.items()):
+        require(module.get("identifier") == "tsmhh_" + name + "_module"
+                and module.get("modulefile") == "%ModDir%/" + path
+                and module.find("RequiredResearch").get("identifier") == gate
+                and module.get("MaxCountPerCategory") == "1", "Invalid construction gate")
     prefabs = {n.get("identifier"): n for n in roots["Map/RoomItems.xml"]}
+    extra = {"tsmhh_depot_" + key: "tsmhh_" + key for key in UPGRADES}
     expected = {key + "_insert": key for key in techs}
+    expected.update(extra)
+    bins = {"tsmhh_depot_" + key for key in LOCKERS}
     swaps = roots["Map/SwappableInfos.xml"]
     require(len(swaps) == len(expected) and {n.get("SwappableItem"): n.get("RequiredTechnology") for n in swaps} == expected
-            and set(prefabs) == {RECEIVER, DESK, SLOT, *expected}, "Invalid swap gate")
+            and len(prefabs) == len(roots["Map/RoomItems.xml"])
+            and set(prefabs) == {RECEIVER, DESK, SLOT, DEPOT_SLOT, *bins, *expected}, "Invalid swap gate")
+    for empty, family in ((SLOT, SWAP), (DEPOT_SLOT, DEPOT_SWAP)):
+        stub = prefabs[empty]
+        swap = stub.find("SwappableItem")
+        require(swap is not None and swap.get("swapidentifier") == family
+                and swap.get("price") == "0" and swap.get("canbebought") == "false"
+                and stub.find("ItemContainer") is None and stub.find("WorkstationComponent") is None,
+                "Invalid empty bay")
+    costs = {entry.get("identifier"): entry.get("cost") for entry in roots["Items.xml"].iter("CatalogItem")}
     for key, tech in expected.items():
         part = prefabs[key]
         swap = part.find("SwappableItem")
-        require(swap.get("swapidentifier") == SWAP and swap.get("replacementonuninstall") == SLOT
+        family, empty = (DEPOT_SWAP, DEPOT_SLOT) if key in extra else (SWAP, SLOT)
+        require(swap.get("price") == costs[tech + "_bench"], "Stale generated catalog or swap price")
+        require(swap.get("swapidentifier") == family and swap.get("replacementonuninstall") == empty
+                and swap.get("canbebought") == "true"
+                and swap.get("blockedsubmarinetypes") == "Player"
                 and part.find("ItemContainer") is None, "Unsafe uninstall")
         station = roots["Items.xml"].find(f"Item[@identifier='{tech}_bench']/WorkstationComponent")
         require(geometry(part.find("WorkstationComponent")) == geometry(station), "Room recipe drift")
@@ -136,9 +194,29 @@ def validate_room(package, roots, techs):
                 and output.get("DisplayNameTag") == ("tsmhh.recipe.bulklot" if count == 4 else None)
                 and [(n.get("item"), n.get("amount")) for n in recipe.findall("ConsumedItem")] ==
                 [("steel", str(count * 2)), ("plastic", str(count))], "Room supply project")
+    plan = load(package.parent, "production_index")
+    groups = storage_groups(plan["lines"], plan["recipes"])
+    for group, contents in groups.items():
+        storage = prefabs["tsmhh_depot_" + group].find("ItemContainer")
+        require(storage.get("capacity") == str(CAPACITY) and storage.get("autofill") == "false"
+                and storage.find("Containable").get("items").split(",") == contents,
+                "Invalid depot storage rules")
     try:
-        room = ET.fromstring(gzip.decompress((package / ROOM_PATH).read_bytes()))
+        room, depot = (ET.fromstring(gzip.decompress((package / path).read_bytes()))
+                       for path in (ROOM_PATH, DEPOT_PATH))
     except (OSError, EOFError, ET.ParseError) as error:
         raise ValueError("Invalid compressed module") from error
+    for key, layout in (("manufacturing", room), ("depot", depot)):
+        require(layout.get("name") == (package / settings[key]["file"]).stem,
+                "Saved module name differs from registered file")
+        require(layout.get("price") == str(settings[key]["price"])
+                and layout.get("MaxCount") == str(settings[key]["limit"]),
+                "Construction terms differ from module header")
+    prefabs_all = {n.get("identifier"): n for n in roots["Items.xml"]}
+    require(not prefabs_all.keys() & prefabs.keys(), "Duplicate room prefab")
+    prefabs_all.update(prefabs)
     check_layout(room, prefabs)
+    check_layout(depot, prefabs_all, depot=True)
+    expected_depot = depot_layout(room, settings["depot"], prefabs_all)
+    require(geometry(expected_depot) == geometry(depot), "Stale depot layout. Run python tools/generate.py")
     return set(LABELS) | {f"{prefix}.{i}" for i in prefabs for prefix in ("entityname", "entitydescription")}
