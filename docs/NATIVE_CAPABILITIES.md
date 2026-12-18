@@ -1,5 +1,14 @@
 # 原生能力与检查入口
 
+## 0.3.3 · 运行验证
+
+- 整包启用先调 TryReOrderPackagesToMatchDependencies，再调 SetRegular。强行把附属包放在 DLC 下方可能导致加载目录时 OutpostCatalog 尚未注册。清单已声明 Above。
+- 两端插件经 LoadFile 和 FinalizeLoad 初始化。ResearchManager 读回未完成的课题，补上最后一点，完成后再读回。ResourceGenerator.Tick 结算单个工位，可观察库存和配方开关。
+- 在专服新战役里检查 HasAllPrerequisites、HasRequiredResearch 和 CanSwapSubmarineItem。脚本从工作台 XML 创建生成器并设置 IsActive。研究点由工作台产生。实际派工、换装操作和扣费另测。
+- GameSession.Save 生成战役 XML，MultiPlayerCampaign.LoadNew 恢复地图、研究和两站账本。详见[本轮结果](TEST_REPORT.md)。
+
+## 原生数据入口
+
 本表来自本机安装的 XML 以及客户端、专服程序集。版本见[测试记录](TEST_REPORT.md)。路径以 DLC 的 Content 目录为起点。
 
 | 功能 | 检查位置 | 观察与边界 |

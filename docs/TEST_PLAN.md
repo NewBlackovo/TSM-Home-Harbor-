@@ -18,6 +18,21 @@ pwsh -NoProfile -File tools/native.ps1 -Game $game -Target Server -Tsm $tsm
 
 [安装核对](../tools/check_install.py)读取清单、科技、物资、原包产物和贴图边界。[原生解析](../tools/native.ps1)还会注册本地预制体，检查研究、目录与隔离资源账。新增项目还检查舱室引用、两侧接口、施工门槛、原生换装价格与回退空位。两者均不启动战役。源文件对照步骤见[制造间复验](MANUFACTURING_ROOM.md)。
 
+## 完整 DLC 生产和战役脚本
+
+完整插件需有清单、PluginInfo、对应平台程序集与 Content，单独的 Content 目录只能用于参考核对。以下命令要在上面两个路径检查无误后运行。LuaCs 参数也指向含 filelist.xml 的目录。
+
+```powershell
+$lua = Join-Path $game 'LocalMods/LuaCsForBarotrauma'
+pwsh -NoProfile -File tools/world_step.ps1 -Game $game -Target Client -Tsm $tsm
+pwsh -NoProfile -File tools/world_step.ps1 -Game $game -Target Server -Tsm $tsm
+pwsh -NoProfile -File tools/campaign_native.ps1 -Game $game -Tsm $tsm -LuaCs $lua -Matrix
+```
+
+- [生产循环](../tools/world_step.ps1)会先运行同一端的 native.ps1。对每种成品分别核对备料、开关、缺料、两种工位、库存暂停、读回和取走后再产。只执行单台生成器的 Tick。
+- [战役脚本](../tools/campaign_native.ps1)需要临时目录有足够空间复制游戏内容、DLC、TSM 和 LuaCs。它跳过已有存档和设置，复制仓库 package，用[独立进程](../tools/campaign_case.ps1)执行各组合，退出后移除本次副本。默认只跑完整组合，`-Matrix` 另跑停用附属包、缺 DLC、缺 TSM 和两者都缺。缺依赖通过不启用相应包来模拟。
+- 专服按清单自动排序。全量时附属包须在 DLC 上方。脚本新建战役，设置首站归属和工位激活，逐项检查工程、课题、换装、两站库存与战役 XML 读回。无网络监听和用户操作。请继续按下方清单实测游戏界面、购买、居民、交货、完整航程与联机。
+
 ## 专服本体舱室复验
 
 在独立进程中运行两次。单舱覆盖装卸、库存、XML 读回。双侧模式用相同舱室做邻舱，主动绕开建设数量限制，只检查物理连接。

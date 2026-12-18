@@ -1,0 +1,43 @@
+#Requires -Version 7.2
+# HH-01, HH-02, HH-04, HH-07, HH-09, HH-10, HH-11, HH-12
+# Copy only test inputs. GameServer can create settings even without Start().
+param(
+    [Parameter(Mandatory)][string]$Game,
+    [Parameter(Mandatory)][string]$Tsm,
+    [Parameter(Mandatory)][string]$LuaCs,
+    [switch]$Matrix
+)
+$ErrorActionPreference = 'Stop'
+$source = (Resolve-Path -LiteralPath $Game).Path
+$root = [IO.Path]::GetFullPath([IO.Path]::GetTempPath())
+$name = 'tsmhh-' + [guid]::NewGuid().ToString('N')
+$fixture = (New-Item -ItemType Directory -Path (Join-Path $root $name)).FullName
+try {
+    foreach ($dir in 'LocalMods','Data','Data/Saves','Submarines/Downloaded','DLC') {
+        $null = New-Item -ItemType Directory -Path (Join-Path $fixture $dir) -Force
+    }
+    Get-ChildItem -LiteralPath $source -File | Where-Object Extension -in '.dll','.json' |
+        Copy-Item -Destination $fixture
+    foreach ($entry in 'Content','x64','DLC/Home & Harbor','Data/DLCCoverArt',
+        'Data/campaignsettings.xml','Data/dlc_catalog.xml','Data/forbiddenwordlist.txt',
+        'Data/karmasettings.xml','Data/languageoptions.xml','Data/permissionpresets.xml',
+        'Data/permissionpresets_player.xml','Data/PublicKey.dat') {
+        Copy-Item -LiteralPath (Join-Path $source $entry) -Destination (Join-Path $fixture $entry) -Recurse
+    }
+    Copy-Item -LiteralPath $Tsm -Destination "$fixture/LocalMods/TSM" -Recurse
+    Copy-Item -LiteralPath $LuaCs -Destination "$fixture/LocalMods/LuaCsForBarotrauma" -Recurse
+    Copy-Item -LiteralPath "$PSScriptRoot/../package" -Destination "$fixture/LocalMods/TSMHomeHarbor" -Recurse
+    $cases = if ($Matrix) { 'Control','NoDlc','NoTsm','Neither','Full' } else { 'Full' }
+    foreach ($case in $cases) {
+        # Each package list needs a fresh process with no registered plugins.
+        & pwsh -NoProfile -File "$PSScriptRoot/campaign_case.ps1" -Fixture $fixture -Case $case
+        if ($LASTEXITCODE) { throw "Campaign test failed ($case)" }
+    }
+} finally {
+    $actual = Get-Item -LiteralPath $fixture -Force
+    if ($actual.Parent.FullName -ne [IO.Path]::TrimEndingDirectorySeparator($root) -or
+        $actual.Name -ne $name -or ($actual.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+        throw 'Unexpected test directory. Skipping cleanup.'
+    }
+    Remove-Item -LiteralPath $actual.FullName -Recurse -Force
+}

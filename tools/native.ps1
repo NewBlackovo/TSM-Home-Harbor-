@@ -34,12 +34,31 @@ if ($Target -eq 'Client') {
     $null = [Reflection.Assembly]::LoadFrom((Join-Path $Game 'MonoGame.Framework.Windows.NetStandard.dll'))
 }
 $base = [Reflection.Assembly]::LoadFrom((Join-Path $Game "$assembly.dll"))
+$flags = [Reflection.BindingFlags]'Public,NonPublic,Instance'
+$packageCtor = $base.GetType('Barotrauma.RegularPackage', $true).GetConstructors($flags)[0]
 if (!$BaseOnly) {
     $dll = Join-Path $Game "DLC/Home & Harbor/Windows/net8.0/HomeAndHarbor$Target.dll"
     if (!(Test-Path -LiteralPath $dll -PathType Leaf)) {
         throw "Home & Harbor $Target assembly missing. Install the DLC for the full check. -BaseOnly checks the base game and TSM only."
     }
-    $dlc = [Reflection.Assembly]::LoadFrom($dll)
+    # Research.OnFinished uses the game's plugin services. Let the installed
+    # DLC initialize them through its own plugin rather than loading a bare DLL.
+    $dlcFile = Join-Path $Game 'DLC/Home & Harbor/filelist.xml'
+    $dlcManifest = [Xml.Linq.XDocument]::Load($dlcFile)
+    if ($dlcManifest.Root.Attribute('steamappid').Value -ne '3714450') { throw 'Wrong DLC package' }
+    $harbor = $packageCtor.Invoke(@($dlcManifest, [string]$dlcFile))
+    $plugin = $harbor.AllFiles | Where-Object { $_.GetType().Name -eq 'PluginInfoFile' }
+    if ($harbor.FatalLoadErrors.Count -or @($plugin).Count -ne 1 -or
+        [IO.Path]::GetFullPath([string]$plugin.MainPluginInfo.AssemblyPath) -ne $dll) {
+        throw "Unexpected Home & Harbor $Target plugin"
+    }
+    $plugin.LoadFile()
+    $plugin.FinalizeLoad()
+    $loader = $base.GetType('Barotrauma.Plugins.PluginLoader', $true)
+    $loaded = $loader.GetProperty('LoadedPlugins', [Reflection.BindingFlags]'Public,NonPublic,Static').GetValue($null)
+    $dlc = ($loaded | Where-Object Info -eq $plugin).Assembly
+    if (!$dlc -or [IO.Path]::GetFullPath($dlc.Location) -ne $dll) { throw 'DLC initialization failed' }
+    Write-Output "$Target Home & Harbor $($dlc.GetName().Version) plugin initialized"
 }
 $pack = Join-Path $PSScriptRoot '../package'
 $manifest = [Xml.Linq.XElement]::Load((Join-Path $pack 'filelist.xml'))
@@ -50,7 +69,6 @@ if ($base.GetName().Version.ToString() -ne $manifest.Attribute('gameversion').Va
 Write-Output "$Target $($base.GetName().Version), TSM $($approval.tsm), add-on $($manifest.Attribute('modversion').Value)"
 $depType = $base.GetType('Barotrauma.ContentPackage+Dependency', $true)
 $condType = $base.GetType('Barotrauma.ContentPackage+FileConditional', $true)
-$flags = [Reflection.BindingFlags]'Public,NonPublic,Instance'
 $condition = $condType.GetConstructors($flags)[0].Invoke((, $manifest.Element("FileGroup").Element("Conditional")))
 $dependencies = foreach ($node in $manifest.Elements('Dependency')) {
     $depType.GetConstructors($flags)[0].Invoke(@($null, $node.psobject.BaseObject))
@@ -69,7 +87,6 @@ Write-Output "$Target dependency matrix OK"
 # All registrations are in this test process, with no active campaign or save.
 $contentCtor = $base.GetType('Barotrauma.ContentXElement', $true).GetConstructors($flags)[0]
 $file = Join-Path $pack 'filelist.xml'
-$packageCtor = $base.GetType('Barotrauma.RegularPackage', $true).GetConstructors($flags)[0]
 $package = $packageCtor.Invoke(@([Xml.Linq.XDocument]::Load($file), [string]$file))
 if ($package.FatalLoadErrors.Count -or $package.Dependencies.Count -ne 2 -or
     @($package.AllFiles).Count -ne 9) { throw 'Unexpected content manifest' }
@@ -284,21 +301,45 @@ foreach ($mapping in $mappings.Elements()) {
 if ($checked.Count -ne $stations.Count) { throw 'Missing room upgrades' }
 Write-Output "$Target manufacturing room, 2 doors, 2 fixed stations, 1 bay and $($checked.Count) upgrades OK"
 
-# The campaign-specific completion callback needs a live session. Stop one point short.
-$researchType = $dlc.GetType('HomeAndHarbor.Research',$true)
-$createResearch = $researchType.GetConstructors($flags) | Where-Object { $_.GetParameters().Length -eq 2 }
-$loadResearch = $researchType.GetConstructors($flags) | Where-Object { $_.GetParameters().Length -eq 1 }
+# HH-02 / HH-07. Exercise the complete manager lifecycle in memory. Selection
+# here is an API call, not the UI. HasAllPrerequisites additionally needs an
+# active campaign map and staffed generators for its tier check.
+$managerType = $dlc.GetType('HomeAndHarbor.ResearchManager', $true)
+$newManager = $managerType.GetConstructors($flags)[0]
+$manager = $newManager.Invoke((, [Xml.Linq.XElement]::Parse('<ResearchManager/>')))
+$technologies = @{}
 foreach ($tech in $techType::Prefabs) {
-    if (!([string]$tech.Identifier).StartsWith('tsmhh_')) { continue }
-    $research = $createResearch.Invoke(@($tech.psobject.BaseObject, $false))
+    $technologies.Add([string]$tech.Identifier, $tech)
+}
+$sequence = @('powergrid','engineering') + @($lines | ForEach-Object { 'tsmhh_' + $_.key })
+foreach ($key in $sequence) {
+    $tech = $technologies[$key]
+    if (!$tech -or $manager.IsFinished($tech)) { throw "Unexpected initial research: $key" }
+    foreach ($pre in $tech.Prerequisites) {
+        foreach ($identifier in $pre.Identifiers) {
+            if (!$manager.IsFinished($identifier)) { throw "Missing $identifier before $key" }
+        }
+    }
+    $manager.SelectActiveResearch($tech)
+    if ($manager.ActiveResearch.Progress -ne 0) { throw "Nonzero starting progress: $key" }
     $points = [int]$tech.Cost - 1
-    if ($research.Progress -ne 0 -or $research.AddProgress($points) -ne 0) { throw 'Unexpected research progress' }
-    $copy = $loadResearch.Invoke((, $research.Save()))
-    if ($copy.Progress -ne $points -or $copy.IsFinished -or $copy.Prefab.Identifier -ne $tech.Identifier) {
-        throw 'Research save mismatch'
+    $manager.AddResearchPoints($points)
+    $manager = $newManager.Invoke((, $manager.Save()))
+    if ($manager.ActiveResearch.Prefab.Identifier -ne $tech.Identifier -or
+        $manager.ActiveResearch.Progress -ne $points -or $manager.IsFinished($tech)) {
+        throw "Partial research reload failed: $key"
+    }
+    $manager.AddResearchPoints(1)
+    if (!$manager.IsFinished($tech) -or $manager.ActiveResearch) { throw "Final point failed: $key" }
+    $manager = $newManager.Invoke((, $manager.Save()))
+    if (!$manager.IsFinished($tech.Identifier) -or $manager.ActiveResearch) {
+        throw "Finished research reload failed: $key"
     }
 }
-Write-Output "$Target partial research round trips OK"
+foreach ($key in $sequence) {
+    if (!$manager.IsFinished($technologies[$key])) { throw "Lost research: $key" }
+}
+Write-Output "$Target $($sequence.Count) in-memory research completions OK (partial reload, final point, finished reload)"
 
 $conversion = $dlc.GetType('HomeAndHarbor.ResourceGenerator+ConvertedItem', $true)
 $read = $conversion.GetMethod('FromXml', [Reflection.BindingFlags]'Static,Public,NonPublic')
