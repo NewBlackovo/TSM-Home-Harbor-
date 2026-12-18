@@ -196,9 +196,9 @@
           <ConsumedItem item="plastic" amount="1"/>
           <ProducedItem item="tsmhh_supplylot" Amount="1"/>
         </ConvertItem>
-        <ConvertItem resource="goods_mining" OutputResource="workstation_goods" EnabledByDefault="false">
-          <ConsumedItem item="steel" amount="2"/>
-          <ConsumedItem item="plastic" amount="1"/>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_metalcrate" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="2"/>
           <ProducedItem item="tsm_metalcrate" Amount="1"/>
         </ConvertItem>
       </ResourceGenerator>
@@ -1316,7 +1316,7 @@
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_grenade_mag" condition="eq 0"/>
-          <ConsumedItem item="tsmhh_supplylot" amount="7"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="10"/>
           <ProducedItem item="tsm_grenade_mag" Amount="1"/>
         </ConvertItem>
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">

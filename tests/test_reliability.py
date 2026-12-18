@@ -40,6 +40,7 @@ class FlowTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.benches = production("Items.xml")
+        cls.crate = cls.benches.pop("tsm_metalcrate")
         cls.room = production("Map/RoomItems.xml")
         cls.cost = {k: n for line in load(ROOT, "industry") for k, n in line["products"].items()}
 
@@ -72,14 +73,28 @@ class FlowTests(unittest.TestCase):
                 self.assertEqual(stock, {LOT: price - 1})
 
     def test_first_batch_and_stack_boundaries(self):
-        self.assertEqual(sum(self.cost.values()), 870)
+        self.assertEqual(sum(self.cost.values()), 873)
         self.assertEqual((min(self.cost.values()), max(self.cost.values())), (1, 20))
         self.assertEqual(self.cost["tsm_weaponbackpack_new"], 3)
         for route in ("Items.xml", "Map/RoomItems.xml"):
             xml = ET.parse(ROOT / "package" / route)
-            supply, = [r for r in xml.iter("ConvertItem") if r.find("ProducedItem").get("item") == LOT]
-            self.assertEqual({n.get("item"): int(n.get("amount")) for n in supply.findall("ConsumedItem")},
-                             {"steel": 2, "plastic": 1})
+            supply = [r for r in xml.iter("ConvertItem") if r.find("ProducedItem").get("item") == LOT]
+            sizes = [int(r.find("ProducedItem").get("Amount")) for r in supply]
+            self.assertEqual(sizes, [1] if route == "Items.xml" else [1, 4])
+            for count, recipe in zip(sizes, supply):
+                self.assertEqual({n.get("item"): int(n.get("amount")) for n in recipe.findall("ConsumedItem")},
+                                 {"steel": 2 * count, "plastic": count})
+
+    def test_empty_crate_debit_cap_and_restock(self):
+        stock = {LOT: 1}
+        self.assertFalse(settle(self.crate, stock))
+        stock[LOT] += 3
+        self.assertTrue(settle(self.crate, stock))
+        self.assertFalse(settle(self.crate, stock))
+        self.assertEqual(stock, {LOT: 2, "tsm_metalcrate": 1})
+        del stock["tsm_metalcrate"]
+        self.assertTrue(settle(self.crate, stock))
+        self.assertEqual(stock, {LOT: 0, "tsm_metalcrate": 1})
 
     def test_public_guide_includes_no_local_labels(self):
         page = render()
@@ -105,7 +120,7 @@ class PeerTests(unittest.TestCase):
     def test_same_content_different_line_endings(self):
         path = self.peer / "Items.xml"
         path.write_bytes(path.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
-        self.assertIn("11 files match", check(self.archive, self.pack, self.peer))
+        self.assertIn("14 files match", check(self.archive, self.pack, self.peer))
 
     def test_divergent_client(self):
         path = self.peer / "Technologies.xml"

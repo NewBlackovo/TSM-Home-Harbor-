@@ -1,5 +1,9 @@
 # 原生能力与检查入口
 
+## 0.4.0 · 1.29.5.0
+
+新版插件初始化需要对应安装目录的签名公钥。按清单和平台匹配插件后再跑完整战役。已复验原生建造、角色指派、物资落柜、压缩存档、研究消息和 XML 事件，证据见[站点](STATION.md)、[存读与权限](PERSISTENCE.md)、[调拨](DISPATCH.md)。实测 lte 1 在库存 0、1、2 上依次为真、真、假。成品和空箱继续使用 eq 0。
+
 ## 0.3.3 · 运行验证
 
 - 整包启用先调 TryReOrderPackagesToMatchDependencies，再调 SetRegular。强行把附属包放在 DLC 下方可能导致加载目录时 OutpostCatalog 尚未注册。清单已声明 Above。

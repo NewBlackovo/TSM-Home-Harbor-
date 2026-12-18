@@ -20,6 +20,7 @@ LABELS = {
     "tsmhh.label.research": ("科研", "Research"),
     "tsmhh.label.receiving": ("备料收货", "Supply"),
     "tsmhh.label.bay": ("工位", "Bay"),
+    "tsmhh.recipe.bulklot": ("军需料包（批量）", "Supply lots (bulk)"),
 }
 
 
@@ -56,8 +57,8 @@ def render_room(items, lines, texts):
     room = ET.Element("Items")
     stations = {i.get("identifier"): i.find("WorkstationComponent") for i in items}
     receiver = cabinet(room, texts, RECEIVER, ("备料收货柜", "Supply locker"), (
-        "20 格固定柜。派一名居民并开启备料。换装时保留柜存，生产前请为成品留出空格。",
-        "Fixed 20-slot locker. Assign one resident and enable supply lots. Leave space for goods. Contents stay during swaps."),
+        "20 格固定柜。派一名居民，每步选单份或批量 4 份。每份用 2 钢和 1 塑料。换装保留库存，留空格收货。",
+        "20-slot locker. Assign one resident. Choose 1 or 4 lots per step at 2 steel and 1 plastic each. Leave space for goods. Contents stay during swaps."),
         "156,203,165,255", "locker,container,outpostengcab,workstation")
     container = ET.SubElement(receiver, "ItemContainer", capacity="20", slotsperrow="5",
                               canbeselected="true", hideitems="true", autofill="false",
@@ -70,6 +71,13 @@ def render_room(items, lines, texts):
     for recipe in list(generator):
         if recipe.find("ProducedItem").get("item") != "tsmhh_supplylot":
             generator.remove(recipe)
+    # Keep single-lot production available for small orders. Use the same ledger
+    # and unit cost for bulk orders, with one conversion per tick across both.
+    bulk = deepcopy(generator[0])
+    for source in bulk.findall("ConsumedItem"):
+        source.set("amount", str(4 * int(source.get("amount"))))
+    bulk.find("ProducedItem").attrib.update(Amount="4", DisplayNameTag="tsmhh.recipe.bulklot")
+    generator.append(bulk)
     receiver.append(prep)
 
     empty = cabinet(room, texts, SLOT, ("军工安装位", "Production bay"), (

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "orders": [
+    {
+      "key": "reserve",
+      "item": "tsmhh_supplylot",
+      "quantity": 2,
+      "reward": 320,
+      "brief": {
+        "zh": "换防队的补给箱进了水，下一班运输艇就要开了。",
+        "en": "The relief watch leaves on the next transport. Their supply case flooded."
+      }
+    }
+  ]
+}

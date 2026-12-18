@@ -126,8 +126,16 @@ def validate_room(package, roots, techs):
     require(cabinet.get("capacity") == "20" and cabinet.get("autofill") == "false"
             and set(cabinet.find("Containable").get("items").split(",")) == outputs | {"tsmhh_supplylot"},
             "Unexpected receiving whitelist")
-    require([n.get("item") for n in prefabs[RECEIVER].iter("ProducedItem")] == ["tsmhh_supplylot"],
-            "Room supply project")
+    supply = prefabs[RECEIVER].find("WorkstationComponent/ResourceGenerator")
+    require(supply.get("MaximumRecipesPerTick") == "1" and len(supply) == 2, "Room supply projects")
+    for recipe, count in zip(supply, (1, 4)):
+        output = recipe.find("ProducedItem")
+        require(recipe.get("resource") == "goods_mining" and recipe.get("OutputResource") == "workstation_goods"
+                and recipe.get("EnabledByDefault") == "false" and output is not None
+                and output.get("item") == "tsmhh_supplylot" and output.get("Amount") == str(count)
+                and output.get("DisplayNameTag") == ("tsmhh.recipe.bulklot" if count == 4 else None)
+                and [(n.get("item"), n.get("amount")) for n in recipe.findall("ConsumedItem")] ==
+                [("steel", str(count * 2)), ("plastic", str(count))], "Room supply project")
     try:
         room = ET.fromstring(gzip.decompress((package / ROOM_PATH).read_bytes()))
     except (OSError, EOFError, ET.ParseError) as error:

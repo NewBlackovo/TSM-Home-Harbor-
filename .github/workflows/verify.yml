@@ -14,6 +14,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
+      - name: Rebuild production, orders and reference tables
+        run: |
+          python tools/generate.py
+          git diff --exit-code -- package docs/INDUSTRY.md docs/PRODUCTS.md
       - name: Check generated XML and industry documentation
         run: python tools/build.py
       - name: Build offline research guide with public IDs only

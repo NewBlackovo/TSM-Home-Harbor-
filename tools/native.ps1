@@ -1,4 +1,4 @@
-# Run each target in a fresh PowerShell 7 process. No game session is started.
+# Run each target in a fresh PowerShell 7 process. No round or campaign is started.
 # -BaseOnly skips Home & Harbor entirely. See room_native.ps1 for the .sub checks.
 param(
     [Parameter(Mandatory)][string]$Game,
@@ -46,7 +46,18 @@ if (!$BaseOnly) {
     $dlcFile = Join-Path $Game 'DLC/Home & Harbor/filelist.xml'
     $dlcManifest = [Xml.Linq.XDocument]::Load($dlcFile)
     if ($dlcManifest.Root.Attribute('steamappid').Value -ne '3714450') { throw 'Wrong DLC package' }
-    $harbor = $packageCtor.Invoke(@($dlcManifest, [string]$dlcFile))
+    # Signed plugin packages resolve the game's Data/PublicKey.dat relative to
+    # the process directory. Keep the user's PowerShell location untouched.
+    $oldDirectory = [Environment]::CurrentDirectory
+    try {
+        [Environment]::CurrentDirectory = $Game
+        if ($dlcManifest.Root.Attribute('gameversion').Value -ne $base.GetName().Version.ToString()) {
+            throw 'DLC targets another game build. Verify station delivery on a matching installation.'
+        }
+        $harbor = $packageCtor.Invoke(@($dlcManifest, [string]$dlcFile))
+    } finally {
+        [Environment]::CurrentDirectory = $oldDirectory
+    }
     $plugin = $harbor.AllFiles | Where-Object { $_.GetType().Name -eq 'PluginInfoFile' }
     if ($harbor.FatalLoadErrors.Count -or @($plugin).Count -ne 1 -or
         [IO.Path]::GetFullPath([string]$plugin.MainPluginInfo.AssemblyPath) -ne $dll) {
@@ -89,7 +100,7 @@ $contentCtor = $base.GetType('Barotrauma.ContentXElement', $true).GetConstructor
 $file = Join-Path $pack 'filelist.xml'
 $package = $packageCtor.Invoke(@([Xml.Linq.XDocument]::Load($file), [string]$file))
 if ($package.FatalLoadErrors.Count -or $package.Dependencies.Count -ne 2 -or
-    @($package.AllFiles).Count -ne 9) { throw 'Unexpected content manifest' }
+    @($package.AllFiles).Count -ne @($manifest.Element("FileGroup").Elements() | Where-Object { $_.Attribute("file") }).Count) { throw 'Unexpected content manifest' }
 $itemFiles = @($package.AllFiles | Where-Object { $_.GetType().Name -eq 'ItemFile' })
 if ($itemFiles.Count -ne 2) { throw 'Expected two item files' }
 $roomItems = [Xml.Linq.XElement]::Load((Join-Path $pack 'Map/RoomItems.xml'))
@@ -169,6 +180,12 @@ $verified = @{}
 foreach ($node in $items.Descendants('ConvertItem')) {
     if ($node.Attribute('resource').Value -ne 'workstation_goods') { continue }
     $id = $node.Element('ProducedItem').Attribute('item').Value
+    if ($id -eq 'tsm_metalcrate') {
+        if ($node.Parent.Parent.Parent.Attribute('identifier').Value -ne 'tsmhh_packingbench' -or
+            $node.Element('ConsumedItem').Attribute('item').Value -ne 'tsmhh_supplylot' -or
+            [int]$node.Element('ConsumedItem').Attribute('amount').Value -ne 2) { throw 'Wrong cargo crate input' }
+        continue
+    }
     $station = 'tsmhh_' + $products[$id].line
     if (!$products.Contains($id) -or $node.Parent.Parent.Parent.Attribute('identifier').Value -ne ($station + '_bench') -or
         [int]$node.Element('ConsumedItem').Attribute('amount').Value -ne $stations[$station].products[$id]) {
@@ -304,6 +321,13 @@ Write-Output "$Target manufacturing room, 2 doors, 2 fixed stations, 1 bay and $
 # HH-02 / HH-07. Exercise the complete manager lifecycle in memory. Selection
 # here is an API call, not the UI. HasAllPrerequisites additionally needs an
 # active campaign map and staffed generators for its tier check.
+# 1.29 checks the current session before crediting points. Create a native
+# non-campaign session. The tier and workstation gates are tested on a real
+# campaign map in campaign_case.ps1, separately from this round trip.
+$sessionCtor = $base.GetType('Barotrauma.GameSession',$true).GetConstructors($flags) |
+    Where-Object { $_.GetParameters().Count -eq 1 -and $_.GetParameters()[0].ParameterType.Name -eq 'SubmarineInfo' }
+$session = $sessionCtor.Invoke((, $null))
+if ($session.Campaign) { throw 'Unexpected campaign fixture' }
 $managerType = $dlc.GetType('HomeAndHarbor.ResearchManager', $true)
 $newManager = $managerType.GetConstructors($flags)[0]
 $manager = $newManager.Invoke((, [Xml.Linq.XElement]::Parse('<ResearchManager/>')))
@@ -360,7 +384,7 @@ foreach ($node in $items.Descendants('ConvertItem')) {
         if ([string]$recipe.ConsumedItems[$i].Item -ne $inputs[$i].Attribute('item').Value -or
             $recipe.ConsumedItems[$i].Amount -ne [int]$inputs[$i].Attribute('amount').Value) { throw 'Bad input' }
     }
-    if ($bench -ne 'tsmhh_packingbench') {
+    if ($expected -ne 'tsmhh_supplylot') {
         $cap = $recipe.Requirements[0]
         if ($recipe.Requirements.Length -ne 1 -or [string]$cap.Item -ne $expected -or
             [string]$cap.Op -ne 'Equals' -or $cap.Comparison -ne 0) { throw "Missing stock limit at $bench" }
@@ -372,17 +396,38 @@ Write-Output "$Target $($hashes.Count) unique native conversions OK"
 # The same project must have the same native identity in the room and the catalog.
 $roomHashes = [Collections.Generic.HashSet[uint32]]::new()
 $roomRecipes = @{}
+$bulk = $null
 foreach ($n in $roomItems.Descendants('ConvertItem')) {
     $r = $read.Invoke($null, @($n.psobject.BaseObject, $n.Parent.Parent.Parent.Attribute('identifier').Value))
     $id = [string]$r.ProducedItems[0].Item
-    if (!$roomHashes.Add($r.GetHash()) -or !$hashes.Contains($r.GetHash()) -or $r.EnabledByDefault -or
+    if (!$roomHashes.Add($r.GetHash()) -or $r.EnabledByDefault) { throw "Unexpected room switch: $id" }
+    if ($id -eq 'tsmhh_supplylot' -and $r.ProducedItems[0].Amount -eq 4) {
+        if ($hashes.Contains($r.GetHash()) -or $r.ProducedItems[0].DisplayNameTag -ne 'tsmhh.recipe.bulklot' -or
+            $r.ConsumedItems.Length -ne 2 -or $r.ConsumedItems[0].Amount -ne 8 -or $r.ConsumedItems[1].Amount -ne 4) {
+            throw 'Invalid bulk supply definition'
+        }
+        $bulk = $r
+        continue
+    }
+    if (!$hashes.Contains($r.GetHash()) -or
         $id -eq 'tsm_metalcrate' -or $catalogRecipes[$id].GetHash() -ne $r.GetHash()) {
         throw "Unexpected room conversion: $id"
     }
     $roomRecipes.Add($id, $r)
 }
-if ($roomHashes.Count -ne ($products.Count + 1)) { throw 'Missing room project' }
-Write-Output "$Target $($roomHashes.Count) matching room conversions OK"
+if (!$bulk -or $roomHashes.Count -ne ($products.Count + 2)) { throw 'Missing room project' }
+if ($Target -eq 'Client') {
+    # GetItemNameWithAmount uses the DLC crafting layout in addition to our translations.
+    foreach ($text in $harbor.AllFiles | Where-Object { $_.GetType().Name -eq 'TextFile' }) { $text.LoadFile() }
+    $label = $dlc.GetType('HomeAndHarbor.OutpostResourcesUI',$true).GetMethod('GetItemNameWithAmount',
+        [Reflection.BindingFlags]'Public,NonPublic,Static')
+    $normal = $roomRecipes['tsmhh_supplylot']
+    $singleLabel = $label.Invoke($null,@($normal.ProducedItems[0],[single]1,$false)).Value
+    $bulkLabel = $label.Invoke($null,@($bulk.ProducedItems[0],[single]1,$false)).Value
+    if (!$singleLabel -or !$bulkLabel -or $singleLabel -eq $bulkLabel -or
+        !$bulkLabel.Contains($texts::Get('tsmhh.recipe.bulklot').Value)) { throw 'Ambiguous supply amounts' }
+}
+Write-Output "$Target $($roomRecipes.Count) shared conversions plus distinct bulk supply OK"
 
 # This harness calls individual ledger operations. No world tick, live inventory or save file.
 $resourceFile = Join-Path $Game 'DLC/Home & Harbor/Content/Economy/Resources.xml'
@@ -493,7 +538,14 @@ Write-Output "$Target $contests serial last-batch checks OK (room/catalog, two l
 
 # Compare operator behavior with an isolated copy of one item requirement.
 $sampleNode = $items.Descendants('ConvertItem') | Where-Object { $_.Element('Requirement') } | Select-Object -First 1
-foreach ($pair in @{'lte 0'='True,True,True';'lte 1'='False,True,True';'eq 0'='True,False,False'}.GetEnumerator()) {
+# 1.27.0.2 reversed lte. Keep the known regression explicit. All our stock
+# requirements use eq 0, which has the same behavior in both tested versions.
+$operators = @{'lte 0'='True,False,False'; 'lte 1'='True,True,False'; 'eq 0'='True,False,False'}
+if ($dlc.GetName().Version -eq [version]'1.27.0.2') {
+    $operators['lte 0'] = 'True,True,True'
+    $operators['lte 1'] = 'False,True,True'
+}
+foreach ($pair in $operators.GetEnumerator()) {
     $sample = [Xml.Linq.XElement]::new($sampleNode.psobject.BaseObject)
     $sample.Element('Requirement').SetAttributeValue('condition', $pair.Key)
     $rule = $read.Invoke($null, @($sample.psobject.BaseObject, 'probe'))

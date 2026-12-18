@@ -2,11 +2,11 @@
 
 [![构建与检查](https://github.com/NewBlackovo/TSM-Home-Harbor-/actions/workflows/verify.yml/badge.svg)](https://github.com/NewBlackovo/TSM-Home-Harbor-/actions/workflows/verify.yml)
 
-**0.3.3 军工扩展开发版**　六个科研方向、33 项课题、178 种 TSM 成品。可建独立工位，也可扩建军事制造间，通过一个安装位按需换装。第一批补给从单兵装备保障和备料台开始。
+**0.4.0 军需调拨开发版**　六个科研方向、33 项课题、178 种 TSM 成品。可建独立工位，也可扩建军事制造间，通过一个安装位按需换装。制造间可一次备 4 份料包。首次在自有站点随身携带两份，可选择交付给换防队，船队收入 320 马克。
 
-[科研路线和建造成本](docs/INDUSTRY.md) · [按工位查成品](docs/PRODUCTS.md) · [制造间布局](docs/MANUFACTURING_ROOM.md)
+[科研路线和建造成本](docs/INDUSTRY.md) · [按工位查成品](docs/PRODUCTS.md) · [制造间布局](docs/MANUFACTURING_ROOM.md) · [换防队调拨](docs/DISPATCH.md)
 
-Home & Harbor 客户端和专服均通过 178 项生产结算测试。专服隔离新战役已核对逐点解锁和两站库存读回。游戏内购买、实际交货和双客户端联机仍待实测。不要与旧 beta.1 混装。运行 `python tools/guide.py` 可生成离线查询页。
+本体 1.15.40.0、Home & Harbor 1.29.5.0 与 TSM 1.1.341 通过双端生产测试。隔离专服已核对购买、工期、派工、实际落柜、压缩存档和委托结算。完整航程、对话界面和真实联机仍需实玩。不要与旧 beta.1 混装。运行 `python tools/guide.py` 可生成离线查询页。
 
 **仅用于隔离的新战役。** 需要 Barotrauma、Home & Harbor、[T.S.M MISSIONS](https://steamcommunity.com/sharedfiles/filedetails/?id=2852411866) 及其依赖。仓库只提供附属包，暂用游戏内置贴图。
 
@@ -18,7 +18,7 @@ Home & Harbor 客户端和专服均通过 178 项生产结算测试。专服隔�
 
 ## 本地构建
 
-使用 Python 3.8 或更高版本的标准库，在仓库根目录运行。若修改[产线表](data/industry.json)或[基础模板](data/base.xml)，先运行 `python tools/industry.py` 并把输出表格同步到[军工指南](docs/INDUSTRY.md)。
+使用 Python 3.8 或更高版本的标准库，在仓库根目录运行。修改[产线](data/industry.json)、[基础模板](data/base.xml)或[订单](data/orders.json)后运行 `python tools/generate.py`，同步生成 XML、双语和表格。
 
 ```sh
 python -m unittest discover -s tests -v

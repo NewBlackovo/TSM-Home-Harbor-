@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Randomevents>
+  <EventPrefabs>
+    <ScriptedEvent identifier="tsmhh_reserve_order">
+      <CheckDataAction identifier="tsmhh_reserve_state" condition="gt 0">
+        <Success>
+          <GoTo name="tsmhh_done"/>
+        </Success>
+      </CheckDataAction>
+      <WaitForPlayerOwnedOutpostAction recheckperiod="2"/>
+      <TagAction criteria="player" tag="tsmhh_reserve_crew" ignoreincapacitatedcharacters="true"/>
+      <Label name="tsmhh_reserve_watch"/>
+      <WaitAction time="4"/>
+      <CheckItemAction targettag="tsmhh_reserve_crew" recursive="true" applytagtotarget="tsmhh_reserve_carrier" itemidentifiers="tsmhh_supplylot" amount="2">
+        <Failure>
+          <GoTo name="tsmhh_reserve_watch"/>
+        </Failure>
+      </CheckItemAction>
+      <SetDataAction identifier="tsmhh_reserve_state" value="1"/>
+      <ConversationAction text="tsmhh.order.reserve.offer" endeventifinterrupted="true" targettag="tsmhh_reserve_carrier" waitforinteraction="false">
+        <Option text="tsmhh.order.reserve.accept">
+          <CheckItemAction recursive="true" targettag="tsmhh_reserve_carrier" applytagtoitem="tsmhh_reserve_delivery" itemidentifiers="tsmhh_supplylot" amount="2">
+            <Success>
+              <RemoveItemAction targettag="tsmhh_reserve_delivery" itemidentifiers="tsmhh_supplylot" amount="2"/>
+              <SetDataAction identifier="tsmhh_reserve_state" value="3"/>
+              <MoneyAction amount="320"/>
+              <ConversationAction text="tsmhh.order.reserve.paid" targettag="tsmhh_reserve_carrier" waitforinteraction="false"/>
+            </Success>
+            <Failure>
+              <SetDataAction identifier="tsmhh_reserve_state" value="4"/>
+              <ConversationAction text="tsmhh.order.reserve.short" targettag="tsmhh_reserve_carrier" waitforinteraction="false"/>
+            </Failure>
+          </CheckItemAction>
+        </Option>
+        <Option text="tsmhh.order.reserve.decline" endconversation="true">
+          <SetDataAction identifier="tsmhh_reserve_state" value="2"/>
+        </Option>
+      </ConversationAction>
+      <Label name="tsmhh_done"/>
+    </ScriptedEvent>
+  </EventPrefabs>
+  <EventSet identifier="tsmhh_reserve_dispatch" campaign="true" leveltype="outpost" locationtype="playeroutpost" minleveldifficulty="0" maxleveldifficulty="100" additive="true" selectalways="true" chooserandom="false" allowatstart="true" ignorecooldown="true" triggereventcooldown="false">
+    <ScriptedEvent identifier="tsmhh_reserve_order"/>
+  </EventSet>
+</Randomevents>

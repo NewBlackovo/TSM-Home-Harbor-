@@ -19,9 +19,9 @@
           <ConsumedItem item="plastic" amount="1"/>
           <ProducedItem item="tsmhh_supplylot" Amount="1"/>
         </ConvertItem>
-        <ConvertItem resource="goods_mining" OutputResource="workstation_goods" EnabledByDefault="false">
-          <ConsumedItem item="steel" amount="2"/>
-          <ConsumedItem item="plastic" amount="1"/>
+        <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
+          <Requirement item="tsm_metalcrate" condition="eq 0"/>
+          <ConsumedItem item="tsmhh_supplylot" amount="2"/>
           <ProducedItem item="tsm_metalcrate" Amount="1"/>
         </ConvertItem>
       </ResourceGenerator>

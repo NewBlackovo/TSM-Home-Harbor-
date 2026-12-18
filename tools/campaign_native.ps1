@@ -1,5 +1,5 @@
 #Requires -Version 7.2
-# HH-01, HH-02, HH-04, HH-07, HH-09, HH-10, HH-11, HH-12
+# HH-01, HH-02, HH-04, HH-07, HH-09, HH-10, HH-11, HH-12, HH-13
 # Copy only test inputs. GameServer can create settings even without Start().
 param(
     [Parameter(Mandatory)][string]$Game,
@@ -9,6 +9,11 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $source = (Resolve-Path -LiteralPath $Game).Path
+$dlc = [Xml.Linq.XElement]::Load((Join-Path $source 'DLC/Home & Harbor/filelist.xml'))
+$vanilla = [Xml.Linq.XElement]::Load((Join-Path $source 'Content/ContentPackages/Vanilla.xml'))
+if (!$dlc.Attribute('gameversion') -or $dlc.Attribute('gameversion').Value -ne $vanilla.Attribute('gameversion').Value) {
+    throw 'Use a matching game and DLC build for the campaign tests'
+}
 $root = [IO.Path]::GetFullPath([IO.Path]::GetTempPath())
 $name = 'tsmhh-' + [guid]::NewGuid().ToString('N')
 $fixture = (New-Item -ItemType Directory -Path (Join-Path $root $name)).FullName

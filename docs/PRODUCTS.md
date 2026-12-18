@@ -341,6 +341,6 @@
 
 | TSM 标识 | 料包 | 钢 | 塑料 |
 |---|---:|---:|---:|
-| `tsm_grenade_mag` | 7 | 14 | 7 |
+| `tsm_grenade_mag` | 10 | 20 | 10 |
 | `tsm_20_ammo` | 2 | 4 | 2 |
 | `tsm_b_rocket` | 3 | 6 | 3 |

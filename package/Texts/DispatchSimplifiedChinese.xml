@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="Simplified Chinese" translatedname="中文(简体)" nowhitespace="true">
+  <tsmhh.order.reserve.offer>军需调拨 · 换防队的补给箱进了水，下一班运输艇就要开了。现在从你的随身物品交出 2 份军需料包，船队公账可收 320 马克。本单只征集一次，中断或离站后失效。</tsmhh.order.reserve.offer>
+  <tsmhh.order.reserve.accept>交付 2 份军需料包</tsmhh.order.reserve.accept>
+  <tsmhh.order.reserve.decline>保留物资，拒绝调拨</tsmhh.order.reserve.decline>
+  <tsmhh.order.reserve.paid>已签收 2 份军需料包。320 马克已转入船队公账。</tsmhh.order.reserve.paid>
+  <tsmhh.order.reserve.short>随身军需料包已不足 2 份。本单关闭，未扣货也未付款。</tsmhh.order.reserve.short>
+</infotexts>

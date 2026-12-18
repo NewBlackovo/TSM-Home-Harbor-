@@ -140,6 +140,15 @@ def reference_files(content):
     return refs
 
 
+def check_dlc_version(vanilla, harbor):
+    installed = vanilla.get("gameversion")
+    requested = harbor.get("gameversion")
+    require(installed and requested == installed,
+            f"DLC targets game {requested}, installed game is {installed}. "
+            "Install the matching DLC before entering a station. "
+            "Mismatched builds may fail to spawn items even if research loads.")
+
+
 def check(game, tsm, reference_content=None):
     pack = ROOT / "package"
     validate(pack)
@@ -156,6 +165,7 @@ def check(game, tsm, reference_content=None):
         require((dlc / "filelist.xml").is_file(),
                 "Home & Harbor is not installed. For XML-only analysis pass --reference-content PATH.")
         harbor = ET.parse(dlc / "filelist.xml").getroot()
+        check_dlc_version(vanilla, harbor)
         require(harbor.get("steamappid") == manifest[1].get("SteamAppIds"), "DLC mismatch")
         for target in ("Client", "Server"):
             require((dlc / "Windows/net8.0" / f"HomeAndHarbor{target}.dll").is_file(),

@@ -8,8 +8,8 @@
 4. 每项改动关联一个验收编号。先改实现与回归测试，再按索引同步维护文档。执行 README 的两条命令和 git diff --check。具备依赖时另做安装核对与双端解析。
 5. 交接写明实际结果、复现步骤、未知风险、下一次的首个动作。分开记录静态分析、原生解析、单人战役与双客户端证据。
 
-## 0.3 系列的修改入口
+## 0.4 系列的修改入口
 
-先核对 [产线表](data/industry.json)、[审核清单](data/approved.json)和[技术决策](docs/DECISIONS.md)。修改基础目录、备料或料包时改 [base.xml](data/base.xml)。执行 `python tools/industry.py` 重新生成八份 XML，表格同步进[军工指南](docs/INDUSTRY.md)。原包定义签名变化时先重审获取渠道，禁止批量放行。真实战役之外的库存方法测试只能计入隔离测试。
+先核对 [产线表](data/industry.json)、[审核清单](data/approved.json)和[技术决策](docs/DECISIONS.md)。修改基础目录、备料或料包时改 [base.xml](data/base.xml)。委托配置见[订单表](data/orders.json)。执行 `python tools/generate.py` 重新生成十一份 XML，表格同步进[军工指南](docs/INDUSTRY.md)。原包定义签名变化时先重审获取渠道，禁止批量放行。真实战役之外的库存方法测试只能计入隔离测试。
 
 舱室维护见[版本分析](docs/MANUFACTURING_ROOM.md)。仅提交经授权的适配版 .sub。常规构建无需任何源包，二进制舱室按原字节写入。

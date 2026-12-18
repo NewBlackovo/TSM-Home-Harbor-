@@ -1141,7 +1141,7 @@
       "Heavy supply bench"
     ],
     "products": {
-      "tsm_grenade_mag": 7,
+      "tsm_grenade_mag": 10,
       "tsm_20_ammo": 2,
       "tsm_b_rocket": 3
     }

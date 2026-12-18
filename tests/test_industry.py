@@ -57,7 +57,7 @@ class IndustryTests(unittest.TestCase):
         items = ET.fromstring(render()["Items.xml"])
         recipes = items.findall(".//ConvertItem")
         prep = [r for r in recipes if r.get("resource") == "goods_mining"]
-        self.assertEqual(len(prep), 2)
+        self.assertEqual(len(prep), 1)
         lot = prep[0].find("ProducedItem").get("item")
         self.assertIsNotNone(items.find(f"Item[@identifier='{lot}']"))
         outputs = []
@@ -70,6 +70,8 @@ class IndustryTests(unittest.TestCase):
             output = recipe.find("ProducedItem").get("item")
             self.assertEqual(recipe.find("Requirement").attrib, {"item": output, "condition": "eq 0"})
             outputs.append(output)
+        self.assertEqual(outputs.count("tsm_metalcrate"), 1)
+        outputs.remove("tsm_metalcrate")
         self.assertCountEqual(outputs, self.approved.keys())
         self.assertEqual(len(outputs), 178)
 

@@ -33,6 +33,16 @@ class BuildTests(unittest.TestCase):
     def test_both_dependencies_required(self):
         self.reject_change("filelist.xml", 'operator="And"', 'operator="Or"', "AND gate")
 
+    def test_dlc_registration_order(self):
+        self.reject_change("filelist.xml", 'order="Above"', 'order="Below"', "Dependency mismatch")
+
+    def test_commission_drift(self):
+        self.reject_change("Dispatch.xml", 'amount="320"', 'amount="321"', "Stale generated")
+
+    def test_container_cannot_be_dispatched(self):
+        self.reject_change("Items.xml", '<Body width="40" height="27"', '<ItemContainer/><Body width="40" height="27"',
+                           "Unsafe order cargo")
+
     def test_no_recipe_lock(self):
         self.reject_change("Items.xml", "</Items>", "<TechnologyRecipeUnlock /></Items>", "Forbidden")
 

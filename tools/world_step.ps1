@@ -37,6 +37,40 @@ function Invoke-ProductionStep($generator) {
     $shared.Clear()
     $null = $tick.Invoke($generator,@($site,$shared))
 }
+# The bulk project requires a complete 8+4 batch, and must not enable the
+# single-lot switch. Start one plastic short, then supply exactly five batches.
+$mine = $ctor.Invoke(@($oreResource.psobject.BaseObject,$manager,$null))
+$stock = $ctor.Invoke(@($resource.psobject.BaseObject,$manager,$null))
+$ledgers[$prep.ResourceIdentifier] = $mine
+$ledgers[$prep.OutputResource] = $stock
+$locker = New-TestGenerator 'tsmhh_room_receiving'
+$active.SetValue($locker,$true)
+if (!$locker.SetConversionState($bulk.GetHash(),$enabled)) { throw 'Bulk switch failed' }
+$mine.Modify($steel,[single]40)
+$mine.Modify($plastic,[single]3)
+Invoke-ProductionStep $locker
+if ($stock.CountItems($lot) -or $mine.CountItems($steel) -ne 40 -or $mine.CountItems($plastic) -ne 3) {
+    throw 'Partial bulk debit'
+}
+$mine.Modify($plastic,[single]17)
+foreach ($batch in 1..5) {
+    Invoke-ProductionStep $locker
+    if ($stock.CountItems($lot) -ne 4*$batch -or $mine.CountItems($steel) -ne 40-8*$batch -or
+        $mine.CountItems($plastic) -ne 20-4*$batch) { throw 'Bulk balance mismatch' }
+}
+$boxer = New-TestGenerator 'tsmhh_packingbench'
+$crate = $catalogRecipes['tsm_metalcrate']
+$box = $crate.ProducedItems[0].Item
+$active.SetValue($boxer,$true)
+if (!$boxer.SetConversionState($crate.GetHash(),$enabled)) { throw 'Crate switch failed' }
+Invoke-ProductionStep $boxer
+Invoke-ProductionStep $boxer
+if ($stock.CountItems($lot) -ne 18 -or $stock.CountItems($box) -ne 1) { throw 'Crate debit or pause failed' }
+$stock.Modify($box,[single]-1)
+Invoke-ProductionStep $boxer
+if ($stock.CountItems($lot) -ne 16 -or $stock.CountItems($box) -ne 1) { throw 'Crate restock failed' }
+Write-Output "$Target bulk lots (5 x 4), empty crate debit, cap and restock OK"
+
 $tested = 0
 foreach ($id in $products.Keys) {
     $mine = $ctor.Invoke(@($oreResource.psobject.BaseObject,$manager,$null))

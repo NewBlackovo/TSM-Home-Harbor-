@@ -5,7 +5,7 @@
   <entitydescription.tsmhh_dispatch>先在设备维护建备料台。各课题说明列出工位分类和料包用量。</entitydescription.tsmhh_dispatch>
   <tsmhh_dispatch.tooltip>完成工程研究后打开。各工位的课题在 TSM 军工页。</tsmhh_dispatch.tooltip>
   <entityname.tsmhh_packingbench>军需备料台</entityname.tsmhh_packingbench>
-  <entitydescription.tsmhh_packingbench>派一名居民，选军需料包或空货运箱。每批消耗两份钢、一份塑料。</entitydescription.tsmhh_packingbench>
+  <entitydescription.tsmhh_packingbench>派一名居民，用 2 钢和 1 塑料制 1 份料包。切换到空货运箱后每箱用 2 份料包，有箱即停。</entitydescription.tsmhh_packingbench>
   <entityname.tsmhh_supplylot>军需料包</entityname.tsmhh_supplylot>
   <entitydescription.tsmhh_supplylot>全站生产共用，每堆 16 份。高成本项目需两堆，请留在本站。</entitydescription.tsmhh_supplylot>
   <technologycategory.tsmhh_logistics>后勤与舰务</technologycategory.tsmhh_logistics>
@@ -143,17 +143,18 @@
   <entityname.tsmhh_special_bench>特种弹匣工位</entityname.tsmhh_special_bench>
   <entitydescription.tsmhh_special_bench>派一名居民并开启项目。每件需 3 份本站料包，同款在库时暂停。</entitydescription.tsmhh_special_bench>
   <technologyname.tsmhh_heavy>重型弹药保障</technologyname.tsmhh_heavy>
-  <technologydescription.tsmhh_heavy>工程解锁后，在「设备维护」建造重弹工位或在制造间换装。共 3 项，每件消耗 2–7 份军需料包。</technologydescription.tsmhh_heavy>
+  <technologydescription.tsmhh_heavy>工程解锁后，在「设备维护」建造重弹工位或在制造间换装。共 3 项，每件消耗 2–10 份军需料包。</technologydescription.tsmhh_heavy>
   <entityname.tsmhh_heavy_bench>重弹工位</entityname.tsmhh_heavy_bench>
-  <entitydescription.tsmhh_heavy_bench>派一名居民并开启项目。每件需 2–7 份本站料包，同款在库时暂停。</entitydescription.tsmhh_heavy_bench>
+  <entitydescription.tsmhh_heavy_bench>派一名居民并开启项目。每件需 2–10 份本站料包，同款在库时暂停。</entitydescription.tsmhh_heavy_bench>
   <modulecategory.tsmhh_manufacturing>军工</modulecategory.tsmhh_manufacturing>
   <tsmhh.module.manufacturing>TSM 军事制造间</tsmhh.module.manufacturing>
   <tsmhh.module.manufacturing.description>含备料收货柜、基础研究席和 TSM 手动设备。中部左槽可安装一台已研究的专业工位。</tsmhh.module.manufacturing.description>
   <tsmhh.label.research>科研</tsmhh.label.research>
   <tsmhh.label.receiving>备料收货</tsmhh.label.receiving>
   <tsmhh.label.bay>工位</tsmhh.label.bay>
+  <tsmhh.recipe.bulklot>军需料包（批量）</tsmhh.recipe.bulklot>
   <entityname.tsmhh_room_receiving>备料收货柜</entityname.tsmhh_room_receiving>
-  <entitydescription.tsmhh_room_receiving>20 格固定柜。派一名居民并开启备料。换装时保留柜存，生产前请为成品留出空格。</entitydescription.tsmhh_room_receiving>
+  <entitydescription.tsmhh_room_receiving>20 格固定柜。派一名居民，每步选单份或批量 4 份。每份用 2 钢和 1 塑料。换装保留库存，留空格收货。</entitydescription.tsmhh_room_receiving>
   <entityname.tsmhh_room_slot>军工安装位</entityname.tsmhh_room_slot>
   <entitydescription.tsmhh_room_slot>在站点管理中安装一台已研究的专业工位。拆下工位后恢复空位。</entitydescription.tsmhh_room_slot>
   <entityname.tsmhh_outfit_insert>舱内被装工位</entityname.tsmhh_outfit_insert>
@@ -221,7 +222,7 @@
   <entityname.tsmhh_special_insert>舱内特种弹匣工位</entityname.tsmhh_special_insert>
   <entitydescription.tsmhh_special_insert>派一名居民并开启项目。每件需 3 份本站料包，同款在库时暂停。</entitydescription.tsmhh_special_insert>
   <entityname.tsmhh_heavy_insert>舱内重弹工位</entityname.tsmhh_heavy_insert>
-  <entitydescription.tsmhh_heavy_insert>派一名居民并开启项目。每件需 2–7 份本站料包，同款在库时暂停。</entitydescription.tsmhh_heavy_insert>
+  <entitydescription.tsmhh_heavy_insert>派一名居民并开启项目。每件需 2–10 份本站料包，同款在库时暂停。</entitydescription.tsmhh_heavy_insert>
   <entityname.tsmhh_room_research>基础研究席</entityname.tsmhh_room_research>
   <entitydescription.tsmhh_room_research>派一名居民进行基础研究。进阶课题仍需原生进阶设施。</entitydescription.tsmhh_room_research>
 </infotexts>

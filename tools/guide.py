@@ -55,7 +55,9 @@ def render(root=ROOT, tsm=None):
         key = node.get("identifier")
         columns[key[6:]] = texts.findtext("technologycategory." + key, key[6:])
     version = ET.parse(package / "filelist.xml").getroot().get("modversion")
-    data = dict(version=version, lines=lines, columns=columns,
+    dispatch = ET.parse(package / "Texts/DispatchSimplifiedChinese.xml")
+    offers = [node.text for node in dispatch.getroot() if node.tag.endswith(".offer")]
+    data = dict(version=version, lines=lines, columns=columns, offers=offers,
                 names=product_names(tsm, wanted) if tsm else {})
     # Prevent names or identifiers from terminating the script element.
     payload = json.dumps(data, ensure_ascii=True, separators=(",", ":")).replace("<", r"\u003c")
@@ -83,7 +85,7 @@ PAGE = r"""<!doctype html>
 *{box-sizing:border-box}body{margin:auto;background:var(--sea);color:var(--ink);max-width:1640px;padding:28px 3vw 56px}
 header,.bar,.row,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 header{margin-bottom:24px}.tag{color:var(--mint);font:bold 12px/1.5 monospace;letter-spacing:.15em}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,35px);font-weight:650}h2{font-size:21px}
+details{margin-top:12px}summary{cursor:pointer;color:var(--mint)}details p{margin:8px 0}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,35px);font-weight:650}h2{font-size:21px}
 h3{font-size:15px;margin:20px 0 8px}small,.note,footer{color:var(--muted);font-size:13px}
 strong{color:var(--mint)}button,input,select{font:inherit;background:var(--card);border:1px solid var(--edge);
 color:inherit;border-radius:7px;padding:9px 12px;min-width:0}button,select{cursor:pointer}
@@ -130,20 +132,26 @@ aside{padding:15px}#q{flex-basis:100%}#result{width:100%}input,select,#goods{fon
 <h2 id="name"></h2><p id="sub" class="note"></p>
 <div class="line"><span>本项 / 累计科研点</span><strong id="points"></strong></div>
 <h3><label for="goods">首件用料</label></h3><select id="goods"></select><code id="itemid"></code>
-<div id="materials" class="price"></div>
+<div id="materials" class="price"></div><p class="note" id="batches"></p>
 <h3>前置路线 <small> · 亮色为直接前置</small></h3><div id="chain" class="links"></div>
 <p class="note" id="condition"></p>
 <h3>开工投入 <small> · 首次建设，不含耗材</small></h3>
 <div id="benchCost" class="line"></div><div id="roomCost" class="line"></div>
 <p class="note" id="extra"></p>
 <h3>派工与补货</h3>
-<p class="note">派两名居民分别备料和生产，主动开启目标项目。料包留在本站，同款成品取走后再补货。</p>
+<p class="note">派两名居民分别备料和生产。料包备齐后手动停机，同款成品取走后再补货。独立备料台还可用 2 份料包做一个空货运箱。</p>
+<details><summary>换防队调拨 · 自有站点</summary><div class="note" id="orders"></div></details>
 </aside></main>
 <footer><span>仅供隔离新档规划。科研点按不同课题去重，另计原生电网与工程。价格为配置标价，未计折扣。</span>
 <span id="labels"></span></footer>
 <script>
 "use strict";
-const {lines,columns,names,version}=__GUIDE_DATA__;
+const {lines,columns,names,version,offers}=__GUIDE_DATA__;
+for (const message of offers) {
+ const line=document.createElement("p");
+ line.textContent=message;
+ document.getElementById("orders").append(line);
+}
 const $=id=>document.getElementById(id);
 function add(parent,tag,value,cls=""){
  const el=document.createElement(tag);el.className=cls;el.textContent=value;parent.append(el);return el;
@@ -200,6 +208,9 @@ function reveal(){
 function showMaterials(){
  const key=$("goods").value, n=selected.products[key];
  $("itemid").textContent=key;
+ const bulk=Math.floor(n/4),single=n%4;
+ const plan=[bulk && bulk+" 次四份批量",single && single+" 次单份"].filter(Boolean).join(" ＋ ");
+ $("batches").textContent="独立台需 "+n+" 次备料。制造间用 "+plan+"。"+(n>16?"请给料包预留两格。":"");
  $("materials").textContent=n+" 个料包　=　"+(n*2)+" 钢 ＋ "+n+" 塑料";
 }
 const matchesProduct=k=>(k+" "+(names[k]||"")).toLowerCase().includes(term);

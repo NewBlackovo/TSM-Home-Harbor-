@@ -6,16 +6,21 @@ from xml.etree import ElementTree as ET
 from zipfile import ZipFile, ZipInfo
 
 if __package__:
+    from .generate import generated_files
     from .check_room import validate_room
     from .room import ROOM_PATH
-    from .industry import load, product_guide, render, require, summary
+    from .industry import load, product_guide, require, summary
 else:
+    from generate import generated_files
     from check_room import validate_room
     from room import ROOM_PATH
-    from industry import load, product_guide, render, require, summary
+    from industry import load, product_guide, require, summary
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = {
+    "Dispatch.xml": "RandomEvents",
+    "Texts/DispatchEnglish.xml": "Text",
+    "Texts/DispatchSimplifiedChinese.xml": "Text",
     "Map/RoomItems.xml": "Item",
     "Map/SwappableInfos.xml": "OutpostSwappableInfo",
     "Map/Modules.xml": "PurchasableOutpostModules",
@@ -31,7 +36,7 @@ DOCS = {
     "docs/README", "docs/PROJECT_DESIGN", "docs/ARCHITECTURE",
     "docs/NATIVE_CAPABILITIES", "docs/LORE_REFERENCE", "docs/BALANCE",
     "docs/DECISIONS", "docs/ASSET_REQUIREMENTS", "docs/ROADMAP",
-    "docs/PRODUCTS",
+    "docs/PRODUCTS", "docs/DISPATCH", "docs/STATION", "docs/PERSISTENCE",
     "docs/MANUFACTURING_ROOM", "docs/INDUSTRY", "docs/SAVE_COMPATIBILITY", "docs/TEST_PLAN", "docs/TEST_REPORT",
 }
 
@@ -59,7 +64,7 @@ def validate(package):
             "All content must be in the conditional group")
     tsm, dlc, group = manifest
     require(tsm.get("identifier") == "tsm" and tsm.get("ids") == "2852411866"
-            and dlc.get("identifier") == "homeandharbor" and dlc.get("SteamAppIds") == "3714450"
+            and dlc.get("identifier") == "homeandharbor" and dlc.get("order") == "Above" and dlc.get("SteamAppIds") == "3714450"
             and all(n.get("isoptional") == "False" for n in (tsm, dlc)), "Dependency mismatch")
     require(group[0].tag == "Conditional" and group[0].attrib ==
             {"dependencies": "tsm,homeandharbor", "operator": "And"}, "Expected AND gate")
@@ -73,6 +78,9 @@ def validate(package):
     ids = [i.get("identifier") for i in items]
     require(items.tag == "Items" and all(i.tag == "Item" and i.get("identifier", "").startswith("tsmhh_")
             for i in items) and len(ids) == len(set(ids)) == count + 3, "Unexpected item definition")
+    lot = items.find("Item[@identifier='tsmhh_supplylot']")
+    require(lot is not None and not any(n.tag.lower() == "itemcontainer" for n in lot.iter()),
+            "Unsafe order cargo")
     require(catalogs.tag == "OutpostCatalogs" and len(catalogs) == 1 and
             catalogs[0].tag == "OutpostCatalog" and
             catalogs[0].get("identifier") == catalogs[0].get("CatalogItemIdentifier") ==
@@ -113,11 +121,16 @@ def validate(package):
                         "Invalid stock limit or output")
     packing = stations["tsmhh_packingbench"].find("ResourceGenerator")
     require(len(packing) == 2, "Wrong supply options")
-    for recipe, target in zip(packing, ["tsmhh_supplylot", "tsm_metalcrate"]):
-        require(recipe.get("resource") == "goods_mining" and
-                [(n.tag, n.get("item"), n.get("amount", n.get("Amount"))) for n in recipe] == [
-                    ("ConsumedItem", "steel", "2"), ("ConsumedItem", "plastic", "1"),
-                    ("ProducedItem", target, "1")], "Invalid batch")
+    supply, crate = packing
+    require(supply.get("resource") == "goods_mining" and
+            [(n.tag, n.get("item"), n.get("amount", n.get("Amount"))) for n in supply] == [
+                ("ConsumedItem", "steel", "2"), ("ConsumedItem", "plastic", "1"),
+                ("ProducedItem", "tsmhh_supplylot", "1")], "Invalid batch")
+    require(crate.get("resource") == "workstation_goods" and
+            [(n.tag, n.get("item"), n.get("condition", n.get("amount", n.get("Amount")))) for n in crate] == [
+                ("Requirement", "tsm_metalcrate", "eq 0"),
+                ("ConsumedItem", "tsmhh_supplylot", "2"),
+                ("ProducedItem", "tsm_metalcrate", "1")], "Invalid batch or stock limit for crate")
 
     keys = {f"{prefix}.{i}" for i in ids for prefix in ("entityname", "entitydescription")}
     keys.update(validate_room(package, roots, nodes))
@@ -129,9 +142,9 @@ def validate(package):
         texts = roots[f"Texts/{file}.xml"]
         require(texts.get("language") == language and len(texts) == len(keys) and
                 {n.tag for n in texts if (n.text or "").strip()} == keys, f"Check {language}")
-    for name, data in render(package.parent).items():
+    for name, data in generated_files(package.parent).items():
         require((package / name).read_bytes().replace(b"\r\n", b"\n") == data,
-                f"Stale generated file {name}. Run python tools/industry.py")
+                f"Stale generated file {name}. Run python tools/generate.py")
     return version
 
 

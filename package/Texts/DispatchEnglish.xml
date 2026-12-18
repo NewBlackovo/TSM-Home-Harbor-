@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="English" translatedname="English">
+  <tsmhh.order.reserve.offer>Reserve requisition · The relief watch leaves on the next transport. Their supply case flooded. Hand over 2 supply lots from your inventory for 320 mk in the campaign bank? This one-time offer expires if interrupted or when you leave.</tsmhh.order.reserve.offer>
+  <tsmhh.order.reserve.accept>Hand over 2 supply lots</tsmhh.order.reserve.accept>
+  <tsmhh.order.reserve.decline>Keep the supplies and decline</tsmhh.order.reserve.decline>
+  <tsmhh.order.reserve.paid>Received 2 supply lots. The campaign bank received 320 mk.</tsmhh.order.reserve.paid>
+  <tsmhh.order.reserve.short>You no longer have 2 supply lots. Order closed without delivery or payment.</tsmhh.order.reserve.short>
+</infotexts>

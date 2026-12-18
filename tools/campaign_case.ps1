@@ -68,6 +68,8 @@ $items = (Get-TestType ItemPrefab)::Prefabs
 $failed = @($enabled::FailedRegular)
 $added = @($items | Where-Object { $_.Identifier.Value -like 'tsmhh_*' })
 "Active items $(@($items).Count), add-on $($added.Count), failed packages $($failed.Count)"
+$dispatch = @((Get-TestType EventPrefab)::Prefabs | Where-Object Identifier -eq 'tsmhh_reserve_order')
+if ($dispatch.Count -ne [int]($Case -eq 'Full')) { throw 'Unexpected dispatch registration' }
 if ($noDlc -or $noTsm) {
     if ($failed.Count -ne 1 -or $failed[0] -ne $addon -or $added.Count -or
         @($enabled::Regular).Count -ne ($paths.Count - 1)) { throw 'Missing dependency not isolated' }
@@ -269,3 +271,8 @@ foreach ($key in @('powergrid','engineering') + @($lines | ForEach-Object { 'tsm
     if (!$pair[1].IsFinished($technologies[$key])) { throw "Lost research on reload: $key" }
 }
 "Session XML reload passed: $($reloaded.Map.Locations.Count) locations, $($done + 2) research gates, two separate balances"
+
+# Verify save and message handling before the in-world fixture changes the station.
+& (Join-Path $PSScriptRoot 'persistence_case.ps1')
+. (Join-Path $PSScriptRoot 'station_case.ps1')
+& (Join-Path $PSScriptRoot 'dispatch_case.ps1') -Carrier $worker

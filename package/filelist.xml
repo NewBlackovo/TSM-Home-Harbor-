@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ContentPackage name="T.S.M. Home &amp; Harbor" modversion="0.3.3" gameversion="1.15.40.0" corepackage="False" requiresfreshsave="True">
+<ContentPackage name="T.S.M. Home &amp; Harbor" modversion="0.4.0" gameversion="1.15.40.0" corepackage="False" requiresfreshsave="True">
   <Dependency identifier="tsm" names="T.S.M MISSIONS-问君此去几时还" ids="2852411866" isoptional="False" order="None"/>
   <Dependency identifier="homeandharbor" SteamAppIds="3714450" isoptional="False" order="Above"/>
   <FileGroup>
     <Conditional dependencies="tsm,homeandharbor" operator="And"/>
     <Text file="%ModDir%/Texts/English.xml"/>
     <Text file="%ModDir%/Texts/SimplifiedChinese.xml"/>
+    <Text file="%ModDir%/Texts/DispatchEnglish.xml"/>
+    <Text file="%ModDir%/Texts/DispatchSimplifiedChinese.xml"/>
+    <RandomEvents file="%ModDir%/Dispatch.xml"/>
     <Item file="%ModDir%/Items.xml"/>
     <OutpostCatalog file="%ModDir%/Catalog.xml"/>
     <Technology file="%ModDir%/Technologies.xml"/>

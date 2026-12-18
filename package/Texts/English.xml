@@ -5,7 +5,7 @@
   <entitydescription.tsmhh_dispatch>Start with the supply bench in Maintenance. Research descriptions list categories and lot costs.</entitydescription.tsmhh_dispatch>
   <tsmhh_dispatch.tooltip>Requires Engineering. Research each bench on the TSM Industry tab.</tsmhh_dispatch.tooltip>
   <entityname.tsmhh_packingbench>Supply bench</entityname.tsmhh_packingbench>
-  <entitydescription.tsmhh_packingbench>Assign one resident. Choose a supply lot or an empty cargo crate. Each costs two steel and one plastic.</entitydescription.tsmhh_packingbench>
+  <entitydescription.tsmhh_packingbench>Assign one resident. Make one lot with 2 steel and 1 plastic. Switch to empty crates for 2 lots each. Pauses if a crate is in stock.</entitydescription.tsmhh_packingbench>
   <entityname.tsmhh_supplylot>Supply lot</entityname.tsmhh_supplylot>
   <entitydescription.tsmhh_supplylot>Shared at this outpost. Stacks of 16. Keep two stacks on site for high-cost projects.</entitydescription.tsmhh_supplylot>
   <technologycategory.tsmhh_logistics>Logistics</technologycategory.tsmhh_logistics>
@@ -143,17 +143,18 @@
   <entityname.tsmhh_special_bench>Special magazine bench</entityname.tsmhh_special_bench>
   <entitydescription.tsmhh_special_bench>Assign one resident and enable a project. Uses 3 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_special_bench>
   <technologyname.tsmhh_heavy>Heavy ammunition</technologyname.tsmhh_heavy>
-  <technologydescription.tsmhh_heavy>With Engineering, build the heavy supply bench in Maintenance or fit it in the manufacturing room. 3 projects, 2–7 supply lots per item.</technologydescription.tsmhh_heavy>
+  <technologydescription.tsmhh_heavy>With Engineering, build the heavy supply bench in Maintenance or fit it in the manufacturing room. 3 projects, 2–10 supply lots per item.</technologydescription.tsmhh_heavy>
   <entityname.tsmhh_heavy_bench>Heavy supply bench</entityname.tsmhh_heavy_bench>
-  <entitydescription.tsmhh_heavy_bench>Assign one resident and enable a project. Uses 2–7 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_heavy_bench>
+  <entitydescription.tsmhh_heavy_bench>Assign one resident and enable a project. Uses 2–10 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_heavy_bench>
   <modulecategory.tsmhh_manufacturing>Military industry</modulecategory.tsmhh_manufacturing>
   <tsmhh.module.manufacturing>TSM Manufacturing Room</tsmhh.module.manufacturing>
   <tsmhh.module.manufacturing.description>Includes a supply locker, basic research desk and manual TSM equipment. Fit one researched station in the left bay.</tsmhh.module.manufacturing.description>
   <tsmhh.label.research>Research</tsmhh.label.research>
   <tsmhh.label.receiving>Supply</tsmhh.label.receiving>
   <tsmhh.label.bay>Bay</tsmhh.label.bay>
+  <tsmhh.recipe.bulklot>Supply lots (bulk)</tsmhh.recipe.bulklot>
   <entityname.tsmhh_room_receiving>Supply locker</entityname.tsmhh_room_receiving>
-  <entitydescription.tsmhh_room_receiving>Fixed 20-slot locker. Assign one resident and enable supply lots. Leave space for goods. Contents stay during swaps.</entitydescription.tsmhh_room_receiving>
+  <entitydescription.tsmhh_room_receiving>20-slot locker. Assign one resident. Choose 1 or 4 lots per step at 2 steel and 1 plastic each. Leave space for goods. Contents stay during swaps.</entitydescription.tsmhh_room_receiving>
   <entityname.tsmhh_room_slot>Production bay</entityname.tsmhh_room_slot>
   <entitydescription.tsmhh_room_slot>Install one researched station in outpost management. Removing it restores the empty bay.</entitydescription.tsmhh_room_slot>
   <entityname.tsmhh_outfit_insert>Outfitting bench (bay)</entityname.tsmhh_outfit_insert>
@@ -221,7 +222,7 @@
   <entityname.tsmhh_special_insert>Special magazine bench (bay)</entityname.tsmhh_special_insert>
   <entitydescription.tsmhh_special_insert>Assign one resident and enable a project. Uses 3 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_special_insert>
   <entityname.tsmhh_heavy_insert>Heavy supply bench (bay)</entityname.tsmhh_heavy_insert>
-  <entitydescription.tsmhh_heavy_insert>Assign one resident and enable a project. Uses 2–7 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_heavy_insert>
+  <entitydescription.tsmhh_heavy_insert>Assign one resident and enable a project. Uses 2–10 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_heavy_insert>
   <entityname.tsmhh_room_research>Basic research desk</entityname.tsmhh_room_research>
   <entitydescription.tsmhh_room_research>Assign one resident to basic research. Advanced research still needs the original facility.</entitydescription.tsmhh_room_research>
 </infotexts>
