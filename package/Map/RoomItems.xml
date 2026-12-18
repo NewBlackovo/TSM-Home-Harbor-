@@ -6,7 +6,7 @@
       <GuiFrame relativesize="0.32,0.45" anchor="Center" style="ItemUI"/>
       <Containable items="tsmhh_supplylot,tsm_weaponbackpack_new,tsm_bag_med,tsm_advanced_uniform,tsmhh_blank,tsmhh_fabric,tsmhh_charge,tsmhh_circuit,tsmhh_optic,tsm_danger_box,tsm_toolbox,tsm_bag_medium,tsm_bag_big,tsm_bag_heavy_big,tsm_general_vest,tsm_fast_helmet,tsm_sight_c79,tsm_flashlight_t,tsm_jgzsq,tsm_qc_ammo_box_blue,tsm_qc_parts_box,tsm_qc_weapon_box,tsm_qc_armor_box,tsm_helmet_screen,tsm_medical_vest,tsm_medic_helmet,tsm_sight_hamr,tsm_portable_armor_repair_kit,tsm_stunbaton_melee,tsm_round_riotshields,tsm_square_riotshields,tsm_grip_straight,tsm_grip_cqr,tsm_grip_triangle,tsm_grip_thumb,tsm_grip_light,tsm_grip_straight_light,tsm_advanced_barrel,tsm_shotgun_choke,tsm_reload_speed,tsm_shotgun_bulletbag,tsm_9_krmag,tsm_9_drum,tsm_1143_mag,tsm_127_mag,tsm_daylight,tsm_pmf_melee,tsm_pqc_melee,tsm_extinguishergrenade,tsm_zy_backpack,tsm_helmet_thermalgoggles,tsm_ballistic_faceshield_aerjin,tsm_helmet_flashlight,tsm_helmet_nvd,tsm_sight_reddot,tsm_sight_holographic,tsm_sight_double,tsm_sight_tripled,tsm_sight_pso,tsm_sight_okp7,tsm_sight_acog,tsm_sight_thermal,tsm_95_sight,tsm_03_sight,tsm_js9,tsm_ump45,tsm_9_smgmag_cj,tsm_9_smgmag_kr,tsm_9_smgmag_krcj,tsm_9_smgmag_drum,tsm_57_smgmag,tsm_46_smgmag,tsm_45_smgmag_kr,tsm_12_ld,tsm_12_jx,tsm_12_apdt,tsm_12_lx,tsm_12_hz,tsm_shotgunammo_4_db,tsm_sabot,tsmhh_mechanism,tsmhh_laminate,tsmhh_shield,tsm_krmagazine,tsm_magazinecj,tsm_drum_cj,tsm_58_mag_kr,tsm_58_mag_drum,tsm_58_mag_cj,tsm_58_drum_cj,tsm_shotgun_mag,tsm_shotgun_bs_mag,tsm_shotgun_lx_mag,tsm_shotgun_hz_mag,tsm_shotgun_sabot_mag,tsm_shotgun_drum,tsm_shotgun_bs_drum,tsm_shotgun_lx_drum,tsm_shotgun_hz_drum,tsm_shotgun_sabot_drum,tsm_map_suit,tsm_ow_suit,tsm_heavy_vest,tsm_ballisticplate_vest,tsm_mingfu_vest,tsm_lm_m249,tsm_fkj_jts,tsm_fpss,tsm_fkj_saiga12,tsm_lm_spas12,tsm_lm_ecs12,tsm_12_ld_box,tsm_sabot_box,tsm_jx_box,tsm_shotgunammo_4_box,tsm_shotgunammo_4_db_box,tsm_kep,tsm_kep_spear,tsm_kep_spear_he,tsm_kep_spear_12,tsm_kep_spear_heat,tsm_armor_lacerations,tsm_armor_stun,tsm_armor_blunttrauma,tsm_armor_bitewounds,tsm_armor_explosiondamage,tsm_armor_gunshotwound,tsm_advanced_95,tsm_lm_l85a2,tsm_lm_famas,tsm_lm_m16,tsm_lm_car15,tsm_fkj_9a91,tsm_fragmentation_grenade,tsm_fraggrenade,tsm_fraggrenade_if,tsm_claymore_mine,tsm_mg42_mag,tsm_58_201mag,tsm_58_201cjmag,tsm_556_45_mgmag_cj,tsm_miniammo,tsm_58_fulgurium_mag,tsm_58_physicorium_mag,tsm_58_sulphuriteshard_mag,tsm_58_incendium_mag,tsm_magazine_fulgurium,tsm_magazine_physicorium,tsm_magazine_sulphuriteshard,tsm_magazine_incendium,tsm_snoar_shell,tsm_yx_ammobox,tsm_sniper_ammobox,tsm_sniper_ammobox_sj,tsm_armor_huskinfection,tsm_armor_paralysis,tsm_armor_triton,tsm_armor_poisons,tsm_fkj_fal,tsm_lm_spg1,tsm_grenade_heat,tsm_jz_c4,tsm_jz_m57detonator,tsm_c2,tsm_58ammo_mag,tsm_762ammo_mag,tsm_86_mag,tsm_127ammo_mag,tsm_127_108_mag,tsm_1036_77_mag,tsm_grenade_mag,tsm_20_ammo,tsm_b_rocket"/>
     </ItemContainer>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="5" SkillIdentifier="mechanical" IndicatorColor="132,191,166,255">
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="5" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="75" ItemsToEquipOptional="mechanicoutfit" IndicatorColor="132,191,166,255">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="goods_mining" OutputResource="workstation_goods" EnabledByDefault="false">
           <ConsumedItem item="steel" amount="2"/>
@@ -53,7 +53,7 @@
   <Item identifier="tsmhh_outfit_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="159,209,187,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="850" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="6" SkillIdentifier="mechanical" IndicatorColor="159,209,187,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="6" IndicatorColor="159,209,187,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="90" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="2">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_weaponbackpack_new" condition="eq 0"/>
@@ -76,7 +76,7 @@
   <Item identifier="tsmhh_forming_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="131,185,203,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="760" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="7" SkillIdentifier="mechanical" IndicatorColor="131,185,203,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="7" IndicatorColor="131,185,203,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="90" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="2">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsmhh_blank" condition="lte 10"/>
@@ -99,7 +99,7 @@
   <Item identifier="tsmhh_electronics_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="229,184,120,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="1100" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="8" SkillIdentifier="mechanical" IndicatorColor="229,184,120,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="8" IndicatorColor="229,184,120,255" OverridingJobIdentifier="engineer" JobTitle="dwellerjob.engineer" SkillIdentifier="electrical" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="engineeroutfit" MachinesMaintained="1">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsmhh_circuit" condition="lte 6"/>
@@ -118,7 +118,7 @@
   <Item identifier="tsmhh_depot_electronics" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_depot_bay" spritecolor="229,184,120,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="1100" canbebought="true" swapidentifier="tsmhh_depot_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_depot_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="8" SkillIdentifier="mechanical" IndicatorColor="229,184,120,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="8" IndicatorColor="229,184,120,255" OverridingJobIdentifier="engineer" JobTitle="dwellerjob.engineer" SkillIdentifier="electrical" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="engineeroutfit" MachinesMaintained="1">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsmhh_circuit" condition="lte 6"/>
@@ -137,7 +137,7 @@
   <Item identifier="tsmhh_cargo_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="137,187,170,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="800" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="9" SkillIdentifier="mechanical" IndicatorColor="137,187,170,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="9" IndicatorColor="137,187,170,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="90" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="2">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_danger_box" condition="eq 0"/>
@@ -176,7 +176,7 @@
   <Item identifier="tsmhh_armor_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="128,182,199,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="1150" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="10" SkillIdentifier="mechanical" IndicatorColor="128,182,199,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="10" IndicatorColor="128,182,199,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="90" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="2">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_general_vest" condition="eq 0"/>
@@ -198,7 +198,7 @@
   <Item identifier="tsmhh_accessories_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="227,183,108,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="1250" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="11" SkillIdentifier="mechanical" IndicatorColor="227,183,108,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="11" IndicatorColor="227,183,108,255" OverridingJobIdentifier="engineer" JobTitle="dwellerjob.engineer" SkillIdentifier="electrical" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="engineeroutfit" MachinesMaintained="1">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_sight_c79" condition="eq 0"/>
@@ -226,7 +226,7 @@
   <Item identifier="tsmhh_storage_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="117,199,179,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="950" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="12" SkillIdentifier="mechanical" IndicatorColor="117,199,179,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="12" IndicatorColor="117,199,179,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="90" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="2">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_qc_ammo_box_blue" condition="eq 0"/>
@@ -262,7 +262,7 @@
   <Item identifier="tsmhh_medic_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="139,208,221,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="1350" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="13" SkillIdentifier="mechanical" IndicatorColor="139,208,221,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="13" IndicatorColor="139,208,221,255" OverridingJobIdentifier="dweller_medicaldoctor" JobTitle="dwellerjob.doctor" SkillIdentifier="medical" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="medicoutfit" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_helmet_screen" condition="eq 0"/>
@@ -305,7 +305,7 @@
   <Item identifier="tsmhh_riot_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="137,163,214,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="1200" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="14" SkillIdentifier="mechanical" IndicatorColor="137,163,214,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="14" IndicatorColor="137,163,214,255" OverridingJobIdentifier="dweller_securityofficer" JobTitle="dwellerjob.securityofficer" SkillIdentifier="weapons" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="securityofficeroutfit;armor;helmet" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_stunbaton_melee" condition="eq 0"/>
@@ -334,7 +334,7 @@
   <Item identifier="tsmhh_handling_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="230,205,136,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="1200" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="15" SkillIdentifier="mechanical" IndicatorColor="230,205,136,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="15" IndicatorColor="230,205,136,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="90" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="2">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_grip_straight" condition="eq 0"/>
@@ -412,7 +412,7 @@
   <Item identifier="tsmhh_pistolammo_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="184,177,234,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="900" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="16" SkillIdentifier="mechanical" IndicatorColor="184,177,234,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="16" IndicatorColor="184,177,234,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="80" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_9_krmag" condition="eq 0"/>
@@ -443,7 +443,7 @@
   <Item identifier="tsmhh_rescue_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="106,202,216,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="1300" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="17" SkillIdentifier="mechanical" IndicatorColor="106,202,216,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="17" IndicatorColor="106,202,216,255" OverridingJobIdentifier="dweller_medicaldoctor" JobTitle="dwellerjob.doctor" SkillIdentifier="medical" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="medicoutfit" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_daylight" condition="eq 0"/>
@@ -483,7 +483,7 @@
   <Item identifier="tsmhh_helmet_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="145,171,197,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="1500" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="18" SkillIdentifier="mechanical" IndicatorColor="145,171,197,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="18" IndicatorColor="145,171,197,255" OverridingJobIdentifier="engineer" JobTitle="dwellerjob.engineer" SkillIdentifier="electrical" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="engineeroutfit" MachinesMaintained="1">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_helmet_thermalgoggles" condition="eq 0"/>
@@ -519,7 +519,7 @@
   <Item identifier="tsmhh_optics_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="233,167,92,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="1600" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="19" SkillIdentifier="mechanical" IndicatorColor="233,167,92,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="19" IndicatorColor="233,167,92,255" OverridingJobIdentifier="engineer" JobTitle="dwellerjob.engineer" SkillIdentifier="electrical" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="engineeroutfit" MachinesMaintained="1">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_sight_reddot" condition="eq 0"/>
@@ -597,7 +597,7 @@
   <Item identifier="tsmhh_sidearms_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="201,140,129,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="1550" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="20" SkillIdentifier="mechanical" IndicatorColor="201,140,129,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="20" IndicatorColor="201,140,129,255" OverridingJobIdentifier="dweller_securityofficer" JobTitle="dwellerjob.securityofficer" SkillIdentifier="weapons" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="securityofficeroutfit;armor;helmet" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_js9" condition="eq 0"/>
@@ -619,7 +619,7 @@
   <Item identifier="tsmhh_compactammo_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="171,154,218,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="1100" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="21" SkillIdentifier="mechanical" IndicatorColor="171,154,218,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="21" IndicatorColor="171,154,218,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="80" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_9_smgmag_cj" condition="eq 0"/>
@@ -666,7 +666,7 @@
   <Item identifier="tsmhh_shotshells_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="186,152,99,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="1050" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="22" SkillIdentifier="mechanical" IndicatorColor="186,152,99,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="22" IndicatorColor="186,152,99,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="80" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_12_ld" condition="lte 4"/>
@@ -709,7 +709,7 @@
   <Item identifier="tsmhh_armament_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="222,146,124,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="1750" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="23" SkillIdentifier="mechanical" IndicatorColor="222,146,124,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="23" IndicatorColor="222,146,124,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="90" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="2">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsmhh_mechanism" condition="lte 5"/>
@@ -736,7 +736,7 @@
   <Item identifier="tsmhh_depot_armament" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_depot_bay" spritecolor="222,146,124,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="1750" canbebought="true" swapidentifier="tsmhh_depot_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_depot_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="23" SkillIdentifier="mechanical" IndicatorColor="222,146,124,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="23" IndicatorColor="222,146,124,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="90" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="2">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsmhh_mechanism" condition="lte 5"/>
@@ -763,7 +763,7 @@
   <Item identifier="tsmhh_rifleammo_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="140,157,219,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="1500" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="24" SkillIdentifier="mechanical" IndicatorColor="140,157,219,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="24" IndicatorColor="140,157,219,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="80" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_krmagazine" condition="eq 0"/>
@@ -815,7 +815,7 @@
   <Item identifier="tsmhh_feeders_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="191,152,73,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="1550" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="25" SkillIdentifier="mechanical" IndicatorColor="191,152,73,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="25" IndicatorColor="191,152,73,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="80" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_shotgun_mag" condition="eq 0"/>
@@ -892,7 +892,7 @@
   <Item identifier="tsmhh_protection_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="111,159,216,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="2250" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="26" SkillIdentifier="mechanical" IndicatorColor="111,159,216,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="26" IndicatorColor="111,159,216,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="90" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="2">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_map_suit" condition="eq 0"/>
@@ -937,7 +937,7 @@
   <Item identifier="tsmhh_armory_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="222,145,122,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="2100" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="27" SkillIdentifier="mechanical" IndicatorColor="222,145,122,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="27" IndicatorColor="222,145,122,255" OverridingJobIdentifier="dweller_securityofficer" JobTitle="dwellerjob.securityofficer" SkillIdentifier="weapons" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="securityofficeroutfit;armor;helmet" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_lm_m249" condition="eq 0"/>
@@ -966,7 +966,7 @@
   <Item identifier="tsmhh_shotgun_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="222,134,116,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="2000" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="28" SkillIdentifier="mechanical" IndicatorColor="222,134,116,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="28" IndicatorColor="222,134,116,255" OverridingJobIdentifier="dweller_securityofficer" JobTitle="dwellerjob.securityofficer" SkillIdentifier="weapons" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="securityofficeroutfit;armor;helmet" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_fkj_saiga12" condition="eq 0"/>
@@ -995,7 +995,7 @@
   <Item identifier="tsmhh_boxed_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="183,144,95,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="1550" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="29" SkillIdentifier="mechanical" IndicatorColor="183,144,95,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="29" IndicatorColor="183,144,95,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="80" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_12_ld_box" condition="eq 0"/>
@@ -1042,7 +1042,7 @@
   <Item identifier="tsmhh_maritime_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="105,199,173,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="2400" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="30" SkillIdentifier="mechanical" IndicatorColor="105,199,173,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="30" IndicatorColor="105,199,173,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="90" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="2">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_kep" condition="eq 0"/>
@@ -1082,7 +1082,7 @@
   <Item identifier="tsmhh_plates_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="157,169,210,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="2450" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="31" SkillIdentifier="mechanical" IndicatorColor="157,169,210,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="31" IndicatorColor="157,169,210,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="90" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="2">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_armor_lacerations" condition="eq 0"/>
@@ -1134,7 +1134,7 @@
   <Item identifier="tsmhh_rifles_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="220,121,103,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="2250" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="32" SkillIdentifier="mechanical" IndicatorColor="220,121,103,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="32" IndicatorColor="220,121,103,255" OverridingJobIdentifier="dweller_securityofficer" JobTitle="dwellerjob.securityofficer" SkillIdentifier="weapons" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="securityofficeroutfit;armor;helmet" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_advanced_95" condition="eq 0"/>
@@ -1184,7 +1184,7 @@
   <Item identifier="tsmhh_grenades_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="216,142,99,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="1700" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="33" SkillIdentifier="mechanical" IndicatorColor="216,142,99,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="33" IndicatorColor="216,142,99,255" OverridingJobIdentifier="dweller_securityofficer" JobTitle="dwellerjob.securityofficer" SkillIdentifier="weapons" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="securityofficeroutfit;armor;helmet" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_fragmentation_grenade" condition="eq 0"/>
@@ -1218,7 +1218,7 @@
   <Item identifier="tsmhh_sustained_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="154,129,211,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="2000" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="34" SkillIdentifier="mechanical" IndicatorColor="154,129,211,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="34" IndicatorColor="154,129,211,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="80" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_mg42_mag" condition="eq 0"/>
@@ -1258,7 +1258,7 @@
   <Item identifier="tsmhh_special_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="187,154,118,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="2300" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="35" SkillIdentifier="mechanical" IndicatorColor="187,154,118,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="35" IndicatorColor="187,154,118,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="80" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_58_fulgurium_mag" condition="eq 0"/>
@@ -1322,7 +1322,7 @@
   <Item identifier="tsmhh_naval_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="88,183,192,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="2600" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="36" SkillIdentifier="mechanical" IndicatorColor="88,183,192,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="36" IndicatorColor="88,183,192,255" OverridingJobIdentifier="engineer" JobTitle="dwellerjob.engineer" SkillIdentifier="electrical" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="engineeroutfit" MachinesMaintained="1">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_snoar_shell" condition="eq 0"/>
@@ -1361,7 +1361,7 @@
   <Item identifier="tsmhh_hazard_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="142,153,191,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="2750" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="37" SkillIdentifier="mechanical" IndicatorColor="142,153,191,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="37" IndicatorColor="142,153,191,255" OverridingJobIdentifier="dweller_medicaldoctor" JobTitle="dwellerjob.doctor" SkillIdentifier="medical" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="medicoutfit" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_armor_huskinfection" condition="eq 0"/>
@@ -1397,7 +1397,7 @@
   <Item identifier="tsmhh_marksman_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="207,108,107,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="2550" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="38" SkillIdentifier="mechanical" IndicatorColor="207,108,107,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="38" IndicatorColor="207,108,107,255" OverridingJobIdentifier="dweller_securityofficer" JobTitle="dwellerjob.securityofficer" SkillIdentifier="weapons" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="securityofficeroutfit;armor;helmet" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_fkj_fal" condition="eq 0"/>
@@ -1423,7 +1423,7 @@
   <Item identifier="tsmhh_breach_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="196,141,106,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="2150" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="39" SkillIdentifier="mechanical" IndicatorColor="196,141,106,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="39" IndicatorColor="196,141,106,255" OverridingJobIdentifier="dweller_securityofficer" JobTitle="dwellerjob.securityofficer" SkillIdentifier="weapons" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="securityofficeroutfit;armor;helmet" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_grenade_heat" condition="eq 0"/>
@@ -1457,7 +1457,7 @@
   <Item identifier="tsmhh_precision_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="131,130,195,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="1950" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="40" SkillIdentifier="mechanical" IndicatorColor="131,130,195,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="40" IndicatorColor="131,130,195,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="80" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_58ammo_mag" condition="eq 0"/>
@@ -1508,7 +1508,7 @@
   <Item identifier="tsmhh_heavy_insert" category="Misc" scale="0.5" pickdistance="150" tags="workstation,tsmhh_bay" spritecolor="170,121,166,255">
     <Sprite texture="Content/Items/Containers/containers.png" sourcerect="1,1,172,372" depth="0.84" origin="0.5,0.5"/>
     <SwappableItem price="2600" canbebought="true" swapidentifier="tsmhh_room_swap" origin="86,186" blockedsubmarinetypes="Player" replacementonuninstall="tsmhh_room_slot"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="41" SkillIdentifier="mechanical" IndicatorColor="170,121,166,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="41" IndicatorColor="170,121,166,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="80" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_grenade_mag" condition="eq 0"/>

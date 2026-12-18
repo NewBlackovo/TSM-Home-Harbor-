@@ -7,6 +7,7 @@ if __package__:
     from .facilities import construction_table, read_modules
     from .room import ROOM_PATH
     from .production import index_bytes
+    from .duties import render_duties
     from .dispatch import render_dispatch
     from .industry import ROOT, product_guide, render, require, summary
 else:
@@ -14,13 +15,14 @@ else:
     from facilities import construction_table, read_modules
     from room import ROOM_PATH
     from production import index_bytes
+    from duties import render_duties
     from dispatch import render_dispatch
     from industry import ROOT, product_guide, render, require, summary
 
 
 def generated_files(root=ROOT):
     files = {}
-    for generate in (render, render_dispatch):
+    for generate in (render, render_dispatch, render_duties):
         for path, data in generate(root).items():
             require(path not in files, f"Duplicate generated path: {path}")
             files[path] = data

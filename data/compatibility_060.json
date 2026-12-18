@@ -1,0 +1,70 @@
+{
+  "base": "0.5.0",
+  "bindings": {
+    "gate:tsmhh_depot_armament": "tsmhh_armament",
+    "gate:tsmhh_depot_electronics": "tsmhh_electronics",
+    "module:tsmhh_depot_module": {
+      "category": "tsmhh_depot",
+      "path": "Map/TSMHH_ProcessingDepot.sub",
+      "research": [
+        "tsmhh_forming"
+      ]
+    },
+    "room:tsmhh_depot_module:105": "tsmhh_depot_slot",
+    "room:tsmhh_depot_module:35": "tsmhh_depot_parts",
+    "room:tsmhh_depot_module:36": "tsmhh_depot_slot",
+    "room:tsmhh_depot_module:44": "tsmhh_depot_ammo",
+    "room:tsmhh_depot_module:71": "tsmhh_forming_bench",
+    "room:tsmhh_depot_module:72": "tsmhh_depot_gear",
+    "swap:tsmhh_depot_armament": [
+      "tsmhh_depot_swap",
+      "tsmhh_depot_slot"
+    ],
+    "swap:tsmhh_depot_electronics": [
+      "tsmhh_depot_swap",
+      "tsmhh_depot_slot"
+    ],
+    "swap:tsmhh_depot_slot": [
+      "tsmhh_depot_swap",
+      null
+    ]
+  },
+  "digest": "660f5f3e74aaeae335ba0137f7647cea537fb1f2dc40dc03e9e972814b1bc49f",
+  "dlc": "1.29.5.0",
+  "game": "1.15.40.0",
+  "ids": {
+    "OutpostCatalog": [],
+    "PurchasableOutpostModules": [
+      "tsmhh_depot_module"
+    ],
+    "events": [],
+    "items": [
+      "tsmhh_depot_ammo",
+      "tsmhh_depot_armament",
+      "tsmhh_depot_electronics",
+      "tsmhh_depot_gear",
+      "tsmhh_depot_parts",
+      "tsmhh_depot_slot"
+    ],
+    "states": [],
+    "technologies": [],
+    "trees": []
+  },
+  "recipes": {},
+  "research": {},
+  "retired": [],
+  "schema": 1,
+  "source": "4a631b1",
+  "stations": {
+    "tsmhh_depot_armament": [
+      "tsmhh_laminate",
+      "tsmhh_mechanism",
+      "tsmhh_shield"
+    ],
+    "tsmhh_depot_electronics": [
+      "tsmhh_circuit",
+      "tsmhh_optic"
+    ]
+  },
+  "version": "0.6.0"
+}

@@ -112,11 +112,23 @@ if ($dwellerManager.GetAssignedWorkstation($trainee) -ne $oldWork -or !$oldGen.I
     !$site.ResourceGenerators.Contains($oldGen) -or !$trainee.AIController.ObjectiveManager.CurrentOrders.Count) {
     throw 'Failed to staff a purchased bay'
 }
+$guard = $null
+if (Test-Path "$game/Freight/Server.dll") {
+    foreach ($name in "MonoMod.Utils","MonoMod.Backports","0Harmony") { $null=[Reflection.Assembly]::LoadFrom("$game/$name.dll") }
+    $opsAssembly=[Reflection.Assembly]::LoadFrom("$game/Freight/Server.dll")
+    $guard=$opsAssembly.GetType('TsmHarbor.SwapGuard',$true)
+    $busyRequest=$swapCtor.Invoke(@($firstBay.ID,$ids['tsmhh_armor_insert']))
+    if (!$guard::Occupied($firstBay) -or $guard::BeforePurchase($busyRequest)) {throw 'Occupied swap not blocked'}
+}
 # Release through the resident manager while the old workstation still exists.
 $dwellerManager.AssignCharacterToWorkstation($trainee,$unassignedId,$false,$null)
 if ($oldGen.IsActive -or $oldWork.AssignedNPCCount -or $dwellerManager.GetAssignedWorkstation($trainee) -or
     $trainee.AIController.ObjectiveManager.CurrentOrders.Count -or !$resident.SkillToGainPerWorldStep.IsEmpty) {
     throw 'Old duty, job or skill survived explicit unassignment'
+}
+if ($guard) {
+    if ($guard::Occupied($firstBay) -or !$guard::BeforePurchase($busyRequest)) {throw 'Vacant swap blocked'}
+    'HH swap guard PASS for occupied and released station'
 }
 $secondBay = Invoke-StationSwap $last $firstBay 'tsmhh_armor_insert' 115
 $empty = Invoke-StationSwap $last $secondBay 'tsmhh_room_slot' 0

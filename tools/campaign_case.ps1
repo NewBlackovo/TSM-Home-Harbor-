@@ -2,7 +2,7 @@
 # Internal child process for campaign_native.ps1. Only run on its throwaway copy.
 param(
     [Parameter(Mandatory)][string]$Fixture,
-    [Parameter(Mandatory)][ValidateSet('Control','NoDlc','NoTsm','Neither','Full')][string]$Case
+    [Parameter(Mandatory)][ValidateSet('Control','NoDlc','NoTsm','Neither','Full','Freight')][string]$Case
 )
 $ErrorActionPreference = 'Stop'
 $game = (Resolve-Path -LiteralPath $Fixture).Path
@@ -71,7 +71,7 @@ $failed = @($enabled::FailedRegular)
 $added = @($items | Where-Object { $_.Identifier.Value -like 'tsmhh_*' })
 "Active items $(@($items).Count), add-on $($added.Count), failed packages $($failed.Count)"
 $dispatch = @((Get-TestType EventPrefab)::Prefabs | Where-Object Identifier -eq 'tsmhh_reserve_order')
-if ($dispatch.Count -ne [int]($Case -eq 'Full')) { throw 'Unexpected dispatch registration' }
+if ($dispatch.Count -ne [int]($Case -in 'Full','Freight')) { throw 'Unexpected dispatch registration' }
 if ($noDlc -or $noTsm) {
     if ($failed.Count -ne 1 -or $failed[0] -ne $addon -or $added.Count -or
         @($enabled::Regular).Count -ne ($paths.Count - 1)) { throw 'Missing dependency not isolated' }
@@ -105,6 +105,7 @@ $map = $campaign.Map
 "Map: $($map.Locations.Count) locations, seed $seed"
 $dlc = [AppDomain]::CurrentDomain.GetAssemblies() | Where-Object FullName -like 'HomeAndHarborServer,*'
 . (Join-Path $PSScriptRoot 'campaign_production.ps1')
+if ($Case -eq 'Freight') { & (Join-Path $PSScriptRoot 'freight_case.ps1') -Side Server; return }
 # XML save / reload only. No compressed player save or live round.
 $saveXml = Join-Path $game 'Data/Saves/harbor.xml'
 $session.Save($saveXml,$false)

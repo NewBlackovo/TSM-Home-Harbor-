@@ -1,5 +1,25 @@
 # 验证计划
 
+## HH-20 至 HH-24 · 1.0.0
+
+在仓库根目录用 PowerShell 7、.NET SDK 和隔离副本运行。$game 为游戏目录，$tsm、$luaMod 为参与内容加载的模组目录，$lua 为带 Windows 编译组件的 LuaCs 安装目录。
+
+```powershell
+pwsh -NoProfile -File tools/test_operations.ps1
+pwsh -NoProfile -File tools/compile_operations.ps1 -Game $game -LuaCs $lua
+pwsh -NoProfile -File tools/campaign_native.ps1 -Game $game -Tsm $tsm -LuaCs $luaMod -OperationsLuaCs $lua -Matrix
+pwsh -NoProfile -File tools/campaign_native.ps1 -Game $game -Tsm $tsm -LuaCs $luaMod -OperationsLuaCs $lua -SinglePlayer
+python tools/art.py
+```
+
+| 编号 | 实玩仍需记录 |
+|---|---|
+| HH-20 | 按[调度手册](OPERATIONS.md)比较四种路线，满仓、离站、失站、超期、撤销与存档重入均核对两站库存 |
+| HH-21 | 指派、训练至 60、安保缺勤与补员、占岗尝试换装。记录技能、费用与钱包 |
+| HH-22 | 比较跨区、危险海域、解锁新捷径、缺少科研时的报价和到货，跟踪两条长期战役 |
+| HH-23 | 两名真人客户端分别使用访客和管理权限。报价后改航、同单重发、交付前后掉线，核对账本与回执 |
+| HH-24 | 复验分辨率、两端 C# 日志、工位图标、压缩包校验及旧环境回退，所有者确认后发布 |
+
 ## 分开记录依赖证据
 
 无完整 DLC 时，在下方两条原生命令末尾分别添加 `-BaseOnly`，检查本体和 TSM 物件。持有合法参考数据时，可在安装核对命令末尾追加 `--reference-content <DLC的Content目录>`，只核对 XML。两种结果均不得计入完整 DLC、战役和联机。

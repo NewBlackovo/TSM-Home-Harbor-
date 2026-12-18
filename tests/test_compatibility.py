@@ -46,7 +46,8 @@ class CompatibilityTests(unittest.TestCase):
         self.assertEqual(recent["retired"], {})
         self.assertEqual(recent["changed_recipes"], [])
         self.assertEqual(recent["changed_research"], [])
-        depot = recent["added_modules"]["tsmhh_depot_module"]
+        self.assertEqual(recent["added_modules"], {})
+        depot = check_compatibility(ROOT / "package", "0.5.0")["added_modules"]["tsmhh_depot_module"]
         self.assertEqual(depot["research"], ["tsmhh_forming"])
         self.assertEqual(list(depot["anchors"].values()).count("tsmhh_depot_slot"), 2)
 
@@ -237,6 +238,7 @@ class CompatibilityTests(unittest.TestCase):
                 select_source(ROOT, package, None)
             release = dict(baseline(version=version), digest=package_digest(files))
             known = {version: release, other: baseline(version=other)}
+            known.setdefault("0.5.0", baseline(version="0.5.0"))
             with patch("tools.check_upgrade.baseline", side_effect=lambda root, v: known[v]):
                 self.assertEqual(select_source(ROOT, package, None), (release, files))
                 self.assertEqual(select_source(ROOT, package, version), (release, files))

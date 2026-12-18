@@ -6,11 +6,13 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 if __package__:
+    from .duties import roster
     from .production import plan_batch, production_index
     from .model import LOT, load
     from .facilities import read_modules
     from .depot import LOCKERS, CAPACITY, storage_groups, UPGRADES
 else:
+    from duties import roster
     from production import plan_batch, production_index
     from model import LOT, load
     from facilities import read_modules
@@ -60,6 +62,8 @@ def render(root=ROOT, tsm=None):
     package = root / "package"
     plan = production_index(root)
     lines, recipes = plan["lines"], plan["recipes"]
+    jobs = roster(root, lines)
+    lines = [dict(row, duty=jobs[row["key"]][1]) for row in lines]
     wanted = {k for k, recipe in recipes.items() if recipe["kind"] == "product"}
     parts = {key: spec["name"][0] for key, spec in load(root, "processes")["parts"].items()}
     parts[LOT] = "料包"
@@ -183,6 +187,15 @@ aside{padding:15px}#q{flex-basis:100%}#result{width:100%}input,select,#goods{fon
 <p class="note" id="store"></p>
 <h3>派工与补货</h3>
 <p class="note">换装前先解除派工。每个在用工位派一名居民。扩建前检查外门朝向，预留 1140 × 304 空地。料包备齐后手动停机，按工序生产。库存目标容不下整批时自动暂停。独立备料台还可用 2 份料包做一个空货运箱。</p>
+<details id="freight"><summary>跨站补给 · 运费与到达时间</summary>
+<p class="note">游戏内按 Ctrl + Shift + H。两座自有站之间须有已探索的畅通航道。起点安排备料、携行或收纳人员。安保能护送加急货物，熟练后勤可减免长途费用。</p>
+<div class="row"><label>航段 <input id="legs" type="number" min="1" max="999" value="4" style="width:5em"></label>
+<select id="service" aria-label="运输方式"><option value="once">常规</option><option value="rush">加急</option><option value="bulk">大宗</option><option value="loop">常备</option></select></div>
+<div class="row"><label><input type="checkbox" id="risk">危险海域</label>
+<label><input type="checkbox" id="border">跨区</label><label><input type="checkbox" id="guard">驻防</label>
+<label><input type="checkbox" id="trained">熟练后勤</label></div>
+<p id="estimate" class="price" aria-live="polite"></p>
+<p class="note">每批按终点缺口结算，起点保留 2 份料包，运零件时另留 1 件。常备持续补货，其他订单每批超过期限 5 步即停止。估算以游戏实际报价为准。</p></details>
 <details><summary>换防队调拨 · 自有站点</summary><div class="note" id="orders"></div></details>
 </aside></main>
 <footer><span>仅供隔离新档规划。科研点按不同课题去重，另计原生电网与工程。建造按标价，换装按 DLC 1.29.5.0 首购估算，未计已有库存和折扣。</span>
@@ -224,7 +237,7 @@ function choose(x,jump=false){
    tile.setAttribute("aria-pressed",String(x===y));
  }
  $("badge").textContent=tiers[x.tier]+"　/　"+(cats[cat(x)]||cat(x));
- $("name").textContent=x.bench[0];$("sub").textContent=x.tech[0]+" · "+visibleCount(x)+" 种"+group(x);
+ $("name").textContent=x.bench[0];$("sub").textContent=x.tech[0]+" · "+x.duty+" · "+visibleCount(x)+" 种"+group(x);
  $("points").textContent=x.points+" / "+(x.points+total(chain,"points"));
  $("chain").replaceChildren();
  if(!chain.length)$("chain").textContent="起始课题";
@@ -269,7 +282,7 @@ function showMaterials(){
   stations.add(line);
   let slot=solo?"独立": "制造间";
   if(pair&&step.kind==="part")slot=line.key==="forming"?"仓储舱固定":line.key==="electronics"?"加工甲":"加工乙";
-  const li=add($("steps"),"li",slot+" · "+line.bench[0]+" · "+label(id)+" × "+(batches*step.amount));
+  const li=add($("steps"),"li",slot+" · "+line.bench[0]+" · "+line.duty+" · "+label(id)+" × "+(batches*step.amount));
   add(li,"small","　"+batches+" 批"+(rest?"，余 "+rest+" 件可留用":""));
  }
  const sites=[...stations], base=solo?site.packing:room;
@@ -303,7 +316,7 @@ function draw(preferred=selected){
  const hits=lines.filter(x=>(!$("tier").value||$("tier").value===x.tier)
   &&(!$("catalog").value||$("catalog").value===cat(x))
   &&(Object.keys(x.products).some(matchesProduct)||
-     (!modeFilters.has(term)&&[x.key,...x.tech,...x.bench,columns[x.category]].join(" ").toLowerCase().includes(term))));
+     (!modeFilters.has(term)&&[x.key,...x.tech,...x.bench,x.duty,columns[x.category]].join(" ").toLowerCase().includes(term))));
  document.querySelector("main").classList.toggle("focused",hits.length>0&&hits.length<=8);
  const tree=$("tree");tree.replaceChildren();$("result").textContent="匹配 "+hits.length+" / "+lines.length+" 个工位";
  $("empty").hidden=!!hits.length;$("detail").hidden=!hits.length;
@@ -323,6 +336,15 @@ function draw(preferred=selected){
  }
  if(hits.length)choose(hits.includes(preferred)?preferred:hits[0]);
 }
+function estimate(){
+ const legs=Math.max(1,Math.min(999,Math.floor(Number($("legs").value)||1)));
+ const mode=$("service").value,rush=mode==="rush",bulk=mode==="bulk",guard=$("guard").checked;
+ const risk=Number($("risk").checked)+Number($("border").checked);
+ const fee=1+Math.max(0,Math.floor((legs-1)/3)-Number($("trained").checked))+Math.max(0,risk-Number(guard))+Number(rush);
+ const duration=Math.max(1,Math.ceil(legs/2)+Number(bulk)-Number(rush));
+ $("estimate").textContent="最早 "+duration+" 步后到达，每批最多 "+(bulk?16:rush?4:8)+" 件，运费 "+fee+" 份料包。"+(rush&&!guard?"起点缺少驻防，加急需等待。":"");
+}
+$("freight").oninput=estimate;estimate();
 function clearFilters(){for(const id of ["q","tier","catalog"])$(id).value=""}
 $("q").oninput=()=>draw();$("tier").onchange=()=>draw();$("catalog").onchange=()=>draw();
 $("built").onchange=showMaterials;$("layout").onchange=showMaterials;$("goods").onchange=showMaterials;$("reset").onclick=()=>{clearFilters();draw()};

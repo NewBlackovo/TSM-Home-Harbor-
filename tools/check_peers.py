@@ -17,7 +17,7 @@ PREFIX = "TSMHomeHarbor/"
 
 
 def fingerprint(key, data):
-    if key.endswith(".xml"):
+    if key.endswith((".xml", ".cs")):
         data = data.replace(b"\r\n", b"\n")
     return sha256(data).digest()
 

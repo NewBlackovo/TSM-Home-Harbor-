@@ -204,7 +204,7 @@
   </Item>
   <Item identifier="tsmhh_packingbench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="176,206,187,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="1200,0,416,336" depth="0.75" premultiplyalpha="false" origin="0.5,0.5"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="5" SkillIdentifier="mechanical" IndicatorColor="132,191,166,255">
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="5" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="75" ItemsToEquipOptional="mechanicoutfit" IndicatorColor="132,191,166,255">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="goods_mining" OutputResource="workstation_goods" EnabledByDefault="false">
           <ConsumedItem item="steel" amount="2"/>
@@ -284,7 +284,7 @@
   </Item>
   <Item identifier="tsmhh_outfit_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="159,209,187,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="0,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="6" SkillIdentifier="mechanical" IndicatorColor="159,209,187,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="6" IndicatorColor="159,209,187,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="90" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="2">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_weaponbackpack_new" condition="eq 0"/>
@@ -306,7 +306,7 @@
   </Item>
   <Item identifier="tsmhh_forming_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="131,185,203,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="0,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="7" SkillIdentifier="mechanical" IndicatorColor="131,185,203,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="7" IndicatorColor="131,185,203,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="90" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="2">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsmhh_blank" condition="lte 10"/>
@@ -328,7 +328,7 @@
   </Item>
   <Item identifier="tsmhh_electronics_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="229,184,120,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,336,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="8" SkillIdentifier="mechanical" IndicatorColor="229,184,120,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="8" IndicatorColor="229,184,120,255" OverridingJobIdentifier="engineer" JobTitle="dwellerjob.engineer" SkillIdentifier="electrical" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="engineeroutfit" MachinesMaintained="1">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsmhh_circuit" condition="lte 6"/>
@@ -346,7 +346,7 @@
   </Item>
   <Item identifier="tsmhh_cargo_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="137,187,170,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="0,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="9" SkillIdentifier="mechanical" IndicatorColor="137,187,170,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="9" IndicatorColor="137,187,170,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="90" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="2">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_danger_box" condition="eq 0"/>
@@ -384,7 +384,7 @@
   </Item>
   <Item identifier="tsmhh_armor_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="128,182,199,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="10" SkillIdentifier="mechanical" IndicatorColor="128,182,199,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="10" IndicatorColor="128,182,199,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="90" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="2">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_general_vest" condition="eq 0"/>
@@ -405,7 +405,7 @@
   </Item>
   <Item identifier="tsmhh_accessories_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="227,183,108,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,336,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="11" SkillIdentifier="mechanical" IndicatorColor="227,183,108,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="11" IndicatorColor="227,183,108,255" OverridingJobIdentifier="engineer" JobTitle="dwellerjob.engineer" SkillIdentifier="electrical" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="engineeroutfit" MachinesMaintained="1">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_sight_c79" condition="eq 0"/>
@@ -432,7 +432,7 @@
   </Item>
   <Item identifier="tsmhh_storage_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="117,199,179,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="0,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="12" SkillIdentifier="mechanical" IndicatorColor="117,199,179,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="12" IndicatorColor="117,199,179,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="90" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="2">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_qc_ammo_box_blue" condition="eq 0"/>
@@ -467,7 +467,7 @@
   </Item>
   <Item identifier="tsmhh_medic_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="139,208,221,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="13" SkillIdentifier="mechanical" IndicatorColor="139,208,221,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="13" IndicatorColor="139,208,221,255" OverridingJobIdentifier="dweller_medicaldoctor" JobTitle="dwellerjob.doctor" SkillIdentifier="medical" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="medicoutfit" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_helmet_screen" condition="eq 0"/>
@@ -509,7 +509,7 @@
   </Item>
   <Item identifier="tsmhh_riot_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="137,163,214,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="1024,672,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="14" SkillIdentifier="mechanical" IndicatorColor="137,163,214,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="14" IndicatorColor="137,163,214,255" OverridingJobIdentifier="dweller_securityofficer" JobTitle="dwellerjob.securityofficer" SkillIdentifier="weapons" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="securityofficeroutfit;armor;helmet" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_stunbaton_melee" condition="eq 0"/>
@@ -537,7 +537,7 @@
   </Item>
   <Item identifier="tsmhh_handling_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="230,205,136,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,336,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="15" SkillIdentifier="mechanical" IndicatorColor="230,205,136,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="15" IndicatorColor="230,205,136,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="90" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="2">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_grip_straight" condition="eq 0"/>
@@ -614,7 +614,7 @@
   </Item>
   <Item identifier="tsmhh_pistolammo_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="184,177,234,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="0,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="16" SkillIdentifier="mechanical" IndicatorColor="184,177,234,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="16" IndicatorColor="184,177,234,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="80" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_9_krmag" condition="eq 0"/>
@@ -644,7 +644,7 @@
   </Item>
   <Item identifier="tsmhh_rescue_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="106,202,216,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="0,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="17" SkillIdentifier="mechanical" IndicatorColor="106,202,216,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="17" IndicatorColor="106,202,216,255" OverridingJobIdentifier="dweller_medicaldoctor" JobTitle="dwellerjob.doctor" SkillIdentifier="medical" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="medicoutfit" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_daylight" condition="eq 0"/>
@@ -683,7 +683,7 @@
   </Item>
   <Item identifier="tsmhh_helmet_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="145,171,197,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="18" SkillIdentifier="mechanical" IndicatorColor="145,171,197,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="18" IndicatorColor="145,171,197,255" OverridingJobIdentifier="engineer" JobTitle="dwellerjob.engineer" SkillIdentifier="electrical" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="engineeroutfit" MachinesMaintained="1">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_helmet_thermalgoggles" condition="eq 0"/>
@@ -718,7 +718,7 @@
   </Item>
   <Item identifier="tsmhh_optics_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="233,167,92,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,336,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="19" SkillIdentifier="mechanical" IndicatorColor="233,167,92,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="19" IndicatorColor="233,167,92,255" OverridingJobIdentifier="engineer" JobTitle="dwellerjob.engineer" SkillIdentifier="electrical" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="engineeroutfit" MachinesMaintained="1">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_sight_reddot" condition="eq 0"/>
@@ -795,7 +795,7 @@
   </Item>
   <Item identifier="tsmhh_sidearms_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="201,140,129,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="1024,672,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="20" SkillIdentifier="mechanical" IndicatorColor="201,140,129,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="20" IndicatorColor="201,140,129,255" OverridingJobIdentifier="dweller_securityofficer" JobTitle="dwellerjob.securityofficer" SkillIdentifier="weapons" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="securityofficeroutfit;armor;helmet" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_js9" condition="eq 0"/>
@@ -816,7 +816,7 @@
   </Item>
   <Item identifier="tsmhh_compactammo_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="171,154,218,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="0,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="21" SkillIdentifier="mechanical" IndicatorColor="171,154,218,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="21" IndicatorColor="171,154,218,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="80" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_9_smgmag_cj" condition="eq 0"/>
@@ -862,7 +862,7 @@
   </Item>
   <Item identifier="tsmhh_shotshells_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="186,152,99,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,336,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="22" SkillIdentifier="mechanical" IndicatorColor="186,152,99,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="22" IndicatorColor="186,152,99,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="80" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_12_ld" condition="lte 4"/>
@@ -904,7 +904,7 @@
   </Item>
   <Item identifier="tsmhh_armament_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="222,146,124,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="1024,672,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="23" SkillIdentifier="mechanical" IndicatorColor="222,146,124,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="23" IndicatorColor="222,146,124,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="90" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="2">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsmhh_mechanism" condition="lte 5"/>
@@ -930,7 +930,7 @@
   </Item>
   <Item identifier="tsmhh_rifleammo_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="140,157,219,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="0,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="24" SkillIdentifier="mechanical" IndicatorColor="140,157,219,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="24" IndicatorColor="140,157,219,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="80" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_krmagazine" condition="eq 0"/>
@@ -981,7 +981,7 @@
   </Item>
   <Item identifier="tsmhh_feeders_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="191,152,73,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,336,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="25" SkillIdentifier="mechanical" IndicatorColor="191,152,73,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="25" IndicatorColor="191,152,73,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="80" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_shotgun_mag" condition="eq 0"/>
@@ -1057,7 +1057,7 @@
   </Item>
   <Item identifier="tsmhh_protection_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="111,159,216,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="26" SkillIdentifier="mechanical" IndicatorColor="111,159,216,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="26" IndicatorColor="111,159,216,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="90" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="2">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_map_suit" condition="eq 0"/>
@@ -1101,7 +1101,7 @@
   </Item>
   <Item identifier="tsmhh_armory_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="222,145,122,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="1024,672,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="27" SkillIdentifier="mechanical" IndicatorColor="222,145,122,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="27" IndicatorColor="222,145,122,255" OverridingJobIdentifier="dweller_securityofficer" JobTitle="dwellerjob.securityofficer" SkillIdentifier="weapons" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="securityofficeroutfit;armor;helmet" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_lm_m249" condition="eq 0"/>
@@ -1129,7 +1129,7 @@
   </Item>
   <Item identifier="tsmhh_shotgun_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="222,134,116,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="1024,672,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="28" SkillIdentifier="mechanical" IndicatorColor="222,134,116,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="28" IndicatorColor="222,134,116,255" OverridingJobIdentifier="dweller_securityofficer" JobTitle="dwellerjob.securityofficer" SkillIdentifier="weapons" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="securityofficeroutfit;armor;helmet" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_fkj_saiga12" condition="eq 0"/>
@@ -1157,7 +1157,7 @@
   </Item>
   <Item identifier="tsmhh_boxed_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="183,144,95,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,336,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="29" SkillIdentifier="mechanical" IndicatorColor="183,144,95,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="29" IndicatorColor="183,144,95,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="80" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_12_ld_box" condition="eq 0"/>
@@ -1203,7 +1203,7 @@
   </Item>
   <Item identifier="tsmhh_maritime_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="105,199,173,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="0,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="30" SkillIdentifier="mechanical" IndicatorColor="105,199,173,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="30" IndicatorColor="105,199,173,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="90" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="2">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_kep" condition="eq 0"/>
@@ -1242,7 +1242,7 @@
   </Item>
   <Item identifier="tsmhh_plates_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="157,169,210,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="31" SkillIdentifier="mechanical" IndicatorColor="157,169,210,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="31" IndicatorColor="157,169,210,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="90" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="2">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_armor_lacerations" condition="eq 0"/>
@@ -1293,7 +1293,7 @@
   </Item>
   <Item identifier="tsmhh_rifles_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="220,121,103,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,336,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="32" SkillIdentifier="mechanical" IndicatorColor="220,121,103,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="32" IndicatorColor="220,121,103,255" OverridingJobIdentifier="dweller_securityofficer" JobTitle="dwellerjob.securityofficer" SkillIdentifier="weapons" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="securityofficeroutfit;armor;helmet" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_advanced_95" condition="eq 0"/>
@@ -1342,7 +1342,7 @@
   </Item>
   <Item identifier="tsmhh_grenades_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="216,142,99,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="1024,672,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="33" SkillIdentifier="mechanical" IndicatorColor="216,142,99,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="33" IndicatorColor="216,142,99,255" OverridingJobIdentifier="dweller_securityofficer" JobTitle="dwellerjob.securityofficer" SkillIdentifier="weapons" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="securityofficeroutfit;armor;helmet" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_fragmentation_grenade" condition="eq 0"/>
@@ -1375,7 +1375,7 @@
   </Item>
   <Item identifier="tsmhh_sustained_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="154,129,211,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="0,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="34" SkillIdentifier="mechanical" IndicatorColor="154,129,211,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="34" IndicatorColor="154,129,211,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="80" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_mg42_mag" condition="eq 0"/>
@@ -1414,7 +1414,7 @@
   </Item>
   <Item identifier="tsmhh_special_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="187,154,118,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,336,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="35" SkillIdentifier="mechanical" IndicatorColor="187,154,118,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="35" IndicatorColor="187,154,118,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="80" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_58_fulgurium_mag" condition="eq 0"/>
@@ -1477,7 +1477,7 @@
   </Item>
   <Item identifier="tsmhh_naval_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="88,183,192,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="0,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="36" SkillIdentifier="mechanical" IndicatorColor="88,183,192,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="36" IndicatorColor="88,183,192,255" OverridingJobIdentifier="engineer" JobTitle="dwellerjob.engineer" SkillIdentifier="electrical" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="engineeroutfit" MachinesMaintained="1">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_snoar_shell" condition="eq 0"/>
@@ -1515,7 +1515,7 @@
   </Item>
   <Item identifier="tsmhh_hazard_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="142,153,191,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="37" SkillIdentifier="mechanical" IndicatorColor="142,153,191,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="37" IndicatorColor="142,153,191,255" OverridingJobIdentifier="dweller_medicaldoctor" JobTitle="dwellerjob.doctor" SkillIdentifier="medical" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="medicoutfit" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_armor_huskinfection" condition="eq 0"/>
@@ -1550,7 +1550,7 @@
   </Item>
   <Item identifier="tsmhh_marksman_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="207,108,107,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,336,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="38" SkillIdentifier="mechanical" IndicatorColor="207,108,107,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="38" IndicatorColor="207,108,107,255" OverridingJobIdentifier="dweller_securityofficer" JobTitle="dwellerjob.securityofficer" SkillIdentifier="weapons" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="securityofficeroutfit;armor;helmet" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_fkj_fal" condition="eq 0"/>
@@ -1575,7 +1575,7 @@
   </Item>
   <Item identifier="tsmhh_breach_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="196,141,106,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="1024,672,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="39" SkillIdentifier="mechanical" IndicatorColor="196,141,106,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="39" IndicatorColor="196,141,106,255" OverridingJobIdentifier="dweller_securityofficer" JobTitle="dwellerjob.securityofficer" SkillIdentifier="weapons" SkillIncreasePerWorldStep="100" ItemsToEquipOptional="securityofficeroutfit;armor;helmet" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_grenade_heat" condition="eq 0"/>
@@ -1608,7 +1608,7 @@
   </Item>
   <Item identifier="tsmhh_precision_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="131,130,195,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="0,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="40" SkillIdentifier="mechanical" IndicatorColor="131,130,195,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="40" IndicatorColor="131,130,195,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="80" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_58ammo_mag" condition="eq 0"/>
@@ -1658,7 +1658,7 @@
   </Item>
   <Item identifier="tsmhh_heavy_bench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="170,121,166,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="0,0,416,336" depth="0.75" origin="0.5,0.5" premultiplyalpha="false"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="41" SkillIdentifier="mechanical" IndicatorColor="170,121,166,255">
+    <WorkstationComponent MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="41" IndicatorColor="170,121,166,255" OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="80" ItemsToEquipOptional="mechanicoutfit" MachinesMaintained="0">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="workstation_goods" OutputResource="workstation_goods" EnabledByDefault="false">
           <Requirement item="tsm_grenade_mag" condition="eq 0"/>

@@ -7,10 +7,12 @@ if __package__:
     from .model import ROOT, PREFIX, LOT, GOODS, load, require, unique, serialize
     from .production import production_index, plan_batch, condition
     from .room import render_room
+    from .duties import roster
 else:
     from model import ROOT, PREFIX, LOT, GOODS, load, require, unique, serialize
     from production import production_index, plan_batch, condition
     from room import render_room
+    from duties import roster
 
 COLUMNS = {
     "logistics": ("#73cab5", "Colony2", "后勤与舰务", "Logistics"),
@@ -86,7 +88,7 @@ def add_entry(category, item, tech, cost, steel, fpga):
     ET.SubElement(entry, "ResourceCost", item="fpgacircuit", amount=str(fpga))
 
 
-def add_station(items, line, item_id, order, recipes):
+def add_station(items, line, item_id, order, recipes, duty):
     rgb = ",".join(str(v) for v in bytes.fromhex(line["color"][1:]))
     item = ET.SubElement(items, "Item", identifier=item_id, category="Misc", tags="workstation",
                          scale="0.5", isshootable="true", GrabWhenSelected="true",
@@ -95,10 +97,9 @@ def add_station(items, line, item_id, order, recipes):
     ET.SubElement(item, "Sprite", texture="Content/Items/Workstations/workstations.png",
                   sourcerect=f"{x},{y},416,336", depth="0.75", origin="0.5,0.5",
                   premultiplyalpha="false")
-    station = ET.SubElement(item, "WorkstationComponent", OverridingJobIdentifier="mechanic",
-                            JobTitle="dwellerjob.mechanic", MaxAssignedNPCs="1",
+    station = ET.SubElement(item, "WorkstationComponent", MaxAssignedNPCs="1",
                             ResourceUIIdentifier="producedgoods", MenuOrder=str(order),
-                            SkillIdentifier="mechanical", IndicatorColor=rgb + ",255")
+                            IndicatorColor=rgb + ",255", **duty)
     generator = ET.SubElement(station, "ResourceGenerator", MaximumRecipesPerTick="1")
     for product in line["products"]:
         spec = recipes[product]
@@ -209,6 +210,7 @@ def render(root=ROOT):
         group = [line for line in lines if line["tier"] == tier]
         for i in range(max(s["row"] for s in group) + 1):
             ET.SubElement(level, "Row", prefabs=",".join(PREFIX + s["key"] for s in group if s["row"] == i))
+    duties = roster(root, lines)
     for order, line in enumerate(lines, 6):
         key = PREFIX + line["key"]
         item_id = key + "_bench"
@@ -220,7 +222,8 @@ def render(root=ROOT):
         unlock = ET.SubElement(tech, "Unlock", tag="technologyunlock.catalogitem")
         ET.SubElement(unlock, "Replace", tag="[item]", value="entityname." + item_id)
         add_entry(sections[line["catalog"]], item_id, key, line["cost"], line["steel"], line["fpga"])
-        add_station(items, line, item_id, order, recipes)
+        duty, zh_job, en_job = duties[line["key"]]
+        add_station(items, line, item_id, order, recipes, duty)
         cn, en = line["bench"]
         n = len(line["products"])
         lo, hi = min(line["products"].values()), max(line["products"].values())
@@ -241,8 +244,8 @@ def render(root=ROOT):
             f"Build the {en.lower()} in {area} or fit it in the manufacturing room. {n} projects, {span} lot equivalents per item.")
         texts["entityname." + item_id] = line["bench"]
         texts["entitydescription." + item_id] = (
-            ("加工" if intermediate else "用料包括") + used + f"。派一名居民，每批 {units} 件，库存目标 {target}，余量不足整批空位时暂停。",
-            ("Makes " if intermediate else "Uses ") + used_en + f". Assign one resident. Batch {units}, stock target {target}. Requires room in the target for a full batch.")
+            ("加工" if intermediate else "用料包括") + used + f"。{zh_job}岗，派一名居民，每批 {units} 件，库存目标 {target}，余量不足整批空位时暂停。",
+            ("Makes " if intermediate else "Uses ") + used_en + f". {en_job} duty, one resident. Batch {units}, stock target {target}. Requires room in the target for a full batch.")
     files = {"Items.xml": items, "TechnologyTree.xml": tree, "Technologies.xml": techs}
     files.update(render_room(items, lines, recipes, texts, root))
     for index, language in enumerate(("Simplified Chinese", "English")):

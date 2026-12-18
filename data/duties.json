@@ -1,0 +1,22 @@
+{
+  "mechanic": {
+    "skill": "mechanical", "gain": 90, "optional": "mechanicoutfit", "maintenance": 2,
+    "lines": ["outfit", "forming", "cargo", "armor", "storage", "handling", "armament", "protection", "plates", "maritime"]
+  },
+  "engineer": {
+    "skill": "electrical", "gain": 100, "optional": "engineeroutfit", "maintenance": 1,
+    "lines": ["electronics", "accessories", "helmet", "optics", "naval"]
+  },
+  "doctor": {
+    "skill": "medical", "gain": 100, "optional": "medicoutfit", "maintenance": 0,
+    "lines": ["medic", "rescue", "hazard"]
+  },
+  "securityofficer": {
+    "skill": "weapons", "gain": 100, "optional": "securityofficeroutfit;armor;helmet", "maintenance": 0,
+    "lines": ["riot", "sidearms", "armory", "shotgun", "rifles", "grenades", "marksman", "breach"]
+  },
+  "armorer": {
+    "skill": "mechanical", "gain": 80, "optional": "mechanicoutfit", "maintenance": 0,
+    "lines": ["pistolammo", "compactammo", "shotshells", "rifleammo", "feeders", "boxed", "sustained", "special", "precision", "heavy"]
+  }
+}

@@ -33,147 +33,147 @@
   <technologyname.tsmhh_outfit>单兵装备保障</technologyname.tsmhh_outfit>
   <technologydescription.tsmhh_outfit>在「储存」建造被装工位或在制造间换装。共 3 项，每件折合 3–5 份料包。</technologydescription.tsmhh_outfit>
   <entityname.tsmhh_outfit_bench>被装工位</entityname.tsmhh_outfit_bench>
-  <entitydescription.tsmhh_outfit_bench>用料包括料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_outfit_bench>
+  <entitydescription.tsmhh_outfit_bench>用料包括料包。机修岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_outfit_bench>
   <technologyname.tsmhh_forming>通用备件加工</technologyname.tsmhh_forming>
   <technologydescription.tsmhh_forming>在「设备维护」建造基础加工台或在制造间换装。共 3 项，每件折合 1 份料包。另解锁加工仓储舱，随舱配备基础加工台。</technologydescription.tsmhh_forming>
   <entityname.tsmhh_forming_bench>基础加工台</entityname.tsmhh_forming_bench>
-  <entitydescription.tsmhh_forming_bench>加工金属坯片、增强织物、标准弹药单元。派一名居民，每批 2/4 件，库存目标 10/12，余量不足整批空位时暂停。</entitydescription.tsmhh_forming_bench>
+  <entitydescription.tsmhh_forming_bench>加工金属坯片、增强织物、标准弹药单元。机修岗，派一名居民，每批 2/4 件，库存目标 10/12，余量不足整批空位时暂停。</entitydescription.tsmhh_forming_bench>
   <technologyname.tsmhh_electronics>精密电子加工</technologyname.tsmhh_electronics>
   <technologydescription.tsmhh_electronics>在「设备维护」建造精密加工台或在制造间换装。共 2 项，每件折合 1–2 份料包。也可安装到仓储舱的任一加工位。</technologydescription.tsmhh_electronics>
   <entityname.tsmhh_electronics_bench>精密加工台</entityname.tsmhh_electronics_bench>
-  <entitydescription.tsmhh_electronics_bench>加工控制板、光学模组。派一名居民，每批 1/2 件，库存目标 6/8，余量不足整批空位时暂停。</entitydescription.tsmhh_electronics_bench>
+  <entitydescription.tsmhh_electronics_bench>加工控制板、光学模组。电气岗，派一名居民，每批 1/2 件，库存目标 6/8，余量不足整批空位时暂停。</entitydescription.tsmhh_electronics_bench>
   <technologyname.tsmhh_cargo>负重与收容</technologyname.tsmhh_cargo>
   <technologydescription.tsmhh_cargo>在「储存」建造携行工位或在制造间换装。共 5 项，每件折合 3–8 份料包。</technologydescription.tsmhh_cargo>
   <entityname.tsmhh_cargo_bench>携行工位</entityname.tsmhh_cargo_bench>
-  <entitydescription.tsmhh_cargo_bench>用料包括金属坯片、增强织物、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_cargo_bench>
+  <entitydescription.tsmhh_cargo_bench>用料包括金属坯片、增强织物、料包。机修岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_cargo_bench>
   <technologyname.tsmhh_armor>防护装备保障</technologyname.tsmhh_armor>
   <technologydescription.tsmhh_armor>在「安保」建造防具工位或在制造间换装。共 2 项，每件折合 4–5 份料包。</technologydescription.tsmhh_armor>
   <entityname.tsmhh_armor_bench>防具工位</entityname.tsmhh_armor_bench>
-  <entitydescription.tsmhh_armor_bench>用料包括金属坯片、增强织物、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_armor_bench>
+  <entitydescription.tsmhh_armor_bench>用料包括金属坯片、增强织物、料包。机修岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_armor_bench>
   <technologyname.tsmhh_accessories>标准配件供应</technologyname.tsmhh_accessories>
   <technologydescription.tsmhh_accessories>在「设备维护」建造配件工位或在制造间换装。共 3 项，每件折合 2–7 份料包。</technologydescription.tsmhh_accessories>
   <entityname.tsmhh_accessories_bench>配件工位</entityname.tsmhh_accessories_bench>
-  <entitydescription.tsmhh_accessories_bench>用料包括金属坯片、控制板、光学模组、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_accessories_bench>
+  <entitydescription.tsmhh_accessories_bench>用料包括金属坯片、控制板、光学模组、料包。电气岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_accessories_bench>
   <technologyname.tsmhh_storage>快拆仓储</technologyname.tsmhh_storage>
   <technologydescription.tsmhh_storage>在「储存」建造收纳工位或在制造间换装。共 4 项，每件折合 3–4 份料包。</technologydescription.tsmhh_storage>
   <entityname.tsmhh_storage_bench>收纳工位</entityname.tsmhh_storage_bench>
-  <entitydescription.tsmhh_storage_bench>用料包括金属坯片、增强织物、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_storage_bench>
+  <entitydescription.tsmhh_storage_bench>用料包括金属坯片、增强织物、料包。机修岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_storage_bench>
   <technologyname.tsmhh_medic>前线救护装备</technologyname.tsmhh_medic>
   <technologydescription.tsmhh_medic>在「医疗」建造救护工位或在制造间换装。共 5 项，每件折合 4–6 份料包。</technologydescription.tsmhh_medic>
   <entityname.tsmhh_medic_bench>救护工位</entityname.tsmhh_medic_bench>
-  <entitydescription.tsmhh_medic_bench>用料包括控制板、增强织物、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_medic_bench>
+  <entitydescription.tsmhh_medic_bench>用料包括控制板、增强织物、料包。医护岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_medic_bench>
   <technologyname.tsmhh_riot>防暴勤务</technologyname.tsmhh_riot>
   <technologydescription.tsmhh_riot>在「安保」建造防暴工位或在制造间换装。共 3 项，每件折合 3–7 份料包。</technologydescription.tsmhh_riot>
   <entityname.tsmhh_riot_bench>防暴工位</entityname.tsmhh_riot_bench>
-  <entitydescription.tsmhh_riot_bench>用料包括金属坯片、控制板、增强织物、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_riot_bench>
+  <entitydescription.tsmhh_riot_bench>用料包括金属坯片、控制板、增强织物、料包。驻防安保岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_riot_bench>
   <technologyname.tsmhh_handling>操控与装具适配</technologyname.tsmhh_handling>
   <technologydescription.tsmhh_handling>在「设备维护」建造装具工位或在制造间换装。共 10 项，每件折合 3–5 份料包。</technologydescription.tsmhh_handling>
   <entityname.tsmhh_handling_bench>装具工位</entityname.tsmhh_handling_bench>
-  <entitydescription.tsmhh_handling_bench>用料包括金属坯片、控制板、增强织物、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_handling_bench>
+  <entitydescription.tsmhh_handling_bench>用料包括金属坯片、控制板、增强织物、料包。机修岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_handling_bench>
   <technologyname.tsmhh_pistolammo>副武器补给</technologyname.tsmhh_pistolammo>
   <technologydescription.tsmhh_pistolammo>在「储存」建造短匣工位或在制造间换装。共 4 项，每件折合 1–2 份料包。</technologydescription.tsmhh_pistolammo>
   <entityname.tsmhh_pistolammo_bench>短匣工位</entityname.tsmhh_pistolammo_bench>
-  <entitydescription.tsmhh_pistolammo_bench>用料包括金属坯片、标准弹药单元。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_pistolammo_bench>
+  <entitydescription.tsmhh_pistolammo_bench>用料包括金属坯片、标准弹药单元。弹药机修岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_pistolammo_bench>
   <technologyname.tsmhh_rescue>应急抢险</technologyname.tsmhh_rescue>
   <technologydescription.tsmhh_rescue>在「医疗」建造抢险工位或在制造间换装。共 5 项，每件折合 1–5 份料包。</technologydescription.tsmhh_rescue>
   <entityname.tsmhh_rescue_bench>抢险工位</entityname.tsmhh_rescue_bench>
-  <entitydescription.tsmhh_rescue_bench>用料包括金属坯片、控制板、增强织物、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_rescue_bench>
+  <entitydescription.tsmhh_rescue_bench>用料包括金属坯片、控制板、增强织物、料包。医护岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_rescue_bench>
   <technologyname.tsmhh_helmet>头盔电子设备</technologyname.tsmhh_helmet>
   <technologydescription.tsmhh_helmet>在「设备维护」建造头盔改装工位或在制造间换装。共 4 项，每件折合 3–7 份料包。</technologydescription.tsmhh_helmet>
   <entityname.tsmhh_helmet_bench>头盔改装工位</entityname.tsmhh_helmet_bench>
-  <entitydescription.tsmhh_helmet_bench>用料包括金属坯片、控制板、增强织物、光学模组、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_helmet_bench>
+  <entitydescription.tsmhh_helmet_bench>用料包括金属坯片、控制板、增强织物、光学模组、料包。电气岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_helmet_bench>
   <technologyname.tsmhh_optics>光学观测</technologyname.tsmhh_optics>
   <technologydescription.tsmhh_optics>在「设备维护」建造光学工位或在制造间换装。共 10 项，每件折合 4–8 份料包。</technologydescription.tsmhh_optics>
   <entityname.tsmhh_optics_bench>光学工位</entityname.tsmhh_optics_bench>
-  <entitydescription.tsmhh_optics_bench>用料包括控制板、光学模组、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_optics_bench>
+  <entitydescription.tsmhh_optics_bench>用料包括控制板、光学模组、料包。电气岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_optics_bench>
   <technologyname.tsmhh_sidearms>近距离自卫</technologyname.tsmhh_sidearms>
   <technologydescription.tsmhh_sidearms>在「安保」建造自卫武器工位或在制造间换装。共 2 项，每件折合 6–7 份料包。</technologydescription.tsmhh_sidearms>
   <entityname.tsmhh_sidearms_bench>自卫武器工位</entityname.tsmhh_sidearms_bench>
-  <entitydescription.tsmhh_sidearms_bench>用料包括金属坯片、控制板、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_sidearms_bench>
+  <entitydescription.tsmhh_sidearms_bench>用料包括金属坯片、控制板、料包。驻防安保岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_sidearms_bench>
   <technologyname.tsmhh_compactammo>轻型弹匣</technologyname.tsmhh_compactammo>
   <technologydescription.tsmhh_compactammo>在「储存」建造轻型弹匣工位或在制造间换装。共 7 项，每件折合 1–2 份料包。</technologydescription.tsmhh_compactammo>
   <entityname.tsmhh_compactammo_bench>轻型弹匣工位</entityname.tsmhh_compactammo_bench>
-  <entitydescription.tsmhh_compactammo_bench>用料包括金属坯片、标准弹药单元。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_compactammo_bench>
+  <entitydescription.tsmhh_compactammo_bench>用料包括金属坯片、标准弹药单元。弹药机修岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_compactammo_bench>
   <technologyname.tsmhh_shotshells>霰弹供应</technologyname.tsmhh_shotshells>
   <technologydescription.tsmhh_shotshells>在「储存」建造霰弹工位或在制造间换装。共 7 项，每件折合 1 份料包。</technologydescription.tsmhh_shotshells>
   <entityname.tsmhh_shotshells_bench>霰弹工位</entityname.tsmhh_shotshells_bench>
-  <entitydescription.tsmhh_shotshells_bench>用料包括标准弹药单元。派一名居民，每批 4 件，库存目标 8，余量不足整批空位时暂停。</entitydescription.tsmhh_shotshells_bench>
+  <entitydescription.tsmhh_shotshells_bench>用料包括标准弹药单元。弹药机修岗，派一名居民，每批 4 件，库存目标 8，余量不足整批空位时暂停。</entitydescription.tsmhh_shotshells_bench>
   <technologyname.tsmhh_armament>复合与精密装配</technologyname.tsmhh_armament>
   <technologydescription.tsmhh_armament>在「设备维护」建造复合装配台或在制造间换装。共 3 项，每件折合 2–4 份料包。也可安装到仓储舱的任一加工位。</technologydescription.tsmhh_armament>
   <entityname.tsmhh_armament_bench>复合装配台</entityname.tsmhh_armament_bench>
-  <entitydescription.tsmhh_armament_bench>加工机械总成、复合板材、隔离夹层。派一名居民，每批 1 件，库存目标 6/8，余量不足整批空位时暂停。</entitydescription.tsmhh_armament_bench>
+  <entitydescription.tsmhh_armament_bench>加工机械总成、复合板材、隔离夹层。机修岗，派一名居民，每批 1 件，库存目标 6/8，余量不足整批空位时暂停。</entitydescription.tsmhh_armament_bench>
   <technologyname.tsmhh_rifleammo>步枪供弹</technologyname.tsmhh_rifleammo>
   <technologydescription.tsmhh_rifleammo>在「储存」建造步枪弹匣工位或在制造间换装。共 7 项，每件折合 2–4 份料包。</technologydescription.tsmhh_rifleammo>
   <entityname.tsmhh_rifleammo_bench>步枪弹匣工位</entityname.tsmhh_rifleammo_bench>
-  <entitydescription.tsmhh_rifleammo_bench>用料包括金属坯片、标准弹药单元、料包。派一名居民，每批 2 件，库存目标 2，余量不足整批空位时暂停。</entitydescription.tsmhh_rifleammo_bench>
+  <entitydescription.tsmhh_rifleammo_bench>用料包括金属坯片、标准弹药单元、料包。弹药机修岗，派一名居民，每批 2 件，库存目标 2，余量不足整批空位时暂停。</entitydescription.tsmhh_rifleammo_bench>
   <technologyname.tsmhh_feeders>霰弹供弹具</technologyname.tsmhh_feeders>
   <technologydescription.tsmhh_feeders>在「设备维护」建造霰弹供弹工位或在制造间换装。共 10 项，每件折合 2–6 份料包。</technologydescription.tsmhh_feeders>
   <entityname.tsmhh_feeders_bench>霰弹供弹工位</entityname.tsmhh_feeders_bench>
-  <entitydescription.tsmhh_feeders_bench>用料包括金属坯片、标准弹药单元、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_feeders_bench>
+  <entitydescription.tsmhh_feeders_bench>用料包括金属坯片、标准弹药单元、料包。弹药机修岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_feeders_bench>
   <technologyname.tsmhh_protection>重型与水下防护</technologyname.tsmhh_protection>
   <technologydescription.tsmhh_protection>在「医疗」建造重防护工位或在制造间换装。共 5 项，每件折合 7–12 份料包。</technologydescription.tsmhh_protection>
   <entityname.tsmhh_protection_bench>重防护工位</entityname.tsmhh_protection_bench>
-  <entitydescription.tsmhh_protection_bench>用料包括增强织物、复合板材、隔离夹层、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_protection_bench>
+  <entitydescription.tsmhh_protection_bench>用料包括增强织物、复合板材、隔离夹层、料包。机修岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_protection_bench>
   <technologyname.tsmhh_armory>制式武器供应</technologyname.tsmhh_armory>
   <technologydescription.tsmhh_armory>在「安保」建造武器工位或在制造间换装。共 3 项，每件折合 6–7 份料包。</technologydescription.tsmhh_armory>
   <entityname.tsmhh_armory_bench>武器工位</entityname.tsmhh_armory_bench>
-  <entitydescription.tsmhh_armory_bench>用料包括金属坯片、机械总成、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_armory_bench>
+  <entitydescription.tsmhh_armory_bench>用料包括金属坯片、机械总成、料包。驻防安保岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_armory_bench>
   <technologyname.tsmhh_shotgun>霰弹武器保障</technologyname.tsmhh_shotgun>
   <technologydescription.tsmhh_shotgun>在「安保」建造霰弹武器工位或在制造间换装。共 3 项，每件折合 7–12 份料包。</technologydescription.tsmhh_shotgun>
   <entityname.tsmhh_shotgun_bench>霰弹武器工位</entityname.tsmhh_shotgun_bench>
-  <entitydescription.tsmhh_shotgun_bench>用料包括金属坯片、机械总成、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_shotgun_bench>
+  <entitydescription.tsmhh_shotgun_bench>用料包括金属坯片、机械总成、料包。驻防安保岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_shotgun_bench>
   <technologyname.tsmhh_boxed>整盒补给</technologyname.tsmhh_boxed>
   <technologydescription.tsmhh_boxed>在「储存」建造弹药盒工位或在制造间换装。共 5 项，每件折合 6–9 份料包。</technologydescription.tsmhh_boxed>
   <entityname.tsmhh_boxed_bench>弹药盒工位</entityname.tsmhh_boxed_bench>
-  <entitydescription.tsmhh_boxed_bench>用料包括金属坯片、标准弹药单元、增强织物、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_boxed_bench>
+  <entitydescription.tsmhh_boxed_bench>用料包括金属坯片、标准弹药单元、增强织物、料包。弹药机修岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_boxed_bench>
   <technologyname.tsmhh_maritime>水下长矛装备</technologyname.tsmhh_maritime>
   <technologydescription.tsmhh_maritime>在「安保」建造水下工位或在制造间换装。共 5 项，每件折合 1–10 份料包。</technologydescription.tsmhh_maritime>
   <entityname.tsmhh_maritime_bench>水下工位</entityname.tsmhh_maritime_bench>
-  <entitydescription.tsmhh_maritime_bench>用料包括金属坯片、标准弹药单元、控制板、增强织物、机械总成、光学模组、料包。派一名居民，每批 1/2 件，库存目标 1/2，余量不足整批空位时暂停。</entitydescription.tsmhh_maritime_bench>
+  <entitydescription.tsmhh_maritime_bench>用料包括金属坯片、标准弹药单元、控制板、增强织物、机械总成、光学模组、料包。机修岗，派一名居民，每批 1/2 件，库存目标 1/2，余量不足整批空位时暂停。</entitydescription.tsmhh_maritime_bench>
   <technologyname.tsmhh_plates>复合防护插板</technologyname.tsmhh_plates>
   <technologydescription.tsmhh_plates>在「医疗」建造防护插板工位或在制造间换装。共 6 项，每件折合 10–20 份料包。</technologydescription.tsmhh_plates>
   <entityname.tsmhh_plates_bench>防护插板工位</entityname.tsmhh_plates_bench>
-  <entitydescription.tsmhh_plates_bench>用料包括金属坯片、复合板材、隔离夹层、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_plates_bench>
+  <entitydescription.tsmhh_plates_bench>用料包括金属坯片、复合板材、隔离夹层、料包。机修岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_plates_bench>
   <technologyname.tsmhh_rifles>步枪系列保障</technologyname.tsmhh_rifles>
   <technologydescription.tsmhh_rifles>在「安保」建造步枪工位或在制造间换装。共 6 项，每件折合 5–7 份料包。</technologydescription.tsmhh_rifles>
   <entityname.tsmhh_rifles_bench>步枪工位</entityname.tsmhh_rifles_bench>
-  <entitydescription.tsmhh_rifles_bench>用料包括金属坯片、机械总成、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_rifles_bench>
+  <entitydescription.tsmhh_rifles_bench>用料包括金属坯片、机械总成、料包。驻防安保岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_rifles_bench>
   <technologyname.tsmhh_grenades>投掷装备</technologyname.tsmhh_grenades>
   <technologydescription.tsmhh_grenades>在「安保」建造投掷工位或在制造间换装。共 4 项，每件折合 2–4 份料包。</technologydescription.tsmhh_grenades>
   <entityname.tsmhh_grenades_bench>投掷工位</entityname.tsmhh_grenades_bench>
-  <entitydescription.tsmhh_grenades_bench>用料包括金属坯片、标准弹药单元、控制板、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_grenades_bench>
+  <entitydescription.tsmhh_grenades_bench>用料包括金属坯片、标准弹药单元、控制板、料包。驻防安保岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_grenades_bench>
   <technologyname.tsmhh_sustained>持续供弹</technologyname.tsmhh_sustained>
   <technologydescription.tsmhh_sustained>在「储存」建造机枪供弹工位或在制造间换装。共 5 项，每件折合 4–6 份料包。</technologydescription.tsmhh_sustained>
   <entityname.tsmhh_sustained_bench>机枪供弹工位</entityname.tsmhh_sustained_bench>
-  <entitydescription.tsmhh_sustained_bench>用料包括金属坯片、标准弹药单元、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_sustained_bench>
+  <entitydescription.tsmhh_sustained_bench>用料包括金属坯片、标准弹药单元、料包。弹药机修岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_sustained_bench>
   <technologyname.tsmhh_special>特种弹匣</technologyname.tsmhh_special>
   <technologydescription.tsmhh_special>在「设备维护」建造特种弹匣工位或在制造间换装。共 8 项，每件折合 3 份料包。</technologydescription.tsmhh_special>
   <entityname.tsmhh_special_bench>特种弹匣工位</entityname.tsmhh_special_bench>
-  <entitydescription.tsmhh_special_bench>用料包括金属坯片、标准弹药单元、控制板。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_special_bench>
+  <entitydescription.tsmhh_special_bench>用料包括金属坯片、标准弹药单元、控制板。弹药机修岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_special_bench>
   <technologyname.tsmhh_naval>舰载补给</technologyname.tsmhh_naval>
   <technologydescription.tsmhh_naval>在「设备维护」建造舰载工位或在制造间换装。共 4 项，每件折合 4–5 份料包。</technologydescription.tsmhh_naval>
   <entityname.tsmhh_naval_bench>舰载工位</entityname.tsmhh_naval_bench>
-  <entitydescription.tsmhh_naval_bench>用料包括标准弹药单元、控制板、光学模组、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_naval_bench>
+  <entitydescription.tsmhh_naval_bench>用料包括标准弹药单元、控制板、光学模组、料包。电气岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_naval_bench>
   <technologyname.tsmhh_hazard>特殊环境防护</technologyname.tsmhh_hazard>
   <technologydescription.tsmhh_hazard>在「医疗」建造特种插板工位或在制造间换装。共 4 项，每件折合 15–20 份料包。</technologydescription.tsmhh_hazard>
   <entityname.tsmhh_hazard_bench>特种插板工位</entityname.tsmhh_hazard_bench>
-  <entitydescription.tsmhh_hazard_bench>用料包括复合板材、隔离夹层、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_hazard_bench>
+  <entitydescription.tsmhh_hazard_bench>用料包括复合板材、隔离夹层、料包。医护岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_hazard_bench>
   <technologyname.tsmhh_marksman>精确射手装备</technologyname.tsmhh_marksman>
   <technologydescription.tsmhh_marksman>在「安保」建造精确武器工位或在制造间换装。共 2 项，每件折合 8–18 份料包。</technologydescription.tsmhh_marksman>
   <entityname.tsmhh_marksman_bench>精确武器工位</entityname.tsmhh_marksman_bench>
-  <entitydescription.tsmhh_marksman_bench>用料包括金属坯片、控制板、机械总成、光学模组、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_marksman_bench>
+  <entitydescription.tsmhh_marksman_bench>用料包括金属坯片、控制板、机械总成、光学模组、料包。驻防安保岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_marksman_bench>
   <technologyname.tsmhh_breach>破障保障</technologyname.tsmhh_breach>
   <technologydescription.tsmhh_breach>在「安保」建造破障工位或在制造间换装。共 4 项，每件折合 2–5 份料包。</technologydescription.tsmhh_breach>
   <entityname.tsmhh_breach_bench>破障工位</entityname.tsmhh_breach_bench>
-  <entitydescription.tsmhh_breach_bench>用料包括金属坯片、标准弹药单元、控制板、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_breach_bench>
+  <entitydescription.tsmhh_breach_bench>用料包括金属坯片、标准弹药单元、控制板、料包。驻防安保岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_breach_bench>
   <technologyname.tsmhh_precision>精确供弹</technologyname.tsmhh_precision>
   <technologydescription.tsmhh_precision>在「储存」建造精确弹药工位或在制造间换装。共 6 项，每件折合 2–4 份料包。</technologydescription.tsmhh_precision>
   <entityname.tsmhh_precision_bench>精确弹药工位</entityname.tsmhh_precision_bench>
-  <entitydescription.tsmhh_precision_bench>用料包括金属坯片、标准弹药单元、控制板、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_precision_bench>
+  <entitydescription.tsmhh_precision_bench>用料包括金属坯片、标准弹药单元、控制板、料包。弹药机修岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_precision_bench>
   <technologyname.tsmhh_heavy>重型弹药保障</technologyname.tsmhh_heavy>
   <technologydescription.tsmhh_heavy>在「设备维护」建造重弹工位或在制造间换装。共 3 项，每件折合 2–10 份料包。</technologydescription.tsmhh_heavy>
   <entityname.tsmhh_heavy_bench>重弹工位</entityname.tsmhh_heavy_bench>
-  <entitydescription.tsmhh_heavy_bench>用料包括金属坯片、标准弹药单元、控制板、机械总成、光学模组、料包。派一名居民，每批 1/2 件，库存目标 1/2，余量不足整批空位时暂停。</entitydescription.tsmhh_heavy_bench>
+  <entitydescription.tsmhh_heavy_bench>用料包括金属坯片、标准弹药单元、控制板、机械总成、光学模组、料包。弹药机修岗，派一名居民，每批 1/2 件，库存目标 1/2，余量不足整批空位时暂停。</entitydescription.tsmhh_heavy_bench>
   <modulecategory.tsmhh_depot>加工仓储</modulecategory.tsmhh_depot>
   <tsmhh.module.depot>TSM 加工仓储舱</tsmhh.module.depot>
   <tsmhh.module.depot.description>自带基础加工台、双加工位、三座分类柜。料包另备。门外预留 1140 × 304 空地，避开邻舱。</tsmhh.module.depot.description>
@@ -203,81 +203,81 @@
   <entityname.tsmhh_depot_slot>加工安装位</entityname.tsmhh_depot_slot>
   <entitydescription.tsmhh_depot_slot>可装精密加工台或复合装配台。换装前请先解除派工。</entitydescription.tsmhh_depot_slot>
   <entityname.tsmhh_outfit_insert>舱内被装工位</entityname.tsmhh_outfit_insert>
-  <entitydescription.tsmhh_outfit_insert>换装前先解除派工。用料包括料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_outfit_insert>
+  <entitydescription.tsmhh_outfit_insert>换装前先解除派工。用料包括料包。机修岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_outfit_insert>
   <entityname.tsmhh_forming_insert>舱内基础加工台</entityname.tsmhh_forming_insert>
-  <entitydescription.tsmhh_forming_insert>换装前先解除派工。加工金属坯片、增强织物、标准弹药单元。派一名居民，每批 2/4 件，库存目标 10/12，余量不足整批空位时暂停。</entitydescription.tsmhh_forming_insert>
+  <entitydescription.tsmhh_forming_insert>换装前先解除派工。加工金属坯片、增强织物、标准弹药单元。机修岗，派一名居民，每批 2/4 件，库存目标 10/12，余量不足整批空位时暂停。</entitydescription.tsmhh_forming_insert>
   <entityname.tsmhh_electronics_insert>舱内精密加工台</entityname.tsmhh_electronics_insert>
-  <entitydescription.tsmhh_electronics_insert>换装前先解除派工。加工控制板、光学模组。派一名居民，每批 1/2 件，库存目标 6/8，余量不足整批空位时暂停。</entitydescription.tsmhh_electronics_insert>
+  <entitydescription.tsmhh_electronics_insert>换装前先解除派工。加工控制板、光学模组。电气岗，派一名居民，每批 1/2 件，库存目标 6/8，余量不足整批空位时暂停。</entitydescription.tsmhh_electronics_insert>
   <entityname.tsmhh_depot_electronics>仓储舱精密加工台</entityname.tsmhh_depot_electronics>
-  <entitydescription.tsmhh_depot_electronics>换装前先解除派工。加工控制板、光学模组。派一名居民，每批 1/2 件，库存目标 6/8，余量不足整批空位时暂停。</entitydescription.tsmhh_depot_electronics>
+  <entitydescription.tsmhh_depot_electronics>换装前先解除派工。加工控制板、光学模组。电气岗，派一名居民，每批 1/2 件，库存目标 6/8，余量不足整批空位时暂停。</entitydescription.tsmhh_depot_electronics>
   <entityname.tsmhh_cargo_insert>舱内携行工位</entityname.tsmhh_cargo_insert>
-  <entitydescription.tsmhh_cargo_insert>换装前先解除派工。用料包括金属坯片、增强织物、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_cargo_insert>
+  <entitydescription.tsmhh_cargo_insert>换装前先解除派工。用料包括金属坯片、增强织物、料包。机修岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_cargo_insert>
   <entityname.tsmhh_armor_insert>舱内防具工位</entityname.tsmhh_armor_insert>
-  <entitydescription.tsmhh_armor_insert>换装前先解除派工。用料包括金属坯片、增强织物、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_armor_insert>
+  <entitydescription.tsmhh_armor_insert>换装前先解除派工。用料包括金属坯片、增强织物、料包。机修岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_armor_insert>
   <entityname.tsmhh_accessories_insert>舱内配件工位</entityname.tsmhh_accessories_insert>
-  <entitydescription.tsmhh_accessories_insert>换装前先解除派工。用料包括金属坯片、控制板、光学模组、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_accessories_insert>
+  <entitydescription.tsmhh_accessories_insert>换装前先解除派工。用料包括金属坯片、控制板、光学模组、料包。电气岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_accessories_insert>
   <entityname.tsmhh_storage_insert>舱内收纳工位</entityname.tsmhh_storage_insert>
-  <entitydescription.tsmhh_storage_insert>换装前先解除派工。用料包括金属坯片、增强织物、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_storage_insert>
+  <entitydescription.tsmhh_storage_insert>换装前先解除派工。用料包括金属坯片、增强织物、料包。机修岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_storage_insert>
   <entityname.tsmhh_medic_insert>舱内救护工位</entityname.tsmhh_medic_insert>
-  <entitydescription.tsmhh_medic_insert>换装前先解除派工。用料包括控制板、增强织物、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_medic_insert>
+  <entitydescription.tsmhh_medic_insert>换装前先解除派工。用料包括控制板、增强织物、料包。医护岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_medic_insert>
   <entityname.tsmhh_riot_insert>舱内防暴工位</entityname.tsmhh_riot_insert>
-  <entitydescription.tsmhh_riot_insert>换装前先解除派工。用料包括金属坯片、控制板、增强织物、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_riot_insert>
+  <entitydescription.tsmhh_riot_insert>换装前先解除派工。用料包括金属坯片、控制板、增强织物、料包。驻防安保岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_riot_insert>
   <entityname.tsmhh_handling_insert>舱内装具工位</entityname.tsmhh_handling_insert>
-  <entitydescription.tsmhh_handling_insert>换装前先解除派工。用料包括金属坯片、控制板、增强织物、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_handling_insert>
+  <entitydescription.tsmhh_handling_insert>换装前先解除派工。用料包括金属坯片、控制板、增强织物、料包。机修岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_handling_insert>
   <entityname.tsmhh_pistolammo_insert>舱内短匣工位</entityname.tsmhh_pistolammo_insert>
-  <entitydescription.tsmhh_pistolammo_insert>换装前先解除派工。用料包括金属坯片、标准弹药单元。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_pistolammo_insert>
+  <entitydescription.tsmhh_pistolammo_insert>换装前先解除派工。用料包括金属坯片、标准弹药单元。弹药机修岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_pistolammo_insert>
   <entityname.tsmhh_rescue_insert>舱内抢险工位</entityname.tsmhh_rescue_insert>
-  <entitydescription.tsmhh_rescue_insert>换装前先解除派工。用料包括金属坯片、控制板、增强织物、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_rescue_insert>
+  <entitydescription.tsmhh_rescue_insert>换装前先解除派工。用料包括金属坯片、控制板、增强织物、料包。医护岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_rescue_insert>
   <entityname.tsmhh_helmet_insert>舱内头盔改装工位</entityname.tsmhh_helmet_insert>
-  <entitydescription.tsmhh_helmet_insert>换装前先解除派工。用料包括金属坯片、控制板、增强织物、光学模组、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_helmet_insert>
+  <entitydescription.tsmhh_helmet_insert>换装前先解除派工。用料包括金属坯片、控制板、增强织物、光学模组、料包。电气岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_helmet_insert>
   <entityname.tsmhh_optics_insert>舱内光学工位</entityname.tsmhh_optics_insert>
-  <entitydescription.tsmhh_optics_insert>换装前先解除派工。用料包括控制板、光学模组、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_optics_insert>
+  <entitydescription.tsmhh_optics_insert>换装前先解除派工。用料包括控制板、光学模组、料包。电气岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_optics_insert>
   <entityname.tsmhh_sidearms_insert>舱内自卫武器工位</entityname.tsmhh_sidearms_insert>
-  <entitydescription.tsmhh_sidearms_insert>换装前先解除派工。用料包括金属坯片、控制板、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_sidearms_insert>
+  <entitydescription.tsmhh_sidearms_insert>换装前先解除派工。用料包括金属坯片、控制板、料包。驻防安保岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_sidearms_insert>
   <entityname.tsmhh_compactammo_insert>舱内轻型弹匣工位</entityname.tsmhh_compactammo_insert>
-  <entitydescription.tsmhh_compactammo_insert>换装前先解除派工。用料包括金属坯片、标准弹药单元。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_compactammo_insert>
+  <entitydescription.tsmhh_compactammo_insert>换装前先解除派工。用料包括金属坯片、标准弹药单元。弹药机修岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_compactammo_insert>
   <entityname.tsmhh_shotshells_insert>舱内霰弹工位</entityname.tsmhh_shotshells_insert>
-  <entitydescription.tsmhh_shotshells_insert>换装前先解除派工。用料包括标准弹药单元。派一名居民，每批 4 件，库存目标 8，余量不足整批空位时暂停。</entitydescription.tsmhh_shotshells_insert>
+  <entitydescription.tsmhh_shotshells_insert>换装前先解除派工。用料包括标准弹药单元。弹药机修岗，派一名居民，每批 4 件，库存目标 8，余量不足整批空位时暂停。</entitydescription.tsmhh_shotshells_insert>
   <entityname.tsmhh_armament_insert>舱内复合装配台</entityname.tsmhh_armament_insert>
-  <entitydescription.tsmhh_armament_insert>换装前先解除派工。加工机械总成、复合板材、隔离夹层。派一名居民，每批 1 件，库存目标 6/8，余量不足整批空位时暂停。</entitydescription.tsmhh_armament_insert>
+  <entitydescription.tsmhh_armament_insert>换装前先解除派工。加工机械总成、复合板材、隔离夹层。机修岗，派一名居民，每批 1 件，库存目标 6/8，余量不足整批空位时暂停。</entitydescription.tsmhh_armament_insert>
   <entityname.tsmhh_depot_armament>仓储舱复合装配台</entityname.tsmhh_depot_armament>
-  <entitydescription.tsmhh_depot_armament>换装前先解除派工。加工机械总成、复合板材、隔离夹层。派一名居民，每批 1 件，库存目标 6/8，余量不足整批空位时暂停。</entitydescription.tsmhh_depot_armament>
+  <entitydescription.tsmhh_depot_armament>换装前先解除派工。加工机械总成、复合板材、隔离夹层。机修岗，派一名居民，每批 1 件，库存目标 6/8，余量不足整批空位时暂停。</entitydescription.tsmhh_depot_armament>
   <entityname.tsmhh_rifleammo_insert>舱内步枪弹匣工位</entityname.tsmhh_rifleammo_insert>
-  <entitydescription.tsmhh_rifleammo_insert>换装前先解除派工。用料包括金属坯片、标准弹药单元、料包。派一名居民，每批 2 件，库存目标 2，余量不足整批空位时暂停。</entitydescription.tsmhh_rifleammo_insert>
+  <entitydescription.tsmhh_rifleammo_insert>换装前先解除派工。用料包括金属坯片、标准弹药单元、料包。弹药机修岗，派一名居民，每批 2 件，库存目标 2，余量不足整批空位时暂停。</entitydescription.tsmhh_rifleammo_insert>
   <entityname.tsmhh_feeders_insert>舱内霰弹供弹工位</entityname.tsmhh_feeders_insert>
-  <entitydescription.tsmhh_feeders_insert>换装前先解除派工。用料包括金属坯片、标准弹药单元、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_feeders_insert>
+  <entitydescription.tsmhh_feeders_insert>换装前先解除派工。用料包括金属坯片、标准弹药单元、料包。弹药机修岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_feeders_insert>
   <entityname.tsmhh_protection_insert>舱内重防护工位</entityname.tsmhh_protection_insert>
-  <entitydescription.tsmhh_protection_insert>换装前先解除派工。用料包括增强织物、复合板材、隔离夹层、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_protection_insert>
+  <entitydescription.tsmhh_protection_insert>换装前先解除派工。用料包括增强织物、复合板材、隔离夹层、料包。机修岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_protection_insert>
   <entityname.tsmhh_armory_insert>舱内武器工位</entityname.tsmhh_armory_insert>
-  <entitydescription.tsmhh_armory_insert>换装前先解除派工。用料包括金属坯片、机械总成、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_armory_insert>
+  <entitydescription.tsmhh_armory_insert>换装前先解除派工。用料包括金属坯片、机械总成、料包。驻防安保岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_armory_insert>
   <entityname.tsmhh_shotgun_insert>舱内霰弹武器工位</entityname.tsmhh_shotgun_insert>
-  <entitydescription.tsmhh_shotgun_insert>换装前先解除派工。用料包括金属坯片、机械总成、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_shotgun_insert>
+  <entitydescription.tsmhh_shotgun_insert>换装前先解除派工。用料包括金属坯片、机械总成、料包。驻防安保岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_shotgun_insert>
   <entityname.tsmhh_boxed_insert>舱内弹药盒工位</entityname.tsmhh_boxed_insert>
-  <entitydescription.tsmhh_boxed_insert>换装前先解除派工。用料包括金属坯片、标准弹药单元、增强织物、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_boxed_insert>
+  <entitydescription.tsmhh_boxed_insert>换装前先解除派工。用料包括金属坯片、标准弹药单元、增强织物、料包。弹药机修岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_boxed_insert>
   <entityname.tsmhh_maritime_insert>舱内水下工位</entityname.tsmhh_maritime_insert>
-  <entitydescription.tsmhh_maritime_insert>换装前先解除派工。用料包括金属坯片、标准弹药单元、控制板、增强织物、机械总成、光学模组、料包。派一名居民，每批 1/2 件，库存目标 1/2，余量不足整批空位时暂停。</entitydescription.tsmhh_maritime_insert>
+  <entitydescription.tsmhh_maritime_insert>换装前先解除派工。用料包括金属坯片、标准弹药单元、控制板、增强织物、机械总成、光学模组、料包。机修岗，派一名居民，每批 1/2 件，库存目标 1/2，余量不足整批空位时暂停。</entitydescription.tsmhh_maritime_insert>
   <entityname.tsmhh_plates_insert>舱内防护插板工位</entityname.tsmhh_plates_insert>
-  <entitydescription.tsmhh_plates_insert>换装前先解除派工。用料包括金属坯片、复合板材、隔离夹层、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_plates_insert>
+  <entitydescription.tsmhh_plates_insert>换装前先解除派工。用料包括金属坯片、复合板材、隔离夹层、料包。机修岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_plates_insert>
   <entityname.tsmhh_rifles_insert>舱内步枪工位</entityname.tsmhh_rifles_insert>
-  <entitydescription.tsmhh_rifles_insert>换装前先解除派工。用料包括金属坯片、机械总成、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_rifles_insert>
+  <entitydescription.tsmhh_rifles_insert>换装前先解除派工。用料包括金属坯片、机械总成、料包。驻防安保岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_rifles_insert>
   <entityname.tsmhh_grenades_insert>舱内投掷工位</entityname.tsmhh_grenades_insert>
-  <entitydescription.tsmhh_grenades_insert>换装前先解除派工。用料包括金属坯片、标准弹药单元、控制板、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_grenades_insert>
+  <entitydescription.tsmhh_grenades_insert>换装前先解除派工。用料包括金属坯片、标准弹药单元、控制板、料包。驻防安保岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_grenades_insert>
   <entityname.tsmhh_sustained_insert>舱内机枪供弹工位</entityname.tsmhh_sustained_insert>
-  <entitydescription.tsmhh_sustained_insert>换装前先解除派工。用料包括金属坯片、标准弹药单元、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_sustained_insert>
+  <entitydescription.tsmhh_sustained_insert>换装前先解除派工。用料包括金属坯片、标准弹药单元、料包。弹药机修岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_sustained_insert>
   <entityname.tsmhh_special_insert>舱内特种弹匣工位</entityname.tsmhh_special_insert>
-  <entitydescription.tsmhh_special_insert>换装前先解除派工。用料包括金属坯片、标准弹药单元、控制板。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_special_insert>
+  <entitydescription.tsmhh_special_insert>换装前先解除派工。用料包括金属坯片、标准弹药单元、控制板。弹药机修岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_special_insert>
   <entityname.tsmhh_naval_insert>舱内舰载工位</entityname.tsmhh_naval_insert>
-  <entitydescription.tsmhh_naval_insert>换装前先解除派工。用料包括标准弹药单元、控制板、光学模组、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_naval_insert>
+  <entitydescription.tsmhh_naval_insert>换装前先解除派工。用料包括标准弹药单元、控制板、光学模组、料包。电气岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_naval_insert>
   <entityname.tsmhh_hazard_insert>舱内特种插板工位</entityname.tsmhh_hazard_insert>
-  <entitydescription.tsmhh_hazard_insert>换装前先解除派工。用料包括复合板材、隔离夹层、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_hazard_insert>
+  <entitydescription.tsmhh_hazard_insert>换装前先解除派工。用料包括复合板材、隔离夹层、料包。医护岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_hazard_insert>
   <entityname.tsmhh_marksman_insert>舱内精确武器工位</entityname.tsmhh_marksman_insert>
-  <entitydescription.tsmhh_marksman_insert>换装前先解除派工。用料包括金属坯片、控制板、机械总成、光学模组、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_marksman_insert>
+  <entitydescription.tsmhh_marksman_insert>换装前先解除派工。用料包括金属坯片、控制板、机械总成、光学模组、料包。驻防安保岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_marksman_insert>
   <entityname.tsmhh_breach_insert>舱内破障工位</entityname.tsmhh_breach_insert>
-  <entitydescription.tsmhh_breach_insert>换装前先解除派工。用料包括金属坯片、标准弹药单元、控制板、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_breach_insert>
+  <entitydescription.tsmhh_breach_insert>换装前先解除派工。用料包括金属坯片、标准弹药单元、控制板、料包。驻防安保岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_breach_insert>
   <entityname.tsmhh_precision_insert>舱内精确弹药工位</entityname.tsmhh_precision_insert>
-  <entitydescription.tsmhh_precision_insert>换装前先解除派工。用料包括金属坯片、标准弹药单元、控制板、料包。派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_precision_insert>
+  <entitydescription.tsmhh_precision_insert>换装前先解除派工。用料包括金属坯片、标准弹药单元、控制板、料包。弹药机修岗，派一名居民，每批 1 件，库存目标 1，余量不足整批空位时暂停。</entitydescription.tsmhh_precision_insert>
   <entityname.tsmhh_heavy_insert>舱内重弹工位</entityname.tsmhh_heavy_insert>
-  <entitydescription.tsmhh_heavy_insert>换装前先解除派工。用料包括金属坯片、标准弹药单元、控制板、机械总成、光学模组、料包。派一名居民，每批 1/2 件，库存目标 1/2，余量不足整批空位时暂停。</entitydescription.tsmhh_heavy_insert>
+  <entitydescription.tsmhh_heavy_insert>换装前先解除派工。用料包括金属坯片、标准弹药单元、控制板、机械总成、光学模组、料包。弹药机修岗，派一名居民，每批 1/2 件，库存目标 1/2，余量不足整批空位时暂停。</entitydescription.tsmhh_heavy_insert>
   <entityname.tsmhh_room_research>基础研究席</entityname.tsmhh_room_research>
   <entitydescription.tsmhh_room_research>派一名居民进行基础研究。进阶课题仍需原生进阶设施。</entitydescription.tsmhh_room_research>
 </infotexts>

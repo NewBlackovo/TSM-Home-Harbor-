@@ -7,6 +7,7 @@ param(
     [Parameter(Mandatory)][string]$Tsm,
     [Parameter(Mandatory)][string]$LuaCs,
     [Parameter(ParameterSetName='Server')][switch]$Matrix,
+    [string]$OperationsLuaCs,
     [Parameter(ParameterSetName='Client', Mandatory)][switch]$SinglePlayer
 )
 $ErrorActionPreference = 'Stop'
@@ -34,11 +35,16 @@ try {
     Copy-Item -LiteralPath $Tsm -Destination "$fixture/LocalMods/TSM" -Recurse
     Copy-Item -LiteralPath $LuaCs -Destination "$fixture/LocalMods/LuaCsForBarotrauma" -Recurse
     Copy-Item -LiteralPath "$PSScriptRoot/../package" -Destination "$fixture/LocalMods/TSMHomeHarbor" -Recurse
+    if ($OperationsLuaCs) {
+        $assemblyDir=New-Item -ItemType Directory -Path (Join-Path $fixture 'Freight')
+        & "$PSScriptRoot/compile_operations.ps1" -Game $source -LuaCs $OperationsLuaCs -OutputDirectory $assemblyDir.FullName
+    }
     if ($SinglePlayer) {
         & (Join-Path $PSScriptRoot 'single_native.ps1') -Fixture $fixture
         return
     }
     $cases = if ($Matrix) { 'Control','NoDlc','NoTsm','Neither','Full' } else { 'Full' }
+    if ($OperationsLuaCs) { $cases = @($cases) + 'Freight' }
     foreach ($case in $cases) {
         # Each package list needs a fresh process with no registered plugins.
         & pwsh -NoProfile -File "$PSScriptRoot/campaign_case.ps1" -Fixture $fixture -Case $case

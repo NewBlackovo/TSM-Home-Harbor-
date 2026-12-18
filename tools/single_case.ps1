@@ -115,4 +115,7 @@ $map = $campaign.Map
 $dlc = [AppDomain]::CurrentDomain.GetAssemblies() | Where-Object FullName -like 'HomeAndHarborClient,*'
 . (Join-Path $PSScriptRoot 'campaign_production.ps1')
 
+if (Test-Path -LiteralPath "$game/Freight/Client.dll") {
+    & (Join-Path $PSScriptRoot 'freight_case.ps1') -Side Client
+}
 [IO.File]::WriteAllText((Join-Path $game 'Data/single-passed.txt'),'singleplayer-ok')

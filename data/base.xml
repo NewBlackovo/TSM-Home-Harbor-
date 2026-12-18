@@ -12,7 +12,7 @@
   </Item>
   <Item identifier="tsmhh_packingbench" category="Misc" tags="workstation" scale="0.5" isshootable="true" GrabWhenSelected="true" spritecolor="176,206,187,255">
     <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="1200,0,416,336" depth="0.75" premultiplyalpha="false" origin="0.5,0.5"/>
-    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="5" SkillIdentifier="mechanical" IndicatorColor="132,191,166,255">
+    <WorkstationComponent OverridingJobIdentifier="mechanic" JobTitle="dwellerjob.mechanic" MaxAssignedNPCs="1" ResourceUIIdentifier="producedgoods" MenuOrder="5" SkillIdentifier="mechanical" SkillIncreasePerWorldStep="75" ItemsToEquipOptional="mechanicoutfit" IndicatorColor="132,191,166,255">
       <ResourceGenerator MaximumRecipesPerTick="1">
         <ConvertItem resource="goods_mining" OutputResource="workstation_goods" EnabledByDefault="false">
           <ConsumedItem item="steel" amount="2"/>

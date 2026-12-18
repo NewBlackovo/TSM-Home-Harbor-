@@ -1,5 +1,7 @@
 # 长期研发手册
 
+1.0 工程候选请先看[调度、岗位与驻防](OPERATIONS.md)、[素材表](ASSET_REQUIREMENTS.md)和[实测范围](TEST_REPORT.md)。
+
 先看[项目状态](../PROJECT_STATUS.md)，接着按[当前交接](../HANDOFF.md)选择一项可复验的工作。所有变更保留在 Git 历史中，日常开发直接维护对应页面。
 
 | 想解决的问题 | 维护位置 | 何时更新 |

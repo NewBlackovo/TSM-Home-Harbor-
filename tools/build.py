@@ -37,7 +37,11 @@ FILES = {
     "Texts/English.xml": "Text",
     "Texts/SimplifiedChinese.xml": "Text",
 }
+# LuaCs discovers its own RunConfig and C# sources outside FileGroup.
+SCRIPTS = {"CSharp/RunConfig.xml", "CSharp/Client/HarborMenu.cs", "CSharp/Shared/DutyKeys.cs",
+           "CSharp/Shared/Operations.cs", "CSharp/Shared/CampaignFreight.cs", "CSharp/Shared/Freight.cs"}
 DOCS = {
+    "docs/OPERATIONS",
     "README", "AGENTS", "PROJECT_STATUS", "HANDOFF", "CHANGELOG",
     "docs/README", "docs/PROJECT_DESIGN", "docs/ARCHITECTURE",
     "docs/NATIVE_CAPABILITIES", "docs/LORE_REFERENCE", "docs/BALANCE",
@@ -48,13 +52,21 @@ DOCS = {
 
 
 def validate(package):
-    expected = set(FILES) | {"filelist.xml", *ROOM_FILES}
+    expected = set(FILES) | {"filelist.xml", *ROOM_FILES, *SCRIPTS}
     files = {p.relative_to(package).as_posix() for p in package.rglob("*") if p.is_file()}
     require(files == expected, f"Package inventory mismatch: {files ^ expected}")
     roots = {}
     for path in sorted(files):
         source = package / path
         require(source.resolve() == package.resolve() / path, f"Unexpected link: {path}")
+        if path in SCRIPTS:
+            if path.endswith(".cs"):
+                require("namespace TsmHarbor" in source.read_text(encoding="utf-8"), "Invalid code module")
+            else:
+                config = ET.parse(source).getroot()
+                require(config.tag == "RunConfig" and [(n.tag, n.text) for n in config] ==
+                        [("Server", "Standard"), ("Client", "Standard")], "Unexpected LuaCs permissions")
+            continue
         if path in ROOM_FILES:
             continue
         root = roots[path] = ET.parse(source).getroot()
@@ -210,7 +222,7 @@ def build(root=ROOT):
     output = root / "dist" / f"TSMHomeHarbor-{version}.zip"
     output.parent.mkdir(exist_ok=True)
     with ZipFile(output, "w") as archive:
-        for filename in sorted([*FILES, "filelist.xml", *ROOM_FILES]):
+        for filename in sorted([*FILES, "filelist.xml", *ROOM_FILES, *SCRIPTS]):
             info = ZipInfo("TSMHomeHarbor/" + filename)
             info.create_system = 3
             info.external_attr = 0o100644 << 16

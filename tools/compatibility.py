@@ -16,6 +16,7 @@ BASE = "0.4.0"
 RELEASES = {
     BASE: "2045e8737eab73d88903b3a8716cf2ad34e99868cd890fc5080c1cc159b135d4",
     "0.5.0": "313fea6a021af5e9b839bcff7433c5e4a74c96844744de59811014f1ef419578",
+    "0.6.0": "59e56d4b9ef69daf29246651300bf0a6af945a8590d16428d4f5f4b583b40e8e",
 }
 LATEST = next(reversed(RELEASES))
 
@@ -61,7 +62,7 @@ def package_digest(files):
     """Ignore ZIP metadata, file ordering and XML checkout line endings."""
     hashes = {}
     for key, raw in files.items():
-        if key.endswith(".xml"):
+        if key.endswith((".xml", ".cs")):
             raw = raw.replace(b"\r\n", b"\n")
         hashes[key] = sha256(raw).hexdigest()
     return sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
