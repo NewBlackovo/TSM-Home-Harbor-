@@ -20,14 +20,17 @@
   </Category>
   <Tier identifier="basic" color="#ffbf00" unlocktext="entityname.outpostmanagerworkstation">
     <Row prefabs="tsmhh_outfit"/>
-    <Row prefabs="tsmhh_cargo,tsmhh_armor,tsmhh_accessories"/>
-    <Row prefabs="tsmhh_storage,tsmhh_medic,tsmhh_handling,tsmhh_riot,tsmhh_pistolammo"/>
-    <Row prefabs="tsmhh_rescue,tsmhh_helmet,tsmhh_optics,tsmhh_sidearms,tsmhh_compactammo,tsmhh_shotshells"/>
+    <Row prefabs="tsmhh_forming"/>
+    <Row prefabs="tsmhh_electronics,tsmhh_cargo,tsmhh_armor"/>
+    <Row prefabs="tsmhh_accessories,tsmhh_storage,tsmhh_medic,tsmhh_riot"/>
+    <Row prefabs="tsmhh_handling,tsmhh_pistolammo,tsmhh_rescue,tsmhh_helmet"/>
+    <Row prefabs="tsmhh_optics,tsmhh_sidearms,tsmhh_compactammo,tsmhh_shotshells"/>
   </Tier>
   <Tier identifier="advanced" color="#b6ffdb" unlocktext="entityname.op_researchterminal">
-    <Row prefabs="tsmhh_protection,tsmhh_armory,tsmhh_shotgun,tsmhh_rifleammo,tsmhh_feeders"/>
-    <Row prefabs="tsmhh_maritime,tsmhh_plates,tsmhh_rifles,tsmhh_grenades,tsmhh_sustained,tsmhh_boxed"/>
-    <Row prefabs="tsmhh_naval,tsmhh_hazard,tsmhh_marksman,tsmhh_breach,tsmhh_precision,tsmhh_special"/>
+    <Row prefabs="tsmhh_armament,tsmhh_rifleammo,tsmhh_feeders"/>
+    <Row prefabs="tsmhh_protection,tsmhh_armory,tsmhh_shotgun,tsmhh_boxed"/>
+    <Row prefabs="tsmhh_maritime,tsmhh_plates,tsmhh_rifles,tsmhh_grenades,tsmhh_sustained,tsmhh_special"/>
+    <Row prefabs="tsmhh_naval,tsmhh_hazard,tsmhh_marksman,tsmhh_breach,tsmhh_precision"/>
     <Row prefabs="tsmhh_heavy"/>
   </Tier>
 </TechnologyTree>

@@ -7,11 +7,15 @@ from zipfile import ZipFile, ZipInfo
 
 if __package__:
     from .generate import generated_files
+    from .production import condition, index_bytes
+    from .compatibility import check_compatibility
     from .check_room import validate_room
     from .room import ROOM_PATH
     from .industry import load, product_guide, require, summary
 else:
     from generate import generated_files
+    from production import condition, index_bytes
+    from compatibility import check_compatibility
     from check_room import validate_room
     from room import ROOM_PATH
     from industry import load, product_guide, require, summary
@@ -36,7 +40,7 @@ DOCS = {
     "docs/README", "docs/PROJECT_DESIGN", "docs/ARCHITECTURE",
     "docs/NATIVE_CAPABILITIES", "docs/LORE_REFERENCE", "docs/BALANCE",
     "docs/DECISIONS", "docs/ASSET_REQUIREMENTS", "docs/ROADMAP",
-    "docs/PRODUCTS", "docs/DISPATCH", "docs/STATION", "docs/PERSISTENCE",
+    "docs/PRODUCTS", "docs/PRODUCTION_TESTS", "docs/DISPATCH", "docs/STATION", "docs/PERSISTENCE",
     "docs/MANUFACTURING_ROOM", "docs/INDUSTRY", "docs/SAVE_COMPATIBILITY", "docs/TEST_PLAN", "docs/TEST_REPORT",
 }
 
@@ -73,11 +77,17 @@ def validate(package):
             "Unexpected registration")
 
     items = roots["Items.xml"]
-    count = len(load(package.parent, "industry"))
+    stored = package.parent / "data/production_index.json"
+    require(stored.read_bytes().replace(b"\r\n", b"\n") == index_bytes(package.parent),
+            "Stale production index. Run python tools/generate.py")
+    plan = load(package.parent, "production_index")
+    count = len(plan["lines"])
+    parts = {key for key, recipe in plan["recipes"].items() if recipe["kind"] == "part"}
     catalogs = roots["Catalog.xml"]
     ids = [i.get("identifier") for i in items]
     require(items.tag == "Items" and all(i.tag == "Item" and i.get("identifier", "").startswith("tsmhh_")
-            for i in items) and len(ids) == len(set(ids)) == count + 3, "Unexpected item definition")
+            for i in items) and len(ids) == len(set(ids)) == count + 3 + len(parts) and parts <= set(ids),
+            "Unexpected item definition")
     lot = items.find("Item[@identifier='tsmhh_supplylot']")
     require(lot is not None and not any(n.tag.lower() == "itemcontainer" for n in lot.iter()),
             "Unsafe order cargo")
@@ -114,10 +124,16 @@ def validate(package):
             require(recipe.tag == "ConvertItem" and recipe.get("EnabledByDefault") == "false"
                     and recipe.get("OutputResource") == "workstation_goods", "Invalid conversion controls")
             if key != "tsmhh_packingbench":
-                require(recipe.get("resource") == "workstation_goods" and
-                        [n.tag for n in recipe] == ["Requirement", "ConsumedItem", "ProducedItem"] and
-                        recipe[0].get("condition") == "eq 0" and recipe[0].get("item") == recipe[2].get("item")
-                        and recipe[1].get("item") == "tsmhh_supplylot" and recipe[2].get("Amount") == "1",
+                product = recipe.find("ProducedItem").get("item")
+                expected = plan["recipes"].get(product)
+                require(expected and key == "tsmhh_" + expected["line"] + "_bench"
+                        and recipe.get("resource") == "workstation_goods"
+                        and [n.tag for n in recipe] ==
+                        ["Requirement"] + ["ConsumedItem"] * len(expected["inputs"]) + ["ProducedItem"]
+                        and recipe[0].attrib == {"item": product, "condition": condition(expected)}
+                        and recipe[-1].get("Amount") == str(expected["amount"])
+                        and [n.attrib for n in recipe[1:-1]] ==
+                        [{"item": item, "amount": str(n)} for item, n in expected["inputs"].items()],
                         "Invalid stock limit or output")
     packing = stations["tsmhh_packingbench"].find("ResourceGenerator")
     require(len(packing) == 2, "Wrong supply options")
@@ -145,6 +161,7 @@ def validate(package):
     for name, data in generated_files(package.parent).items():
         require((package / name).read_bytes().replace(b"\r\n", b"\n") == data,
                 f"Stale generated file {name}. Run python tools/generate.py")
+    check_compatibility(package)
     return version
 
 

@@ -14,16 +14,6 @@
       "source": "craft",
       "signature": "09af2eecaf5af1ac14407a5888aeabf048ae8afa3b41374fa9ba50e77883371e"
     },
-    "tsm_mingfu_uniform": {
-      "line": "outfit",
-      "source": "craft",
-      "signature": "75045f224e0c08119c6d7088e1e768652439f578a6efc425169cf0da6d9b4bf7"
-    },
-    "tsm_sundawn_uniform": {
-      "line": "outfit",
-      "source": "craft",
-      "signature": "d5129432f980f48ff11b85c87cbc46947a9e07e626ecd3c6478f17d2f8ed1d68"
-    },
     "tsm_advanced_uniform": {
       "line": "outfit",
       "source": "craft",
@@ -38,11 +28,6 @@
       "line": "cargo",
       "source": "shop+craft",
       "signature": "4a4f1e4b32e4e17e319d7b2c434e86a4a3944a2cd7af4226ed897eb0745f1e7f"
-    },
-    "tsm_bag_small": {
-      "line": "cargo",
-      "source": "craft",
-      "signature": "f9ee175c765e8fe401f766074fef1b33abf7a9c80d4b9fef0421b46f51e0c4f7"
     },
     "tsm_bag_medium": {
       "line": "cargo",
@@ -74,16 +59,6 @@
       "source": "shop+craft",
       "signature": "1ff1105c43b7313747d9a894846f1ebc4189231cbe1255bff0e7a6c0d787491b"
     },
-    "tsm_sighting_pistols": {
-      "line": "accessories",
-      "source": "shop+craft",
-      "signature": "3231cad8c294f8abf17a081b819b05ad90e88aafe0d9331ba9e430a917851811"
-    },
-    "tsm_flashlight": {
-      "line": "accessories",
-      "source": "shop+craft",
-      "signature": "547bdd08d108bb18c92c9b3fd9876f3f176bade49fa204da87f1551ab2c94aff"
-    },
     "tsm_flashlight_t": {
       "line": "accessories",
       "source": "shop+craft",
@@ -93,16 +68,6 @@
       "line": "accessories",
       "source": "shop+craft",
       "signature": "e21b1d93fc04eaf3fad0b430442cb254828214177b0297342f7ddf9ce8803b9b"
-    },
-    "tsm_qc_ammo_box_white": {
-      "line": "storage",
-      "source": "shop+craft",
-      "signature": "17de232e1d71dc290cac20a4d9b6a7c87b5d5dedf348667ecdaf080276bc3d22"
-    },
-    "tsm_qc_ammo_box_brown": {
-      "line": "storage",
-      "source": "shop+craft",
-      "signature": "befef9f1853d8facdcd7116452cc4691c074bbdfb481b9bc125e643b76b7c367"
     },
     "tsm_qc_ammo_box_blue": {
       "line": "storage",
@@ -194,11 +159,6 @@
       "source": "shop+craft",
       "signature": "6aaa2effbbd4829a57ae430aa1d4742de012f907ebaeac9e2131f321e1391d68"
     },
-    "tsm_stock_pistols": {
-      "line": "handling",
-      "source": "shop+craft",
-      "signature": "b086cce0bf1655a117d314bd35e306e2b5b268c51de254e870b836aefb81cab9"
-    },
     "tsm_shotgun_bulletbag": {
       "line": "handling",
       "source": "shop+craft",
@@ -219,11 +179,6 @@
       "source": "shop+craft",
       "signature": "7c45a6780b9a330f586d416a5fe232db90b268f3616d41ab4066c28a6860e71f"
     },
-    "tsm_handcannonround_copper": {
-      "line": "pistolammo",
-      "source": "craft",
-      "signature": "7134f532f16689acf8ca535e0a31d9d203d8a849b9bcacceee1860717a2c3a79"
-    },
     "tsm_9_krmag": {
       "line": "pistolammo",
       "source": "craft",
@@ -243,11 +198,6 @@
       "line": "pistolammo",
       "source": "craft",
       "signature": "e5ac8ec9c9359939e0ba8535c42a8bb1d89b7ab570d911484f67e5ca24e59b1b"
-    },
-    "tsm_m1_mag": {
-      "line": "pistolammo",
-      "source": "craft",
-      "signature": "6126df5066ce3c1e40030a48f231acbfe7aee7116cdbe45b4daeaf24b4cfd00d"
     },
     "tsm_daylight": {
       "line": "rescue",
@@ -344,26 +294,6 @@
       "source": "craft",
       "signature": "87415b717dc00694804983ec646a264888be0768a05a811a823fc3a726c39fd6"
     },
-    "tsm_92_pistols": {
-      "line": "sidearms",
-      "source": "craft",
-      "signature": "61beb1b1250c6064c7b5f72bb76df52c83d95203867dcc09c15524dd87f2a766"
-    },
-    "tsm_pps43": {
-      "line": "sidearms",
-      "source": "craft",
-      "signature": "f3596548f08176a35eaeab87d6e82b21e7f58b0dbb57605d397ea124afebed4e"
-    },
-    "tsm_m3": {
-      "line": "sidearms",
-      "source": "craft",
-      "signature": "f0f75f9ce1ed7798de313e6bf4fb07c838611fa3f87a0baff26df5e1e65a9433"
-    },
-    "tsm_1921": {
-      "line": "sidearms",
-      "source": "craft",
-      "signature": "a14129750cdb01bc93e8b24e33957539109251dec292209d1e165bb77310451e"
-    },
     "tsm_js9": {
       "line": "sidearms",
       "source": "craft",
@@ -412,37 +342,44 @@
     "tsm_12_ld": {
       "line": "shotshells",
       "source": "shop+craft",
-      "signature": "cf350d3068a68aaef63aa7195a1cd4a9304e4c5a16626431e1b618c134d40a12"
+      "signature": "cf350d3068a68aaef63aa7195a1cd4a9304e4c5a16626431e1b618c134d40a12",
+      "batchable": true
     },
     "tsm_12_jx": {
       "line": "shotshells",
       "source": "shop+craft",
-      "signature": "b84bd70bd433d2d37b99bf9eb445c869ab7436dc0383d4eda4b29486873ca287"
+      "signature": "b84bd70bd433d2d37b99bf9eb445c869ab7436dc0383d4eda4b29486873ca287",
+      "batchable": true
     },
     "tsm_12_apdt": {
       "line": "shotshells",
       "source": "craft",
-      "signature": "8f8808301ac54caedd47b416d14f9ecae610b1f85b70d5c89273a37b2cb89583"
+      "signature": "8f8808301ac54caedd47b416d14f9ecae610b1f85b70d5c89273a37b2cb89583",
+      "batchable": true
     },
     "tsm_12_lx": {
       "line": "shotshells",
       "source": "craft",
-      "signature": "880e169ce27f50359bbc2c7557000610487d3578da7fdccf5e0592273ecd91c9"
+      "signature": "880e169ce27f50359bbc2c7557000610487d3578da7fdccf5e0592273ecd91c9",
+      "batchable": true
     },
     "tsm_12_hz": {
       "line": "shotshells",
       "source": "craft",
-      "signature": "9dc9a603027ce6885c89e359aafba164dd6dceda4bfb844fc08480d723d75f57"
+      "signature": "9dc9a603027ce6885c89e359aafba164dd6dceda4bfb844fc08480d723d75f57",
+      "batchable": true
     },
     "tsm_shotgunammo_4_db": {
       "line": "shotshells",
       "source": "craft",
-      "signature": "223ec7c6a01e287fe7ba57d75a8d31be42c2d90414e23547cc682418d3200ec9"
+      "signature": "223ec7c6a01e287fe7ba57d75a8d31be42c2d90414e23547cc682418d3200ec9",
+      "batchable": true
     },
     "tsm_sabot": {
       "line": "shotshells",
       "source": "shop+craft",
-      "signature": "6b73c9d9cc72f48178204f1bd7d2364feff0147ae4f24f8174ffaac4ff3bfcc7"
+      "signature": "6b73c9d9cc72f48178204f1bd7d2364feff0147ae4f24f8174ffaac4ff3bfcc7",
+      "batchable": true
     },
     "tsm_map_suit": {
       "line": "protection",
@@ -502,37 +439,44 @@
     "tsm_krmagazine": {
       "line": "rifleammo",
       "source": "craft",
-      "signature": "c566b41c1b0d8abf5345075043022c6e0e3d68e9d1057a3edca94f8586d9261f"
+      "signature": "c566b41c1b0d8abf5345075043022c6e0e3d68e9d1057a3edca94f8586d9261f",
+      "batchable": true
     },
     "tsm_magazinecj": {
       "line": "rifleammo",
       "source": "craft",
-      "signature": "2930569b2be0695336cf2ee459263de7942184d8c27727b3513c709226514a5e"
+      "signature": "2930569b2be0695336cf2ee459263de7942184d8c27727b3513c709226514a5e",
+      "batchable": true
     },
     "tsm_drum_cj": {
       "line": "rifleammo",
       "source": "craft",
-      "signature": "fa9520fcdd8f599c71395eb45381ffdd1106c677b2aadd2831ac538f5f0bf8fc"
+      "signature": "fa9520fcdd8f599c71395eb45381ffdd1106c677b2aadd2831ac538f5f0bf8fc",
+      "batchable": true
     },
     "tsm_58_mag_kr": {
       "line": "rifleammo",
       "source": "craft",
-      "signature": "0636affbc842456b9f5ed3a007b10df958c5fb71987d3eb5ee43be505dad5e3b"
+      "signature": "0636affbc842456b9f5ed3a007b10df958c5fb71987d3eb5ee43be505dad5e3b",
+      "batchable": true
     },
     "tsm_58_mag_drum": {
       "line": "rifleammo",
       "source": "craft",
-      "signature": "f3101c199e865756bb8ac1acaf13a0ac0ffcf13e4c0114c71c63021d3f0a7041"
+      "signature": "f3101c199e865756bb8ac1acaf13a0ac0ffcf13e4c0114c71c63021d3f0a7041",
+      "batchable": true
     },
     "tsm_58_mag_cj": {
       "line": "rifleammo",
       "source": "craft",
-      "signature": "8abace253e405be47b01fefbedf4da418124fd337f72dd8891a2da8b94cf5c5a"
+      "signature": "8abace253e405be47b01fefbedf4da418124fd337f72dd8891a2da8b94cf5c5a",
+      "batchable": true
     },
     "tsm_58_drum_cj": {
       "line": "rifleammo",
       "source": "craft",
-      "signature": "d4eba8d0546ef70a7f969790b2b95ee8ae71b3d8f44676a9c94cbace4798b7a6"
+      "signature": "d4eba8d0546ef70a7f969790b2b95ee8ae71b3d8f44676a9c94cbace4798b7a6",
+      "batchable": true
     },
     "tsm_shotgun_mag": {
       "line": "feeders",
@@ -592,22 +536,26 @@
     "tsm_kep_spear": {
       "line": "maritime",
       "source": "craft",
-      "signature": "10d66fa9d92ae002734e22b3ad1ce0a46711edb6853c043a34fd247f58dddc1d"
+      "signature": "10d66fa9d92ae002734e22b3ad1ce0a46711edb6853c043a34fd247f58dddc1d",
+      "batchable": true
     },
     "tsm_kep_spear_he": {
       "line": "maritime",
       "source": "shop+craft",
-      "signature": "6bb4b11a165f98bd3c677652b036b025f442f112d45712a6faf75708e47ae42f"
+      "signature": "6bb4b11a165f98bd3c677652b036b025f442f112d45712a6faf75708e47ae42f",
+      "batchable": true
     },
     "tsm_kep_spear_12": {
       "line": "maritime",
       "source": "shop+craft",
-      "signature": "4041c068c67a4e1ec8e9ac613857883bef9313c9c5370f195251a37b40701534"
+      "signature": "4041c068c67a4e1ec8e9ac613857883bef9313c9c5370f195251a37b40701534",
+      "batchable": true
     },
     "tsm_kep_spear_heat": {
       "line": "maritime",
       "source": "shop+craft",
-      "signature": "5e543f14b63f28f01812339aa2d948c4d600226b3cb3e3c90a6e956c63bc18a3"
+      "signature": "5e543f14b63f28f01812339aa2d948c4d600226b3cb3e3c90a6e956c63bc18a3",
+      "batchable": true
     },
     "tsm_armor_lacerations": {
       "line": "plates",
@@ -887,12 +835,14 @@
     "tsm_20_ammo": {
       "line": "heavy",
       "source": "craft",
-      "signature": "2e904db22f7cefe00f486a35adaf650668dcbc412bbd250bd727a3238c1e57c0"
+      "signature": "2e904db22f7cefe00f486a35adaf650668dcbc412bbd250bd727a3238c1e57c0",
+      "batchable": true
     },
     "tsm_b_rocket": {
       "line": "heavy",
       "source": "shop+craft",
-      "signature": "794c1f3afed82eb1f5519f85cfb3c0b6ff4b612270e93ec135b51ad8089b667f"
+      "signature": "794c1f3afed82eb1f5519f85cfb3c0b6ff4b612270e93ec135b51ad8089b667f",
+      "batchable": true
     }
   }
 }

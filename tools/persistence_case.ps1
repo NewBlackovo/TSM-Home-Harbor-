@@ -12,8 +12,8 @@ if ($roster.Count) { throw 'Expected an empty test roster' }
 try {
     # Restore the component keys normally provided by real placed items.
     # The campaign fixture constructs generators without a parent component.
-    $genNames = 'outpostmanagerworkstation','tsmhh_room_research','op_researchterminal','tsmhh_packingbench','tsmhh_outfit_bench','tsmhh_armor_insert'
-    $generators = @($starter,$desk,$advanced,$packer,$bench,$insert)
+    $genNames = 'outpostmanagerworkstation','tsmhh_room_research','op_researchterminal','tsmhh_packingbench','tsmhh_outfit_bench','tsmhh_armor_insert','tsmhh_forming_bench'
+    $generators = @($starter,$desk,$advanced,$packer,$bench,$insert,$former)
     for ($i = 0; $i -lt $generators.Count; $i++) {
         $gen = $generators[$i]
         $generatorType.GetProperty('ItemPrefabIdentifier',$instance).SetValue($gen,$ids[$genNames[$i]])
@@ -84,14 +84,28 @@ try {
     $readPack = $readGenerators['tsmhh_packingbench']
     $readBench = $readGenerators['tsmhh_outfit_bench']
     $readMine = $funds.GetValue($restoredSite.ResourceManager)[$keys['goods_mining']]
-    $readMine.Modify($steel,[single]4)
-    $readMine.Modify($plastic,[single]2)
     function Invoke-SavedTick($generator) {
         $shared.Clear()
         $null = $tick.Invoke($generator,@($restoredSite,$shared))
     }
+    # Short by one supply lot: do not partially debit the other ingredients.
+    $readBay = $readGenerators['tsmhh_armor_insert']
+    Invoke-SavedTick $readBay
+    Assert-Inventory $restoredGoods $restoredPeer
+    $readMine.Modify($steel,[single]12)
+    $readMine.Modify($plastic,[single]6)
     Invoke-SavedTick $readPack
-    Invoke-SavedTick $readPack
+    Invoke-SavedTick $readBay
+    if ($restoredGoods.CountItems($vest) -ne 1 -or $restoredGoods.CountItems($lot) -or
+        $restoredGoods.CountItems($blank) -ne 1 -or $restoredGoods.CountItems($fabric) -ne 1) {
+        throw 'Three-input bay project did not resume after LoadGame'
+    }
+    1..5 | ForEach-Object { Invoke-SavedTick $readPack }
+    # Only the last selected forming recipe should still be enabled.
+    Invoke-SavedTick $readGenerators['tsmhh_forming_bench']
+    if ($restoredGoods.CountItems($blank) -ne 1 -or $restoredGoods.CountItems($fabric) -ne 3) {
+        throw 'Intermediate project selection did not survive LoadGame'
+    }
     Invoke-SavedTick $readBench
     if ($restoredGoods.CountItems($lot) -ne 3 -or $restoredGoods.CountItems($backpack) -ne 1 -or
         $readMine.CountItems($steel) -or $readMine.CountItems($plastic)) { throw 'Post-load cap or production failed' }
@@ -99,7 +113,7 @@ try {
     Invoke-SavedTick $readBench
     if ($restoredGoods.CountItems($lot) -ne 0 -or $restoredGoods.CountItems($backpack) -ne 1 -or
         $restoredPeer.CountItems($lot) -ne 4) { throw 'Post-load refill or isolation failed' }
-    'Campaign archive, 35 completed technologies, two balances and post-load replenishment passed'
+    "Campaign archive, $($lines.Count + 2) technologies, two sites, restored intermediates and three-input assembly passed"
 
     # Build two server-side Client records. Each needs a queue registry but
     # no server peer, real player or open socket. Do not set an owner connection.
@@ -126,39 +140,9 @@ try {
     if (!$allowed.Invoke($null,@($managerPeer)) -or $allowed.Invoke($null,@($guestPeer))) {
         throw 'Outpost management permission mismatch'
     }
-    $packetTool = Join-Path $PSScriptRoot 'research_packet.ps1'
-    & pwsh -NoProfile -File $packetTool -Fixture $game -Phase Request
-    if ($LASTEXITCODE) { throw 'Client request encoder failed' }
-
-    $netType = Get-TestType INetSerializableStruct
-    $rwType = Get-TestType Networking.ReadWriteMessage
-    $requestType = Get-DlcType 'ResearchManager+ClientSetActiveResearchNetworkData'
-    $bytes = [IO.File]::ReadAllBytes("$game/Data/Saves/request.bin")
-    $readCtor = $rwType.GetConstructors($instance).Where({ $_.GetParameters().Length -eq 4 })[0]
-    $buffer = $readCtor.Invoke(@($bytes,0,($bytes.Length*8),$false))
-    $request = $netType.GetMethod('Read',$static).MakeGenericMethod($requestType).Invoke($null,@($buffer))
-    if ($buffer.BitPosition -ne $buffer.LengthBits) { throw 'Trailing request bytes' }
-    if ($request.Identifier.Value -ne 'mining' -or $restoredResearch.ActiveResearch) { throw 'Unexpected research request' }
-    $changeResearch = $rmType.GetMethod('OnClientRequestSetActiveResearch',$static)
-    $changeResearch.Invoke($null,@($request,$guestPeer))
-    if ($restoredResearch.ActiveResearch) { throw 'Guest bypassed campaign permissions' }
-    $changeResearch.Invoke($null,@($request,$managerPeer))
-    if ($restoredResearch.ActiveResearch.Prefab.Identifier.Value -ne 'mining') { throw 'Management request refused' }
-
-    # Decode two successive full snapshots in clean client processes.
-    $syncType = Get-DlcType 'ResearchManager+SyncResearchNetworkData'
-    foreach ($expectedProgress in 0,1) {
-        if ($expectedProgress) { Invoke-SavedTick $readGenerators['tsmhh_room_research'] }
-        $payload = $syncType.GetConstructors($instance)[0].Invoke(@($restoredResearch.CurrentResearches,$restoredResearch.ActiveResearch))
-        $buffer = [Activator]::CreateInstance($rwType)
-        $netType.GetMethod('Write',$instance).Invoke($payload,@($buffer))
-        if (!$buffer.LengthBytes -or $buffer.LengthBits % 8) { throw 'Invalid research snapshot' }
-        [IO.File]::WriteAllBytes("$game/Data/Saves/sync.bin",[byte[]]$buffer.Buffer[0..($buffer.LengthBytes-1)])
-        & pwsh -NoProfile -File $packetTool -Fixture $game -Phase Snapshot -ExpectedProgress $expectedProgress
-        if ($LASTEXITCODE) { throw 'Client snapshot decoder failed' }
-    }
-    'Client request, server authorization and two research snapshots passed. No live connections.'
+    & (Join-Path $PSScriptRoot 'research_sync_case.ps1')
 } finally {
+    foreach ($peer in $roster) { $peer.Dispose() }
     $roster.Clear()
     $server.GetType().GetProperty('VoipServer',$instance).SetValue($server,$previousVoip)
     $main.GetField('GameSession',$static).SetValue($null,$session)

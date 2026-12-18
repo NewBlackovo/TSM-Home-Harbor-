@@ -3,6 +3,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from tools.industry import check_lines, load, render, unique
+from tools.production import production_index
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -10,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class IndustryTests(unittest.TestCase):
     def setUp(self):
         self.lines = load(ROOT, "industry")
+        self.plan = production_index()
         self.approved = load(ROOT, "approved")["products"]
 
     def test_no_implicit_approval(self):
@@ -47,10 +49,15 @@ class IndustryTests(unittest.TestCase):
             requirements[node.get("identifier")] = (set(req.get("identifiers").split(","))
                                                    if req is not None else set())
         start = {"tsmhh_outfit"}
-        branches = {"tsmhh_armor", "tsmhh_accessories"}
         self.assertEqual({key for key, pre in requirements.items() if not pre}, start)
-        self.assertEqual({key for key, pre in requirements.items() if pre == start}, branches | {"tsmhh_cargo"})
-        self.assertEqual(requirements["tsmhh_armory"], branches)
+        self.assertEqual({key for key, pre in requirements.items() if pre == start}, {"tsmhh_forming"})
+        def ancestors(node):
+            return requirements[node].union(*(ancestors(p) for p in requirements[node]))
+        for key in requirements:
+            if key not in start:
+                self.assertTrue(start <= ancestors(key))
+        self.assertTrue({"tsmhh_armor", "tsmhh_accessories", "tsmhh_armament"} <=
+                        ancestors("tsmhh_armory"))
         self.assertEqual(nodes.find("./Technology[@identifier='tsmhh_armory']").get("tier"), "advanced")
 
     def test_stock_path(self):
@@ -66,19 +73,20 @@ class IndustryTests(unittest.TestCase):
                 continue
             self.assertEqual(recipe.get("resource"), prep[0].get("OutputResource"))
             self.assertEqual(recipe.get("OutputResource"), recipe.get("resource"))
-            self.assertEqual(recipe.find("ConsumedItem").get("item"), lot)
+            inputs = {node.get("item") for node in recipe.findall("ConsumedItem")}
+            self.assertTrue(inputs and inputs <= {lot, *self.plan["recipes"]})
             output = recipe.find("ProducedItem").get("item")
-            self.assertEqual(recipe.find("Requirement").attrib, {"item": output, "condition": "eq 0"})
+            self.assertEqual(recipe.find("Requirement").get("item"), output)
             outputs.append(output)
         self.assertEqual(outputs.count("tsm_metalcrate"), 1)
         outputs.remove("tsm_metalcrate")
-        self.assertCountEqual(outputs, self.approved.keys())
-        self.assertEqual(len(outputs), 178)
+        self.assertCountEqual(outputs, self.plan["recipes"].keys())
+        self.assertEqual(len(outputs), 172)
 
     def test_all_unlocks_reachable(self):
-        self.assertEqual(len(self.lines), 33)
+        self.assertEqual(len(self.plan["lines"]), 36)
         paths = {}
-        for line in self.lines:
+        for line in self.plan["lines"]:
             path = {line["key"]}
             for pre in line["needs"]:
                 path |= paths[pre]
@@ -86,7 +94,7 @@ class IndustryTests(unittest.TestCase):
             paths[line["key"]] = path
         self.assertTrue({"optics", "rifles", "armory"} <= paths["marksman"])
         self.assertTrue({"breach", "precision", "sustained"} <= paths["heavy"])
-        self.assertEqual(sum(line["points"] for line in self.lines), 319)
+        self.assertEqual(sum(line["points"] for line in self.plan["lines"]), 339)
 
     def test_unreviewed_source(self):
         next(iter(self.approved.values()))["signature"] = "missing"
@@ -107,17 +115,19 @@ class IndustryTests(unittest.TestCase):
         xml = ET.fromstring(render()["Items.xml"])
         groups = {entry.get("identifier"): group.get("identifier")
                   for group in xml.findall(".//Category") for entry in group}
-        self.assertEqual(len(groups), 34)
-        for line in self.lines:
+        self.assertEqual(len(groups), 37)
+        for line in self.plan["lines"]:
             self.assertEqual(groups["tsmhh_" + line["key"] + "_bench"], line["catalog"])
 
     def test_all_projects_cost_and_cap(self):
         for path in ("Items.xml", "Map/RoomItems.xml"):
             xml = ET.fromstring(render()[path])
             recipes = {r.find("ProducedItem").get("item"): r for r in xml.iter("ConvertItem")}
-            for line in self.lines:
-                for product, cost in line["products"].items():
-                    rec = recipes[product]
-                    self.assertEqual(rec.find("ConsumedItem").get("amount"), str(cost))
-                    self.assertEqual(rec.find("Requirement").attrib, {"item": product, "condition": "eq 0"})
-                    self.assertEqual(rec.find("ProducedItem").get("Amount"), "1")
+            for product, spec in self.plan["recipes"].items():
+                rec = recipes[product]
+                self.assertEqual({n.get("item"): int(n.get("amount")) for n in rec.findall("ConsumedItem")},
+                                 spec["inputs"])
+                room = spec["cap"] - spec["amount"]
+                self.assertEqual(rec.find("Requirement").attrib,
+                                 {"item": product, "condition": f"lte {room}" if room else "eq 0"})
+                self.assertEqual(rec.find("ProducedItem").get("Amount"), str(spec["amount"]))

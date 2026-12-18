@@ -1,5 +1,5 @@
 #Requires -Version 7.2
-# HH-03, HH-08, HH-09, HH-12. Fresh process only. Run the full native checks
+# HH-03, HH-08, HH-09, HH-12, HH-15, HH-16. Run the full native checks in a fresh process
 # first and reuse their registered prefabs, parsed recipes and ore fixture.
 # This runs ResourceGenerator.Tick, not the campaign world or a network server.
 param(
@@ -71,54 +71,231 @@ Invoke-ProductionStep $boxer
 if ($stock.CountItems($lot) -ne 16 -or $stock.CountItems($box) -ne 1) { throw 'Crate restock failed' }
 Write-Output "$Target bulk lots (5 x 4), empty crate debit, cap and restock OK"
 
-$tested = 0
-foreach ($id in $products.Keys) {
+# HH-08 / HH-09 / HH-12. Fund the actual chain on demand. Stage deeper
+# components first, as they can consume shallower inputs of the same batch.
+$lotId = 'tsmhh_supplylot'
+$depths = @{ $lotId = 0 }
+$inputOrder = @{}
+function Get-ProductionDepth([string]$id) {
+    if ($depths.ContainsKey($id)) {
+        if ($depths[$id] -lt 0) { throw "Production cycle at $id" }
+        return $depths[$id]
+    }
+    if (!$projects.Contains($id)) { throw "Missing supplier: $id" }
+    $depths[$id] = -1
+    $depth = 0
+    foreach ($key in $projects[$id].inputs.Keys) {
+        $depth = [Math]::Max($depth, [int](Get-ProductionDepth $key))
+    }
+    $inputOrder[$id] = @($projects[$id].inputs.Keys | Sort-Object { $depths[$_] } -Descending)
+    $depths[$id] = $depth + 1
+    return $depth + 1
+}
+foreach ($key in $projects.Keys) { $null = Get-ProductionDepth $key }
+
+# One independent switch state per project and route in the isolated fixture.
+function Get-ProductionMachine([string]$id, [bool]$bay) {
+    $name = if ($id -eq $lotId) {
+        if ($bay) { 'tsmhh_room_receiving' } else { 'tsmhh_packingbench' }
+    } else {
+        $suffix = if ($bay) { '_insert' } else { '_bench' }
+        'tsmhh_' + $projects[$id].line + $suffix
+    }
+    $key = "$name/$id"
+    if (!$machines.ContainsKey($key)) {
+        $machine = New-TestGenerator $name
+        $recipe = $catalogRecipes[$id]
+        # Exercise both inactive states with enough material to make a batch.
+        $active.SetValue($machine,$true)
+        Assert-StationIdle $machine $recipe
+        $active.SetValue($machine,$false)
+        if (!$machine.SetConversionState($recipe.GetHash(),$enabled)) { throw "Switch failed: $key" }
+        Assert-StationIdle $machine $recipe
+        $active.SetValue($machine,$true)
+        $machines[$key] = $machine
+    }
+    return $machines[$key]
+}
+function Assert-StationIdle($machine, $recipe) {
+    $source = $ledgers[$recipe.ResourceIdentifier]
+    $target = $recipe.ProducedItems[0].Item
+    $before = $stock.CountItems($target)
+    $balances = foreach ($ingredient in $recipe.ConsumedItems) { $source.CountItems($ingredient.Item) }
+    Invoke-ProductionStep $machine
+    if ($stock.CountItems($target) -ne $before) { throw "Unexpected production: $target" }
+    for ($i = 0; $i -lt $recipe.ConsumedItems.Length; $i++) {
+        if ($source.CountItems($recipe.ConsumedItems[$i].Item) -ne $balances[$i]) { throw "Unexpected debit: $target" }
+    }
+}
+function Request-Ingredients([string]$id, [bool]$bay) {
+    if ($id -eq $lotId) {
+        $mine.Modify($steel,[single]2)
+        $mine.Modify($plastic,[single]1)
+        $totals.lots++
+        return
+    }
+    foreach ($key in $inputOrder[$id]) {
+        $component = $catalogRecipes[$key].ProducedItems[0].Item
+        while ($stock.CountItems($component) -lt $projects[$id].inputs[$key]) {
+            $before = $stock.CountItems($component)
+            Invoke-ProjectBatch $key $bay
+            if ($stock.CountItems($component) -le $before) { throw "Blocked component: $key at $id" }
+        }
+    }
+}
+function Invoke-ProjectBatch([string]$id, [bool]$bay, [switch]$Probe) {
+    Request-Ingredients $id $bay
+    $recipe = $catalogRecipes[$id]
+    $source = $ledgers[$recipe.ResourceIdentifier]
+    $machine = Get-ProductionMachine $id $bay
+    $target = $recipe.ProducedItems[0]
+    $expected = $stock.CountItems($target.Item) + $target.Amount
+    if ($id -ne $lotId -and $expected -gt $projects[$id].cap) { throw "Unreachable supply target: $id" }
+    $remaining = @{}
+    foreach ($ingredient in $recipe.ConsumedItems) {
+        $surplus = $source.CountItems($ingredient.Item) - $ingredient.Amount
+        if ($surplus -lt 0) { throw "Unfunded ingredient at $id" }
+        $remaining[$ingredient.Item] = $surplus
+        if ($Probe) {
+            # Temporarily remove this ingredient down to batch size minus one.
+            $source.Modify($ingredient.Item,[single](-1 - $surplus))
+            Assert-StationIdle $machine $recipe
+            $source.Modify($ingredient.Item,[single](1 + $surplus))
+            $totals.shortages++
+        }
+    }
+    Invoke-ProductionStep $machine
+    if ($stock.CountItems($target.Item) -ne $expected) { throw "Wrong batch yield: $id" }
+    foreach ($ingredient in $recipe.ConsumedItems) {
+        if ($source.CountItems($ingredient.Item) -ne $remaining[$ingredient.Item]) {
+            throw "Wrong batch debit: $id / $($ingredient.Item)"
+        }
+    }
+}
+# A machine retains only its own switch. Each product starts with a fresh
+# pair of ledgers in the same manager. Reuse parsed generators across runs.
+$machines = @{}
+$totals = @{ shortages = 0; tested = 0; lots = 0 }
+foreach ($id in $projects.Keys) {
     $mine = $ctor.Invoke(@($oreResource.psobject.BaseObject,$manager,$null))
     $stock = $ctor.Invoke(@($resource.psobject.BaseObject,$manager,$null))
     $ledgers[$prep.ResourceIdentifier] = $mine
     $ledgers[$prep.OutputResource] = $stock
+    $plan = $projects[$id]
     $recipe = $catalogRecipes[$id]
-    $price = [int]$recipe.ConsumedItems[0].Amount
     $product = $recipe.ProducedItems[0].Item
-    $prefix = 'tsmhh_' + $products[$id].line
-    $desk = New-TestGenerator ($prefix + '_bench')
-    $insert = New-TestGenerator ($prefix + '_insert')
-    $packers = @((New-TestGenerator 'tsmhh_packingbench'),(New-TestGenerator 'tsmhh_room_receiving'))
-    $mine.Modify($steel,[single](4*$price))
-    $mine.Modify($plastic,[single](2*$price))
-    foreach ($station in $packers + @($desk,$insert)) {
-        $active.SetValue($station,$true)
-        Invoke-ProductionStep $station
-        $active.SetValue($station,$false)
-        $key = if ($station -in $packers) { $prep.GetHash() } else { $recipe.GetHash() }
-        if (!$station.SetConversionState($key,$enabled)) { throw "Unexpected initial switch for $id" }
-        Invoke-ProductionStep $station
-        if ($mine.CountItems($steel) -ne 4*$price -or $mine.CountItems($plastic) -ne 2*$price -or
-            $stock.CountItems($lot) -or $stock.CountItems($product)) { throw "Inactive generator changed stock: $id" }
-        $active.SetValue($station,$true)
+    $full = $plan.cap - ($plan.cap % $plan.amount)
+    $totals.lots = 0
+    Invoke-ProjectBatch $id $false -Probe
+    for ($i = $plan.amount; $i -lt $full; $i += $plan.amount) { Invoke-ProjectBatch $id $false }
+    if ($stock.CountItems($product) -ne $full) { throw "Missing stock: $id" }
+
+    # Fully fund the room route before testing the shared stock ceiling.
+    Request-Ingredients $id $true
+    $insert = Get-ProductionMachine $id $true
+    Assert-StationIdle $insert $recipe
+    $stock = $ctor.Invoke(@($resource.psobject.BaseObject,$manager,$stock.Save()))
+    $ledgers[$prep.OutputResource] = $stock
+    Assert-StationIdle $insert $recipe
+    $stock.Modify($product,[single](-$plan.amount))
+    Invoke-ProjectBatch $id $true -Probe
+    if ($stock.CountItems($product) -ne $full -or $mine.CountItems($steel) -or $mine.CountItems($plastic)) {
+        throw "Failed restock: $id"
     }
-    # Output is always produced by Tick, never injected. Alternate the packers.
-    for ($batch=1; $batch -le 2*$price; $batch++) {
-        Invoke-ProductionStep $packers[$batch % 2]
-        if ($stock.CountItems($lot) -ne $batch -or $mine.CountItems($steel) -ne 4*$price-2*$batch -or
-            $mine.CountItems($plastic) -ne 2*$price-$batch) { throw "Packing imbalance: $id" }
-        if ($batch -lt $price) { Invoke-ProductionStep $desk }
+    # The full store, the withdrawn batch and any surplus components must
+    # account for every lot packed since this chain started.
+    $accounted = $stock.CountItems($lot) + ($full + $plan.amount) * $plan.lots
+    foreach ($key in $parts.Keys) {
+        if ($key -ne $id) {
+            $accounted += $stock.CountItems($catalogRecipes[$key].ProducedItems[0].Item) * $parts[$key].lots
+        }
     }
-    Invoke-ProductionStep $desk
-    Invoke-ProductionStep $insert
-    if ($stock.CountItems($product) -ne 1 -or $stock.CountItems($lot) -ne $price) {
-        throw "Delivery or duplicate cap failed: $id"
-    }
-    $restored = $ctor.Invoke(@($resource.psobject.BaseObject,$manager,$stock.Save()))
-    $ledgers[$prep.OutputResource] = $restored
-    Invoke-ProductionStep $insert
-    if ($restored.CountItems($product) -ne 1 -or $restored.CountItems($lot) -ne $price) {
-        throw "Cap failed after ledger reload: $id"
-    }
-    $restored.Modify($product,[single]-1)
-    Invoke-ProductionStep $insert
-    if ($restored.CountItems($product) -ne 1 -or $restored.CountItems($lot)) { throw "Restock failed: $id" }
-    $tested++
+    if ($accounted -ne $totals.lots) { throw "Lot budget mismatch: $id" }
+    $totals.tested++
 }
-Write-Output "$Target $tested full generator cycles: ore -> lots -> product, cap, ledger reload, removal and restock"
+if ($totals.tested -ne $products.Count + $parts.Count) { throw 'Incomplete production coverage' }
+Write-Output "$Target $($products.Count) products and $($parts.Count) parts: ore to full stock, reload, withdrawal and bay refill"
+Write-Output "$Target $($totals.shortages) isolated single-input shortage ticks passed"
+
+# HH-16. Competing switches on the same machine. Fund two distinct projects once,
+# then run a single update. Only one can debit. Refill that project's inputs
+# and fill its stock to capacity to force the next update to choose its peer.
+$throttle = 0
+foreach ($line in $lines) {
+    if ($line.products.Count -lt 2) { continue }
+    $pair = @($line.products.Keys)[0,1]
+    $funds = @{}
+    foreach ($key in $pair) {
+        foreach ($part in $catalogRecipes[$key].ConsumedItems) {
+            $funds[$part.Item] += [int]$part.Amount
+        }
+    }
+    foreach ($suffix in '_bench','_insert') {
+        $stock = $ctor.Invoke(@($resource.psobject.BaseObject,$manager,$null))
+        $ledgers[$prep.OutputResource] = $stock
+        foreach ($part in $funds.Keys) { $stock.Modify($part,[single]$funds[$part]) }
+        $name = 'tsmhh_' + $line.key + $suffix
+        $machine = New-TestGenerator $name
+        foreach ($key in $pair) {
+            if (!$machine.SetConversionState($catalogRecipes[$key].GetHash(),$enabled)) {
+                throw "Cannot enable two projects: $name"
+            }
+        }
+        $active.SetValue($machine,$true)
+        Invoke-ProductionStep $machine
+        $winners = @($pair | Where-Object { $stock.CountItems($catalogRecipes[$_].ProducedItems[0].Item) })
+        if ($winners.Count -ne 1) { throw "Expected exactly one project per tick: $name" }
+        $firstId = $winners[0]
+        $secondId = if ($pair[0] -eq $firstId) { $pair[1] } else { $pair[0] }
+        $first = $catalogRecipes[$firstId].ProducedItems[0]
+        $second = $catalogRecipes[$secondId].ProducedItems[0]
+        if ($stock.CountItems($first.Item) -ne $first.Amount) { throw "Wrong first delivery at $name" }
+        foreach ($part in $funds.Keys) {
+            $cost = [int]$projects[$firstId].inputs[[string]$part]
+            if ($stock.CountItems($part) -ne ($funds[$part] - $cost)) { throw "Mixed debit at $name" }
+            if ($cost) { $stock.Modify($part,[single]$cost) }
+        }
+        $stock.Modify($first.Item,[single]($projects[$firstId].cap - $first.Amount))
+        Invoke-ProductionStep $machine
+        if ($stock.CountItems($first.Item) -ne $projects[$firstId].cap -or
+            $stock.CountItems($second.Item) -ne $second.Amount) { throw "Stock blocked next project at $name" }
+        foreach ($part in $funds.Keys) {
+            $cost = [int]$projects[$secondId].inputs[[string]$part]
+            if ($stock.CountItems($part) -ne ($funds[$part] - $cost)) { throw "Second debit failed at $name" }
+        }
+        $throttle++
+    }
+}
+Write-Output "$Target $throttle two-project throttle and full-stock handoffs passed"
+
+# HH-16 timing sample. Time only the active generator loop, including
+# reflection and resetting the per-step result buffer. Never gate on speed.
+$warmup = 100
+$iterations = 2000
+$budget = $warmup + $iterations
+$mine = $ctor.Invoke(@($oreResource.psobject.BaseObject,$manager,$null))
+$stock = $ctor.Invoke(@($resource.psobject.BaseObject,$manager,$null))
+$ledgers[$prep.ResourceIdentifier] = $mine
+$ledgers[$prep.OutputResource] = $stock
+$mine.Modify($steel,[single](2 * $budget))
+$mine.Modify($plastic,[single]$budget)
+$packer = New-TestGenerator 'tsmhh_packingbench'
+$active.SetValue($packer,$true)
+if (!$packer.SetConversionState($prep.GetHash(),$enabled)) { throw 'Cannot enable timing fixture' }
+$invokeArgs = @($site,$shared)
+for ($i = 0; $i -lt $warmup; $i++) {
+    $shared.Clear()
+    $null = $tick.Invoke($packer,$invokeArgs)
+}
+$timer = [Diagnostics.Stopwatch]::StartNew()
+for ($i = 0; $i -lt $iterations; $i++) {
+    $shared.Clear()
+    $null = $tick.Invoke($packer,$invokeArgs)
+}
+$timer.Stop()
+if ($stock.CountItems($lot) -ne $budget -or $mine.CountItems($steel) -or $mine.CountItems($plastic)) {
+    throw 'Supply generation mismatch during timing'
+}
+Write-Output ("{0} {1} active single-lot ticks in {2:F2} ms, {3:F0} ticks/s (isolated, reflection included)" -f
+    $Target,$iterations,$timer.Elapsed.TotalMilliseconds,($iterations / $timer.Elapsed.TotalSeconds))
 Write-Output 'Isolated ticks only. Activation supplied, no dwellers, entity delivery, campaign or multiplayer.'

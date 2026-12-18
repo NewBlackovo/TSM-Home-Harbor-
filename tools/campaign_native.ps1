@@ -1,11 +1,13 @@
 #Requires -Version 7.2
 # HH-01, HH-02, HH-04, HH-07, HH-09, HH-10, HH-11, HH-12, HH-13
 # Copy only test inputs. GameServer can create settings even without Start().
+[CmdletBinding(DefaultParameterSetName='Server')]
 param(
     [Parameter(Mandatory)][string]$Game,
     [Parameter(Mandatory)][string]$Tsm,
     [Parameter(Mandatory)][string]$LuaCs,
-    [switch]$Matrix
+    [Parameter(ParameterSetName='Server')][switch]$Matrix,
+    [Parameter(ParameterSetName='Client', Mandatory)][switch]$SinglePlayer
 )
 $ErrorActionPreference = 'Stop'
 $source = (Resolve-Path -LiteralPath $Game).Path
@@ -32,6 +34,10 @@ try {
     Copy-Item -LiteralPath $Tsm -Destination "$fixture/LocalMods/TSM" -Recurse
     Copy-Item -LiteralPath $LuaCs -Destination "$fixture/LocalMods/LuaCsForBarotrauma" -Recurse
     Copy-Item -LiteralPath "$PSScriptRoot/../package" -Destination "$fixture/LocalMods/TSMHomeHarbor" -Recurse
+    if ($SinglePlayer) {
+        & (Join-Path $PSScriptRoot 'single_native.ps1') -Fixture $fixture
+        return
+    }
     $cases = if ($Matrix) { 'Control','NoDlc','NoTsm','Neither','Full' } else { 'Full' }
     foreach ($case in $cases) {
         # Each package list needs a fresh process with no registered plugins.

@@ -5,6 +5,13 @@ import re
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+if __package__:
+    from .production import plan_batch, production_index
+    from .model import LOT, load
+else:
+    from production import plan_batch, production_index
+    from model import LOT, load
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -47,8 +54,13 @@ def product_names(directory, wanted):
 def render(root=ROOT, tsm=None):
     root = Path(root)
     package = root / "package"
-    lines = json.loads((root / "data/industry.json").read_text(encoding="utf-8"))
-    wanted = {key for line in lines for key in line["products"]}
+    plan = production_index(root)
+    lines, recipes = plan["lines"], plan["recipes"]
+    wanted = {k for k, recipe in recipes.items() if recipe["kind"] == "product"}
+    parts = {key: spec["name"][0] for key, spec in load(root, "processes")["parts"].items()}
+    parts[LOT] = "料包"
+    # Make the web guide use the same rounded, shared-input plans as the build.
+    plans = {key: plan_batch(plan, key, spec["amount"]) for key, spec in recipes.items()}
     texts = ET.parse(package / "Texts/SimplifiedChinese.xml")
     columns = {}
     for node in ET.parse(package / "TechnologyTree.xml").findall("Category"):
@@ -58,6 +70,7 @@ def render(root=ROOT, tsm=None):
     dispatch = ET.parse(package / "Texts/DispatchSimplifiedChinese.xml")
     offers = [node.text for node in dispatch.getroot() if node.tag.endswith(".offer")]
     data = dict(version=version, lines=lines, columns=columns, offers=offers,
+                recipes=recipes, parts=parts, plans=plans, products=len(wanted),
                 names=product_names(tsm, wanted) if tsm else {})
     # Prevent names or identifiers from terminating the script element.
     payload = json.dumps(data, ensure_ascii=True, separators=(",", ":")).replace("<", r"\u003c")
@@ -107,6 +120,8 @@ position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scroll-marg
 .links .direct{border-color:var(--mint);color:var(--mint)}.row{gap:4px;margin:8px 0}
 .line{padding:10px 0;border-bottom:1px solid var(--edge);gap:4px}.line span{font-size:13px;color:var(--muted)}
 #goods{width:100%;font-size:14px}#itemid{display:block;overflow-wrap:anywhere;margin:6px 0;color:var(--muted)}
+#steps{padding-left:20px;font-size:14px;margin:10px 0}#steps li{padding:3px 0;overflow-wrap:anywhere}
+#steps li::marker{color:var(--gold)}#direct{margin-top:6px}#limit{color:var(--mint)}
 .price{border-left:3px solid var(--mint);padding:8px 12px;background:#13363d;margin:10px 0}
 #back{display:none}footer{padding:18px 0;margin-top:28px;border-top:1px solid var(--edge)}
 [hidden]{display:none!important}
@@ -120,7 +135,7 @@ aside{padding:15px}#q{flex-basis:100%}#result{width:100%}input,select,#goods{fon
 <body><header><div><div class="tag">T.S.M. &nbsp; / &nbsp; HOME &amp; HARBOR</div>
 <h1>军工科研与生产</h1></div><div id="summary"></div></header>
 <div class="bar" id="controls">
-<input type="search" id="q" aria-label="搜索" placeholder="查找课题、工位、物品名或 ID">
+<input type="search" id="q" aria-label="搜索" placeholder="查课题、物品或输入「批量」「单件」">
 <select id="tier" aria-label="科研层级"><option value="">全部层级</option><option value="basic">基础</option><option value="advanced">进阶</option></select>
 <select id="catalog" aria-label="目录分类"><option value="">所有目录</option></select>
 <button id="reset">清空筛选</button><small role="status" id="result"></small></div>
@@ -131,22 +146,24 @@ aside{padding:15px}#q{flex-basis:100%}#result{width:100%}input,select,#goods{fon
 <aside id="detail" tabindex="-1"><div class="row"><span class="tag" id="badge"></span><button id="back">返回科技树</button></div>
 <h2 id="name"></h2><p id="sub" class="note"></p>
 <div class="line"><span>本项 / 累计科研点</span><strong id="points"></strong></div>
-<h3><label for="goods">首件用料</label></h3><select id="goods"></select><code id="itemid"></code>
-<div id="materials" class="price"></div><p class="note" id="batches"></p>
+<h3><label for="goods">选择项目</label></h3><select id="goods"></select><code id="itemid"></code>
+<p class="note" id="limit"></p><div id="direct"></div>
+<h3>首批工序 <small> · 按零库存起步</small></h3>
+<div id="materials" class="price"></div><p class="note" id="batches"></p><ol id="steps"></ol>
 <h3>前置路线 <small> · 亮色为直接前置</small></h3><div id="chain" class="links"></div>
 <p class="note" id="condition"></p>
-<h3>开工投入 <small> · 首次建设，不含耗材</small></h3>
+<h3>开工投入 <small> · 含所需加工台，按各一台计</small></h3>
 <div id="benchCost" class="line"></div><div id="roomCost" class="line"></div>
 <p class="note" id="extra"></p>
 <h3>派工与补货</h3>
-<p class="note">派两名居民分别备料和生产。料包备齐后手动停机，同款成品取走后再补货。独立备料台还可用 2 份料包做一个空货运箱。</p>
+<p class="note">每个工位派一名居民。料包备齐后手动停机，按工序生产。库存目标容不下整批时自动暂停。独立备料台还可用 2 份料包做一个空货运箱。</p>
 <details><summary>换防队调拨 · 自有站点</summary><div class="note" id="orders"></div></details>
 </aside></main>
 <footer><span>仅供隔离新档规划。科研点按不同课题去重，另计原生电网与工程。价格为配置标价，未计折扣。</span>
 <span id="labels"></span></footer>
 <script>
 "use strict";
-const {lines,columns,names,version,offers}=__GUIDE_DATA__;
+const {lines,columns,names,version,offers,parts,plans,recipes,products}=__GUIDE_DATA__;
 for (const message of offers) {
  const line=document.createElement("p");
  line.textContent=message;
@@ -163,8 +180,10 @@ const cat=x=>x.catalog||"security", count=x=>Object.keys(x.products).length;
 const total=(list,key)=>list.reduce((n,x)=>n+x[key],0);
 const money=n=>n.toLocaleString("zh-CN")+" 马克";
 for(const c of new Set(lines.map(cat)))add($("catalog"),"option",cats[c]||c).value=c;
-$("summary").textContent="v"+version+"　·　"+lines.length+" 项研究　/　"+lines.reduce((n,x)=>n+count(x),0)+" 种成品　/　"+total(lines,"points")+" 点";
+$("summary").textContent="v"+version+"　·　"+lines.length+" 项研究　/　"+products+" 种成品　/　"+total(lines,"points")+" 点";
 $("labels").textContent=Object.keys(names).length?"中文名取自本地 TSM":"当前按原物品 ID 显示";
+const label=k=>parts[k]||names[k]||k;
+const group=x=>parts[Object.keys(x.products)[0]]?"中间件":"成品";
 let selected=lines[0], term="";
 function route(x,seen=new Set()){
  if(!seen.has(x)){seen.add(x);for(const p of x.needs)route(index.get(p),seen)}
@@ -179,7 +198,7 @@ function choose(x,jump=false){
    tile.setAttribute("aria-pressed",String(x===y));
  }
  $("badge").textContent=tiers[x.tier]+"　/　"+(cats[cat(x)]||cat(x));
- $("name").textContent=x.bench[0];$("sub").textContent=x.tech[0]+" · "+count(x)+" 种成品";
+ $("name").textContent=x.bench[0];$("sub").textContent=x.tech[0]+" · "+visibleCount(x)+" 种"+group(x);
  $("points").textContent=x.points+" / "+(x.points+total(chain,"points"));
  $("chain").replaceChildren();
  if(!chain.length)$("chain").textContent="起始课题";
@@ -188,14 +207,10 @@ function choose(x,jump=false){
   b.onclick=()=>{clearFilters();draw(y);reveal()};
  }
  $("condition").textContent="原生工程开放目录和制造间。"+(x.tier==="advanced"?"还需原生进阶研究设施。":"基础席可用于本层。");
- function cost(id,title,price,material){
-  const box=$(id);box.replaceChildren();add(box,"b",title);add(box,"strong",money(price));add(box,"span",material);
- }
- cost("benchCost","备料台 + 独立工位",650+x.cost,(3+x.steel)+" 钢 · "+(1+x.fpga)+" 电路");
- cost("roomCost","制造间 + 首装",2450+x.cost,"2 建材 · 3 钢 · 2 电路");
- $("extra").textContent="已有备料台时，独立工位另需 "+money(x.cost)+"、"+x.steel+" 钢、"+x.fpga+" 电路。每站限一间制造间，工期两步。已有空槽时仅计安装标价 "+money(x.cost)+"。";
  const goods=$("goods");goods.replaceChildren();
- for(const [k,v] of Object.entries(x.products))add(goods,"option",(names[k]||k)+" · "+v+" 包").value=k;
+ for(const k of Object.keys(x.products)){
+  if(!modeFilters.has(term)||matchesProduct(k))add(goods,"option",label(k)).value=k;
+ }
  const first=Object.keys(x.products).find(matchesProduct);if(first)goods.value=first;
  showMaterials();
  if(jump)reveal();
@@ -205,33 +220,57 @@ function reveal(){
  if(matchMedia("(max-width:1180px)").matches){box.focus({preventScroll:true});box.scrollIntoView()}
  else if(box.getBoundingClientRect().top<0)window.scrollBy(0,box.getBoundingClientRect().top-12);
 }
-function showMaterials(){
- const key=$("goods").value, n=selected.products[key];
- $("itemid").textContent=key;
- const bulk=Math.floor(n/4),single=n%4;
- const plan=[bulk && bulk+" 次四份批量",single && single+" 次单份"].filter(Boolean).join(" ＋ ");
- $("batches").textContent="独立台需 "+n+" 次备料。制造间用 "+plan+"。"+(n>16?"请给料包预留两格。":"");
- $("materials").textContent=n+" 个料包　=　"+(n*2)+" 钢 ＋ "+n+" 塑料";
+function cost(id,title,price,material){
+ const box=$(id);box.replaceChildren();add(box,"b",title);add(box,"strong",money(price));add(box,"span",material);
 }
-const matchesProduct=k=>(k+" "+(names[k]||"")).toLowerCase().includes(term);
+function showMaterials(){
+ const key=$("goods").value,r=recipes[key], [lots,steps]=plans[key];
+ $("itemid").textContent=key;
+ $("limit").textContent="每批 "+r.amount+" 件 · 库存目标 "+r.cap+" 件 · 单件折合 "+r.lots+" 包";
+ $("direct").textContent="每批投入 "+Object.entries(r.inputs).map(([id,n])=>label(id)+" × "+n).join("、");
+ const bulk=Math.floor(lots/4),single=lots%4;
+ const plan=[bulk && bulk+" 次四份批量",single && single+" 次单份"].filter(Boolean).join(" ＋ ");
+ $("batches").textContent="独立台需 "+lots+" 次备料。制造间用 "+plan+"。"+(lots>16?"给料包预留两格。":"");
+ $("materials").textContent=lots+" 份料包　=　"+(lots*2)+" 钢 ＋ "+lots+" 塑料";
+ const stations=new Set();
+ $("steps").replaceChildren();
+ for(const [id,batches,rest] of steps){
+  const step=recipes[id],line=index.get(step.line);
+  stations.add(line);
+  const li=add($("steps"),"li",line.bench[0]+" · "+label(id)+" × "+(batches*step.amount));
+  add(li,"small","　"+batches+" 批"+(rest?"，余 "+rest+" 件可留用":""));
+ }
+ const sites=[...stations],fees=total(sites,"cost");
+ cost("benchCost","备料台 + "+sites.length+" 种工位",650+fees,(3+total(sites,"steel"))+" 钢 · "+(1+total(sites,"fpga"))+" 电路");
+ cost("roomCost","制造间 + 依次换装",2450+fees,"2 建材 · 3 钢 · 2 电路");
+ $("extra").textContent="当前工位单价 "+money(selected.cost)+"。制造间仅一个槽，工期两步。先加工后换装，按各工位标价估算，未计退款。";
+}
+const modeFilters=new Map([
+ ["批量",r=>r.kind==="product"&&r.amount>1],
+ ["单件",r=>r.kind==="product"&&r.amount===1],
+ ["中间件",r=>r.kind==="part"]
+]);
+const matchesProduct=k=>modeFilters.has(term)?modeFilters.get(term)(recipes[k]):(k+" "+label(k)).toLowerCase().includes(term);
+const visibleCount=x=>modeFilters.has(term)?Object.keys(x.products).filter(matchesProduct).length:count(x);
 function draw(preferred=selected){
  term=$("q").value.trim().toLowerCase();
  const hits=lines.filter(x=>(!$("tier").value||$("tier").value===x.tier)
   &&(!$("catalog").value||$("catalog").value===cat(x))
-  &&([x.key,...x.tech,...x.bench,columns[x.category]].join(" ").toLowerCase().includes(term)||Object.keys(x.products).some(matchesProduct)));
+  &&(Object.keys(x.products).some(matchesProduct)||
+     (!modeFilters.has(term)&&[x.key,...x.tech,...x.bench,columns[x.category]].join(" ").toLowerCase().includes(term))));
  const tree=$("tree");tree.replaceChildren();$("result").textContent="匹配 "+hits.length+" / "+lines.length+" 个工位";
  $("empty").hidden=!!hits.length;$("detail").hidden=!hits.length;
- for(const [tier,label] of Object.entries(tiers)){
+ for(const [tier,tierName] of Object.entries(tiers)){
   const rows=hits.filter(x=>x.tier===tier);if(!rows.length)continue;
-  add(tree,"h3",label+"研究 · "+rows.length+" 项","tier");
+  add(tree,"h3",tierName+"研究 · "+rows.length+" 项","tier");
   const grid=add(tree,"div","","matrix");grid.style.setProperty("--cols",cols.length);
   const compact=hits.length!==lines.length;
   if(!compact)for(const c of cols)add(grid,"div",columns[c]||c,"col");
   for(const x of rows){
    const b=add(grid,"button","","tile");b.dataset.key=x.key;
    if(!compact){b.style.gridColumn=cols.indexOf(x.category)+1;b.style.gridRow=x.row+2}
-   add(b,"b",x.tech[0]);add(b,"small",x.bench[0]);add(b,"small",x.points+" 点 · "+count(x)+" 项");
-   if(term){const k=Object.keys(x.products).find(matchesProduct);if(k)add(b,"small",names[k]||k,"gold")}
+   add(b,"b",x.tech[0]);add(b,"small",x.bench[0]);add(b,"small",x.points+" 点 · "+visibleCount(x)+" "+group(x));
+   if(term){const k=Object.keys(x.products).find(matchesProduct);if(k)add(b,"small",label(k),"gold")}
    b.onclick=()=>choose(x,true);
   }
  }

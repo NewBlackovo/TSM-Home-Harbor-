@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <OutpostSwappableInfos>
   <OutpostSwappableInfo SwappableItem="tsmhh_outfit_insert" RequiredTechnology="tsmhh_outfit"/>
+  <OutpostSwappableInfo SwappableItem="tsmhh_forming_insert" RequiredTechnology="tsmhh_forming"/>
+  <OutpostSwappableInfo SwappableItem="tsmhh_electronics_insert" RequiredTechnology="tsmhh_electronics"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_cargo_insert" RequiredTechnology="tsmhh_cargo"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_armor_insert" RequiredTechnology="tsmhh_armor"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_accessories_insert" RequiredTechnology="tsmhh_accessories"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_storage_insert" RequiredTechnology="tsmhh_storage"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_medic_insert" RequiredTechnology="tsmhh_medic"/>
-  <OutpostSwappableInfo SwappableItem="tsmhh_handling_insert" RequiredTechnology="tsmhh_handling"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_riot_insert" RequiredTechnology="tsmhh_riot"/>
+  <OutpostSwappableInfo SwappableItem="tsmhh_handling_insert" RequiredTechnology="tsmhh_handling"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_pistolammo_insert" RequiredTechnology="tsmhh_pistolammo"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_rescue_insert" RequiredTechnology="tsmhh_rescue"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_helmet_insert" RequiredTechnology="tsmhh_helmet"/>
@@ -15,22 +17,23 @@
   <OutpostSwappableInfo SwappableItem="tsmhh_sidearms_insert" RequiredTechnology="tsmhh_sidearms"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_compactammo_insert" RequiredTechnology="tsmhh_compactammo"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_shotshells_insert" RequiredTechnology="tsmhh_shotshells"/>
+  <OutpostSwappableInfo SwappableItem="tsmhh_armament_insert" RequiredTechnology="tsmhh_armament"/>
+  <OutpostSwappableInfo SwappableItem="tsmhh_rifleammo_insert" RequiredTechnology="tsmhh_rifleammo"/>
+  <OutpostSwappableInfo SwappableItem="tsmhh_feeders_insert" RequiredTechnology="tsmhh_feeders"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_protection_insert" RequiredTechnology="tsmhh_protection"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_armory_insert" RequiredTechnology="tsmhh_armory"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_shotgun_insert" RequiredTechnology="tsmhh_shotgun"/>
-  <OutpostSwappableInfo SwappableItem="tsmhh_rifleammo_insert" RequiredTechnology="tsmhh_rifleammo"/>
-  <OutpostSwappableInfo SwappableItem="tsmhh_feeders_insert" RequiredTechnology="tsmhh_feeders"/>
+  <OutpostSwappableInfo SwappableItem="tsmhh_boxed_insert" RequiredTechnology="tsmhh_boxed"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_maritime_insert" RequiredTechnology="tsmhh_maritime"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_plates_insert" RequiredTechnology="tsmhh_plates"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_rifles_insert" RequiredTechnology="tsmhh_rifles"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_grenades_insert" RequiredTechnology="tsmhh_grenades"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_sustained_insert" RequiredTechnology="tsmhh_sustained"/>
-  <OutpostSwappableInfo SwappableItem="tsmhh_boxed_insert" RequiredTechnology="tsmhh_boxed"/>
+  <OutpostSwappableInfo SwappableItem="tsmhh_special_insert" RequiredTechnology="tsmhh_special"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_naval_insert" RequiredTechnology="tsmhh_naval"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_hazard_insert" RequiredTechnology="tsmhh_hazard"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_marksman_insert" RequiredTechnology="tsmhh_marksman"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_breach_insert" RequiredTechnology="tsmhh_breach"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_precision_insert" RequiredTechnology="tsmhh_precision"/>
-  <OutpostSwappableInfo SwappableItem="tsmhh_special_insert" RequiredTechnology="tsmhh_special"/>
   <OutpostSwappableInfo SwappableItem="tsmhh_heavy_insert" RequiredTechnology="tsmhh_heavy"/>
 </OutpostSwappableInfos>

@@ -8,6 +8,22 @@
   <entitydescription.tsmhh_packingbench>Assign one resident. Make one lot with 2 steel and 1 plastic. Switch to empty crates for 2 lots each. Pauses if a crate is in stock.</entitydescription.tsmhh_packingbench>
   <entityname.tsmhh_supplylot>Supply lot</entityname.tsmhh_supplylot>
   <entitydescription.tsmhh_supplylot>Shared at this outpost. Stacks of 16. Keep two stacks on site for high-cost projects.</entitydescription.tsmhh_supplylot>
+  <entityname.tsmhh_blank>Metal blank</entityname.tsmhh_blank>
+  <entitydescription.tsmhh_blank>Materials bench uses 2 × supply lot per batch. Output 2, stock target 12.</entitydescription.tsmhh_blank>
+  <entityname.tsmhh_fabric>Reinforced fabric</entityname.tsmhh_fabric>
+  <entitydescription.tsmhh_fabric>Materials bench uses 2 × supply lot per batch. Output 2, stock target 10.</entitydescription.tsmhh_fabric>
+  <entityname.tsmhh_circuit>Control board</entityname.tsmhh_circuit>
+  <entitydescription.tsmhh_circuit>Precision bench uses 2 × supply lot per batch. Output 2, stock target 8.</entitydescription.tsmhh_circuit>
+  <entityname.tsmhh_optic>Optical module</entityname.tsmhh_optic>
+  <entitydescription.tsmhh_optic>Precision bench uses 1 × Metal blank, 1 × supply lot per batch. Output 1, stock target 6.</entitydescription.tsmhh_optic>
+  <entityname.tsmhh_charge>Ammunition unit</entityname.tsmhh_charge>
+  <entitydescription.tsmhh_charge>Materials bench uses 4 × supply lot per batch. Output 4, stock target 12.</entitydescription.tsmhh_charge>
+  <entityname.tsmhh_mechanism>Mechanical assembly</entityname.tsmhh_mechanism>
+  <entitydescription.tsmhh_mechanism>Composite assembly bench uses 2 × Metal blank, 1 × Control board per batch. Output 1, stock target 6.</entitydescription.tsmhh_mechanism>
+  <entityname.tsmhh_laminate>Composite plate</entityname.tsmhh_laminate>
+  <entitydescription.tsmhh_laminate>Composite assembly bench uses 1 × Metal blank, 1 × Reinforced fabric per batch. Output 1, stock target 8.</entitydescription.tsmhh_laminate>
+  <entityname.tsmhh_shield>Barrier core</entityname.tsmhh_shield>
+  <entitydescription.tsmhh_shield>Composite assembly bench uses 1 × Metal blank, 2 × Reinforced fabric, 1 × Control board per batch. Output 1, stock target 6.</entitydescription.tsmhh_shield>
   <technologycategory.tsmhh_logistics>Logistics</technologycategory.tsmhh_logistics>
   <technologycategory.tsmhh_quartermaster>Quartermaster</technologycategory.tsmhh_quartermaster>
   <technologycategory.tsmhh_industry>Armory and optics</technologycategory.tsmhh_industry>
@@ -15,137 +31,149 @@
   <technologycategory.tsmhh_ammunition>Ammunition</technologycategory.tsmhh_ammunition>
   <technologycategory.tsmhh_specialty>Special supplies</technologycategory.tsmhh_specialty>
   <technologyname.tsmhh_outfit>Field supplies</technologyname.tsmhh_outfit>
-  <technologydescription.tsmhh_outfit>With Engineering, build the outfitting bench in Storage or fit it in the manufacturing room. 5 projects, 3–5 supply lots per item.</technologydescription.tsmhh_outfit>
+  <technologydescription.tsmhh_outfit>Build the outfitting bench in Storage or fit it in the manufacturing room. 3 projects, 3–5 lot equivalents per item.</technologydescription.tsmhh_outfit>
   <entityname.tsmhh_outfit_bench>Outfitting bench</entityname.tsmhh_outfit_bench>
-  <entitydescription.tsmhh_outfit_bench>Assign one resident and enable a project. Uses 3–5 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_outfit_bench>
+  <entitydescription.tsmhh_outfit_bench>Uses supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_outfit_bench>
+  <technologyname.tsmhh_forming>Common components</technologyname.tsmhh_forming>
+  <technologydescription.tsmhh_forming>Build the materials bench in Maintenance or fit it in the manufacturing room. 3 projects, 1 lot equivalents per item.</technologydescription.tsmhh_forming>
+  <entityname.tsmhh_forming_bench>Materials bench</entityname.tsmhh_forming_bench>
+  <entitydescription.tsmhh_forming_bench>Makes Metal blank, Reinforced fabric, Ammunition unit. Assign one resident. Batch 2/4, stock target 10/12. Requires room in the target for a full batch.</entitydescription.tsmhh_forming_bench>
+  <technologyname.tsmhh_electronics>Precision electronics</technologyname.tsmhh_electronics>
+  <technologydescription.tsmhh_electronics>Build the precision bench in Maintenance or fit it in the manufacturing room. 2 projects, 1–2 lot equivalents per item.</technologydescription.tsmhh_electronics>
+  <entityname.tsmhh_electronics_bench>Precision bench</entityname.tsmhh_electronics_bench>
+  <entitydescription.tsmhh_electronics_bench>Makes Control board, Optical module. Assign one resident. Batch 1/2, stock target 6/8. Requires room in the target for a full batch.</entitydescription.tsmhh_electronics_bench>
   <technologyname.tsmhh_cargo>Load carriage</technologyname.tsmhh_cargo>
-  <technologydescription.tsmhh_cargo>With Engineering, build the field pack bench in Storage or fit it in the manufacturing room. 6 projects, 2–8 supply lots per item.</technologydescription.tsmhh_cargo>
+  <technologydescription.tsmhh_cargo>Build the field pack bench in Storage or fit it in the manufacturing room. 5 projects, 3–8 lot equivalents per item.</technologydescription.tsmhh_cargo>
   <entityname.tsmhh_cargo_bench>Field pack bench</entityname.tsmhh_cargo_bench>
-  <entitydescription.tsmhh_cargo_bench>Assign one resident and enable a project. Uses 2–8 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_cargo_bench>
+  <entitydescription.tsmhh_cargo_bench>Uses Metal blank, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_cargo_bench>
   <technologyname.tsmhh_armor>Protective gear</technologyname.tsmhh_armor>
-  <technologydescription.tsmhh_armor>With Engineering, build the protection bench in Security or fit it in the manufacturing room. 2 projects, 4–5 supply lots per item.</technologydescription.tsmhh_armor>
+  <technologydescription.tsmhh_armor>Build the protection bench in Security or fit it in the manufacturing room. 2 projects, 4–5 lot equivalents per item.</technologydescription.tsmhh_armor>
   <entityname.tsmhh_armor_bench>Protection bench</entityname.tsmhh_armor_bench>
-  <entitydescription.tsmhh_armor_bench>Assign one resident and enable a project. Uses 4–5 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_armor_bench>
+  <entitydescription.tsmhh_armor_bench>Uses Metal blank, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_armor_bench>
   <technologyname.tsmhh_accessories>Standard accessories</technologyname.tsmhh_accessories>
-  <technologydescription.tsmhh_accessories>With Engineering, build the accessories bench in Maintenance or fit it in the manufacturing room. 5 projects, 2–7 supply lots per item.</technologydescription.tsmhh_accessories>
+  <technologydescription.tsmhh_accessories>Build the accessories bench in Maintenance or fit it in the manufacturing room. 3 projects, 2–7 lot equivalents per item.</technologydescription.tsmhh_accessories>
   <entityname.tsmhh_accessories_bench>Accessories bench</entityname.tsmhh_accessories_bench>
-  <entitydescription.tsmhh_accessories_bench>Assign one resident and enable a project. Uses 2–7 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_accessories_bench>
+  <entitydescription.tsmhh_accessories_bench>Uses Metal blank, Control board, Optical module, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_accessories_bench>
   <technologyname.tsmhh_storage>Modular storage</technologyname.tsmhh_storage>
-  <technologydescription.tsmhh_storage>With Engineering, build the storage bench in Storage or fit it in the manufacturing room. 6 projects, 3–4 supply lots per item.</technologydescription.tsmhh_storage>
+  <technologydescription.tsmhh_storage>Build the storage bench in Storage or fit it in the manufacturing room. 4 projects, 3–4 lot equivalents per item.</technologydescription.tsmhh_storage>
   <entityname.tsmhh_storage_bench>Storage bench</entityname.tsmhh_storage_bench>
-  <entitydescription.tsmhh_storage_bench>Assign one resident and enable a project. Uses 3–4 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_storage_bench>
+  <entitydescription.tsmhh_storage_bench>Uses Metal blank, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_storage_bench>
   <technologyname.tsmhh_medic>Field medical gear</technologyname.tsmhh_medic>
-  <technologydescription.tsmhh_medic>With Engineering, build the medical gear bench in Medical or fit it in the manufacturing room. 5 projects, 4–6 supply lots per item.</technologydescription.tsmhh_medic>
+  <technologydescription.tsmhh_medic>Build the medical gear bench in Medical or fit it in the manufacturing room. 5 projects, 4–6 lot equivalents per item.</technologydescription.tsmhh_medic>
   <entityname.tsmhh_medic_bench>Medical gear bench</entityname.tsmhh_medic_bench>
-  <entitydescription.tsmhh_medic_bench>Assign one resident and enable a project. Uses 4–6 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_medic_bench>
-  <technologyname.tsmhh_handling>Handling kits</technologyname.tsmhh_handling>
-  <technologydescription.tsmhh_handling>With Engineering, build the fittings bench in Maintenance or fit it in the manufacturing room. 11 projects, 3–5 supply lots per item.</technologydescription.tsmhh_handling>
-  <entityname.tsmhh_handling_bench>Fittings bench</entityname.tsmhh_handling_bench>
-  <entitydescription.tsmhh_handling_bench>Assign one resident and enable a project. Uses 3–5 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_handling_bench>
+  <entitydescription.tsmhh_medic_bench>Uses Control board, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_medic_bench>
   <technologyname.tsmhh_riot>Riot protection</technologyname.tsmhh_riot>
-  <technologydescription.tsmhh_riot>With Engineering, build the riot gear bench in Security or fit it in the manufacturing room. 3 projects, 3–7 supply lots per item.</technologydescription.tsmhh_riot>
+  <technologydescription.tsmhh_riot>Build the riot gear bench in Security or fit it in the manufacturing room. 3 projects, 3–7 lot equivalents per item.</technologydescription.tsmhh_riot>
   <entityname.tsmhh_riot_bench>Riot gear bench</entityname.tsmhh_riot_bench>
-  <entitydescription.tsmhh_riot_bench>Assign one resident and enable a project. Uses 3–7 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_riot_bench>
-  <technologyname.tsmhh_pistolammo>Sidearm supply</technologyname.tsmhh_pistolammo>
-  <technologydescription.tsmhh_pistolammo>With Engineering, build the sidearm ammunition bench in Storage or fit it in the manufacturing room. 6 projects, 1–2 supply lots per item.</technologydescription.tsmhh_pistolammo>
-  <entityname.tsmhh_pistolammo_bench>Sidearm ammunition bench</entityname.tsmhh_pistolammo_bench>
-  <entitydescription.tsmhh_pistolammo_bench>Assign one resident and enable a project. Uses 1–2 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_pistolammo_bench>
+  <entitydescription.tsmhh_riot_bench>Uses Metal blank, Control board, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_riot_bench>
+  <technologyname.tsmhh_handling>Handling kits</technologyname.tsmhh_handling>
+  <technologydescription.tsmhh_handling>Build the fittings bench in Maintenance or fit it in the manufacturing room. 10 projects, 3–5 lot equivalents per item.</technologydescription.tsmhh_handling>
+  <entityname.tsmhh_handling_bench>Fittings bench</entityname.tsmhh_handling_bench>
+  <entitydescription.tsmhh_handling_bench>Uses Metal blank, Control board, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_handling_bench>
+  <technologyname.tsmhh_pistolammo>Sidearm replenishment</technologyname.tsmhh_pistolammo>
+  <technologydescription.tsmhh_pistolammo>Build the sidearm magazine bench in Storage or fit it in the manufacturing room. 4 projects, 1–2 lot equivalents per item.</technologydescription.tsmhh_pistolammo>
+  <entityname.tsmhh_pistolammo_bench>Sidearm magazine bench</entityname.tsmhh_pistolammo_bench>
+  <entitydescription.tsmhh_pistolammo_bench>Uses Metal blank, Ammunition unit. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_pistolammo_bench>
   <technologyname.tsmhh_rescue>Emergency response</technologyname.tsmhh_rescue>
-  <technologydescription.tsmhh_rescue>With Engineering, build the rescue bench in Medical or fit it in the manufacturing room. 5 projects, 1–5 supply lots per item.</technologydescription.tsmhh_rescue>
+  <technologydescription.tsmhh_rescue>Build the rescue bench in Medical or fit it in the manufacturing room. 5 projects, 1–5 lot equivalents per item.</technologydescription.tsmhh_rescue>
   <entityname.tsmhh_rescue_bench>Rescue bench</entityname.tsmhh_rescue_bench>
-  <entitydescription.tsmhh_rescue_bench>Assign one resident and enable a project. Uses 1–5 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_rescue_bench>
+  <entitydescription.tsmhh_rescue_bench>Uses Metal blank, Control board, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_rescue_bench>
   <technologyname.tsmhh_helmet>Helmet electronics</technologyname.tsmhh_helmet>
-  <technologydescription.tsmhh_helmet>With Engineering, build the helmet systems bench in Maintenance or fit it in the manufacturing room. 4 projects, 3–7 supply lots per item.</technologydescription.tsmhh_helmet>
+  <technologydescription.tsmhh_helmet>Build the helmet systems bench in Maintenance or fit it in the manufacturing room. 4 projects, 3–7 lot equivalents per item.</technologydescription.tsmhh_helmet>
   <entityname.tsmhh_helmet_bench>Helmet systems bench</entityname.tsmhh_helmet_bench>
-  <entitydescription.tsmhh_helmet_bench>Assign one resident and enable a project. Uses 3–7 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_helmet_bench>
+  <entitydescription.tsmhh_helmet_bench>Uses Metal blank, Control board, Reinforced fabric, Optical module, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_helmet_bench>
   <technologyname.tsmhh_optics>Field optics</technologyname.tsmhh_optics>
-  <technologydescription.tsmhh_optics>With Engineering, build the optics bench in Maintenance or fit it in the manufacturing room. 10 projects, 4–8 supply lots per item.</technologydescription.tsmhh_optics>
+  <technologydescription.tsmhh_optics>Build the optics bench in Maintenance or fit it in the manufacturing room. 10 projects, 4–8 lot equivalents per item.</technologydescription.tsmhh_optics>
   <entityname.tsmhh_optics_bench>Optics bench</entityname.tsmhh_optics_bench>
-  <entitydescription.tsmhh_optics_bench>Assign one resident and enable a project. Uses 4–8 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_optics_bench>
+  <entitydescription.tsmhh_optics_bench>Uses Control board, Optical module, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_optics_bench>
   <technologyname.tsmhh_sidearms>Personal defense</technologyname.tsmhh_sidearms>
-  <technologydescription.tsmhh_sidearms>With Engineering, build the personal defense bench in Security or fit it in the manufacturing room. 6 projects, 4–7 supply lots per item.</technologydescription.tsmhh_sidearms>
+  <technologydescription.tsmhh_sidearms>Build the personal defense bench in Security or fit it in the manufacturing room. 2 projects, 6–7 lot equivalents per item.</technologydescription.tsmhh_sidearms>
   <entityname.tsmhh_sidearms_bench>Personal defense bench</entityname.tsmhh_sidearms_bench>
-  <entitydescription.tsmhh_sidearms_bench>Assign one resident and enable a project. Uses 4–7 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_sidearms_bench>
+  <entitydescription.tsmhh_sidearms_bench>Uses Metal blank, Control board, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_sidearms_bench>
   <technologyname.tsmhh_compactammo>Compact magazines</technologyname.tsmhh_compactammo>
-  <technologydescription.tsmhh_compactammo>With Engineering, build the compact magazine bench in Storage or fit it in the manufacturing room. 7 projects, 1–2 supply lots per item.</technologydescription.tsmhh_compactammo>
+  <technologydescription.tsmhh_compactammo>Build the compact magazine bench in Storage or fit it in the manufacturing room. 7 projects, 1–2 lot equivalents per item.</technologydescription.tsmhh_compactammo>
   <entityname.tsmhh_compactammo_bench>Compact magazine bench</entityname.tsmhh_compactammo_bench>
-  <entitydescription.tsmhh_compactammo_bench>Assign one resident and enable a project. Uses 1–2 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_compactammo_bench>
+  <entitydescription.tsmhh_compactammo_bench>Uses Metal blank, Ammunition unit. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_compactammo_bench>
   <technologyname.tsmhh_shotshells>Shell supply</technologyname.tsmhh_shotshells>
-  <technologydescription.tsmhh_shotshells>With Engineering, build the shell bench in Storage or fit it in the manufacturing room. 7 projects, 1 supply lots per item.</technologydescription.tsmhh_shotshells>
+  <technologydescription.tsmhh_shotshells>Build the shell bench in Storage or fit it in the manufacturing room. 7 projects, 1 lot equivalents per item.</technologydescription.tsmhh_shotshells>
   <entityname.tsmhh_shotshells_bench>Shell bench</entityname.tsmhh_shotshells_bench>
-  <entitydescription.tsmhh_shotshells_bench>Assign one resident and enable a project. Uses 1 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_shotshells_bench>
-  <technologyname.tsmhh_protection>Heavy and diving protection</technologyname.tsmhh_protection>
-  <technologydescription.tsmhh_protection>With Engineering, build the heavy protection bench in Medical or fit it in the manufacturing room. 5 projects, 7–12 supply lots per item.</technologydescription.tsmhh_protection>
-  <entityname.tsmhh_protection_bench>Heavy protection bench</entityname.tsmhh_protection_bench>
-  <entitydescription.tsmhh_protection_bench>Assign one resident and enable a project. Uses 7–12 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_protection_bench>
-  <technologyname.tsmhh_armory>Standard armament</technologyname.tsmhh_armory>
-  <technologydescription.tsmhh_armory>With Engineering, build the armament bench in Security or fit it in the manufacturing room. 3 projects, 6–7 supply lots per item.</technologydescription.tsmhh_armory>
-  <entityname.tsmhh_armory_bench>Armament bench</entityname.tsmhh_armory_bench>
-  <entitydescription.tsmhh_armory_bench>Assign one resident and enable a project. Uses 6–7 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_armory_bench>
-  <technologyname.tsmhh_shotgun>Shotgun support</technologyname.tsmhh_shotgun>
-  <technologydescription.tsmhh_shotgun>With Engineering, build the shotgun bench in Security or fit it in the manufacturing room. 3 projects, 7–12 supply lots per item.</technologydescription.tsmhh_shotgun>
-  <entityname.tsmhh_shotgun_bench>Shotgun bench</entityname.tsmhh_shotgun_bench>
-  <entitydescription.tsmhh_shotgun_bench>Assign one resident and enable a project. Uses 7–12 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_shotgun_bench>
+  <entitydescription.tsmhh_shotshells_bench>Uses Ammunition unit. Assign one resident. Batch 4, stock target 8. Requires room in the target for a full batch.</entitydescription.tsmhh_shotshells_bench>
+  <technologyname.tsmhh_armament>Composite and precision assembly</technologyname.tsmhh_armament>
+  <technologydescription.tsmhh_armament>Build the composite assembly bench in Maintenance or fit it in the manufacturing room. 3 projects, 2–4 lot equivalents per item.</technologydescription.tsmhh_armament>
+  <entityname.tsmhh_armament_bench>Composite assembly bench</entityname.tsmhh_armament_bench>
+  <entitydescription.tsmhh_armament_bench>Makes Mechanical assembly, Composite plate, Barrier core. Assign one resident. Batch 1, stock target 6/8. Requires room in the target for a full batch.</entitydescription.tsmhh_armament_bench>
   <technologyname.tsmhh_rifleammo>Rifle magazines</technologyname.tsmhh_rifleammo>
-  <technologydescription.tsmhh_rifleammo>With Engineering, build the rifle magazine bench in Storage or fit it in the manufacturing room. 7 projects, 2–4 supply lots per item.</technologydescription.tsmhh_rifleammo>
+  <technologydescription.tsmhh_rifleammo>Build the rifle magazine bench in Storage or fit it in the manufacturing room. 7 projects, 2–4 lot equivalents per item.</technologydescription.tsmhh_rifleammo>
   <entityname.tsmhh_rifleammo_bench>Rifle magazine bench</entityname.tsmhh_rifleammo_bench>
-  <entitydescription.tsmhh_rifleammo_bench>Assign one resident and enable a project. Uses 2–4 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_rifleammo_bench>
+  <entitydescription.tsmhh_rifleammo_bench>Uses Metal blank, Ammunition unit, supply lot. Assign one resident. Batch 2, stock target 2. Requires room in the target for a full batch.</entitydescription.tsmhh_rifleammo_bench>
   <technologyname.tsmhh_feeders>Shotgun feeds</technologyname.tsmhh_feeders>
-  <technologydescription.tsmhh_feeders>With Engineering, build the shotgun magazine bench in Maintenance or fit it in the manufacturing room. 10 projects, 2–6 supply lots per item.</technologydescription.tsmhh_feeders>
+  <technologydescription.tsmhh_feeders>Build the shotgun magazine bench in Maintenance or fit it in the manufacturing room. 10 projects, 2–6 lot equivalents per item.</technologydescription.tsmhh_feeders>
   <entityname.tsmhh_feeders_bench>Shotgun magazine bench</entityname.tsmhh_feeders_bench>
-  <entitydescription.tsmhh_feeders_bench>Assign one resident and enable a project. Uses 2–6 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_feeders_bench>
-  <technologyname.tsmhh_maritime>Underwater equipment</technologyname.tsmhh_maritime>
-  <technologydescription.tsmhh_maritime>With Engineering, build the underwater gear bench in Security or fit it in the manufacturing room. 5 projects, 1–10 supply lots per item.</technologydescription.tsmhh_maritime>
-  <entityname.tsmhh_maritime_bench>Underwater gear bench</entityname.tsmhh_maritime_bench>
-  <entitydescription.tsmhh_maritime_bench>Assign one resident and enable a project. Uses 1–10 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_maritime_bench>
-  <technologyname.tsmhh_plates>Composite plates</technologyname.tsmhh_plates>
-  <technologydescription.tsmhh_plates>With Engineering, build the composite plate bench in Medical or fit it in the manufacturing room. 6 projects, 10–20 supply lots per item.</technologydescription.tsmhh_plates>
-  <entityname.tsmhh_plates_bench>Composite plate bench</entityname.tsmhh_plates_bench>
-  <entitydescription.tsmhh_plates_bench>Assign one resident and enable a project. Uses 10–20 supply lots. Pauses while the item is in stock. Reserve two slots for lots.</entitydescription.tsmhh_plates_bench>
-  <technologyname.tsmhh_rifles>Service rifles</technologyname.tsmhh_rifles>
-  <technologydescription.tsmhh_rifles>With Engineering, build the rifle bench in Security or fit it in the manufacturing room. 6 projects, 5–7 supply lots per item.</technologydescription.tsmhh_rifles>
-  <entityname.tsmhh_rifles_bench>Rifle bench</entityname.tsmhh_rifles_bench>
-  <entitydescription.tsmhh_rifles_bench>Assign one resident and enable a project. Uses 5–7 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_rifles_bench>
-  <technologyname.tsmhh_grenades>Field ordnance</technologyname.tsmhh_grenades>
-  <technologydescription.tsmhh_grenades>With Engineering, build the ordnance bench in Security or fit it in the manufacturing room. 4 projects, 2–4 supply lots per item.</technologydescription.tsmhh_grenades>
-  <entityname.tsmhh_grenades_bench>Ordnance bench</entityname.tsmhh_grenades_bench>
-  <entitydescription.tsmhh_grenades_bench>Assign one resident and enable a project. Uses 2–4 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_grenades_bench>
-  <technologyname.tsmhh_sustained>Sustained supply</technologyname.tsmhh_sustained>
-  <technologydescription.tsmhh_sustained>With Engineering, build the support magazine bench in Storage or fit it in the manufacturing room. 5 projects, 4–6 supply lots per item.</technologydescription.tsmhh_sustained>
-  <entityname.tsmhh_sustained_bench>Support magazine bench</entityname.tsmhh_sustained_bench>
-  <entitydescription.tsmhh_sustained_bench>Assign one resident and enable a project. Uses 4–6 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_sustained_bench>
+  <entitydescription.tsmhh_feeders_bench>Uses Metal blank, Ammunition unit, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_feeders_bench>
+  <technologyname.tsmhh_protection>Heavy and diving protection</technologyname.tsmhh_protection>
+  <technologydescription.tsmhh_protection>Build the heavy protection bench in Medical or fit it in the manufacturing room. 5 projects, 7–12 lot equivalents per item.</technologydescription.tsmhh_protection>
+  <entityname.tsmhh_protection_bench>Heavy protection bench</entityname.tsmhh_protection_bench>
+  <entitydescription.tsmhh_protection_bench>Uses Reinforced fabric, Composite plate, Barrier core, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_protection_bench>
+  <technologyname.tsmhh_armory>Standard armament</technologyname.tsmhh_armory>
+  <technologydescription.tsmhh_armory>Build the armament bench in Security or fit it in the manufacturing room. 3 projects, 6–7 lot equivalents per item.</technologydescription.tsmhh_armory>
+  <entityname.tsmhh_armory_bench>Armament bench</entityname.tsmhh_armory_bench>
+  <entitydescription.tsmhh_armory_bench>Uses Metal blank, Mechanical assembly, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_armory_bench>
+  <technologyname.tsmhh_shotgun>Shotgun support</technologyname.tsmhh_shotgun>
+  <technologydescription.tsmhh_shotgun>Build the shotgun bench in Security or fit it in the manufacturing room. 3 projects, 7–12 lot equivalents per item.</technologydescription.tsmhh_shotgun>
+  <entityname.tsmhh_shotgun_bench>Shotgun bench</entityname.tsmhh_shotgun_bench>
+  <entitydescription.tsmhh_shotgun_bench>Uses Metal blank, Mechanical assembly, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_shotgun_bench>
   <technologyname.tsmhh_boxed>Boxed supplies</technologyname.tsmhh_boxed>
-  <technologydescription.tsmhh_boxed>With Engineering, build the boxed supply bench in Storage or fit it in the manufacturing room. 5 projects, 6–9 supply lots per item.</technologydescription.tsmhh_boxed>
+  <technologydescription.tsmhh_boxed>Build the boxed supply bench in Storage or fit it in the manufacturing room. 5 projects, 6–9 lot equivalents per item.</technologydescription.tsmhh_boxed>
   <entityname.tsmhh_boxed_bench>Boxed supply bench</entityname.tsmhh_boxed_bench>
-  <entitydescription.tsmhh_boxed_bench>Assign one resident and enable a project. Uses 6–9 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_boxed_bench>
-  <technologyname.tsmhh_naval>Shipboard supplies</technologyname.tsmhh_naval>
-  <technologydescription.tsmhh_naval>With Engineering, build the ship supply bench in Maintenance or fit it in the manufacturing room. 4 projects, 4–5 supply lots per item.</technologydescription.tsmhh_naval>
-  <entityname.tsmhh_naval_bench>Ship supply bench</entityname.tsmhh_naval_bench>
-  <entitydescription.tsmhh_naval_bench>Assign one resident and enable a project. Uses 4–5 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_naval_bench>
-  <technologyname.tsmhh_hazard>Hazard protection</technologyname.tsmhh_hazard>
-  <technologydescription.tsmhh_hazard>With Engineering, build the hazard plate bench in Medical or fit it in the manufacturing room. 4 projects, 15–20 supply lots per item.</technologydescription.tsmhh_hazard>
-  <entityname.tsmhh_hazard_bench>Hazard plate bench</entityname.tsmhh_hazard_bench>
-  <entitydescription.tsmhh_hazard_bench>Assign one resident and enable a project. Uses 15–20 supply lots. Pauses while the item is in stock. Reserve two slots for lots.</entitydescription.tsmhh_hazard_bench>
-  <technologyname.tsmhh_marksman>Marksman equipment</technologyname.tsmhh_marksman>
-  <technologydescription.tsmhh_marksman>With Engineering, build the marksman bench in Security or fit it in the manufacturing room. 2 projects, 8–18 supply lots per item.</technologydescription.tsmhh_marksman>
-  <entityname.tsmhh_marksman_bench>Marksman bench</entityname.tsmhh_marksman_bench>
-  <entitydescription.tsmhh_marksman_bench>Assign one resident and enable a project. Uses 8–18 supply lots. Pauses while the item is in stock. Reserve two slots for lots.</entitydescription.tsmhh_marksman_bench>
-  <technologyname.tsmhh_breach>Breach support</technologyname.tsmhh_breach>
-  <technologydescription.tsmhh_breach>With Engineering, build the breach support bench in Security or fit it in the manufacturing room. 4 projects, 2–5 supply lots per item.</technologydescription.tsmhh_breach>
-  <entityname.tsmhh_breach_bench>Breach support bench</entityname.tsmhh_breach_bench>
-  <entitydescription.tsmhh_breach_bench>Assign one resident and enable a project. Uses 2–5 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_breach_bench>
-  <technologyname.tsmhh_precision>Precision supply</technologyname.tsmhh_precision>
-  <technologydescription.tsmhh_precision>With Engineering, build the precision supply bench in Storage or fit it in the manufacturing room. 6 projects, 2–4 supply lots per item.</technologydescription.tsmhh_precision>
-  <entityname.tsmhh_precision_bench>Precision supply bench</entityname.tsmhh_precision_bench>
-  <entitydescription.tsmhh_precision_bench>Assign one resident and enable a project. Uses 2–4 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_precision_bench>
+  <entitydescription.tsmhh_boxed_bench>Uses Metal blank, Ammunition unit, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_boxed_bench>
+  <technologyname.tsmhh_maritime>Underwater equipment</technologyname.tsmhh_maritime>
+  <technologydescription.tsmhh_maritime>Build the underwater gear bench in Security or fit it in the manufacturing room. 5 projects, 1–10 lot equivalents per item.</technologydescription.tsmhh_maritime>
+  <entityname.tsmhh_maritime_bench>Underwater gear bench</entityname.tsmhh_maritime_bench>
+  <entitydescription.tsmhh_maritime_bench>Uses Metal blank, Ammunition unit, Control board, Reinforced fabric, Mechanical assembly, Optical module, supply lot. Assign one resident. Batch 1/2, stock target 1/2. Requires room in the target for a full batch.</entitydescription.tsmhh_maritime_bench>
+  <technologyname.tsmhh_plates>Composite plates</technologyname.tsmhh_plates>
+  <technologydescription.tsmhh_plates>Build the composite plate bench in Medical or fit it in the manufacturing room. 6 projects, 10–20 lot equivalents per item.</technologydescription.tsmhh_plates>
+  <entityname.tsmhh_plates_bench>Composite plate bench</entityname.tsmhh_plates_bench>
+  <entitydescription.tsmhh_plates_bench>Uses Metal blank, Composite plate, Barrier core, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_plates_bench>
+  <technologyname.tsmhh_rifles>Service rifles</technologyname.tsmhh_rifles>
+  <technologydescription.tsmhh_rifles>Build the rifle bench in Security or fit it in the manufacturing room. 6 projects, 5–7 lot equivalents per item.</technologydescription.tsmhh_rifles>
+  <entityname.tsmhh_rifles_bench>Rifle bench</entityname.tsmhh_rifles_bench>
+  <entitydescription.tsmhh_rifles_bench>Uses Metal blank, Mechanical assembly, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_rifles_bench>
+  <technologyname.tsmhh_grenades>Field ordnance</technologyname.tsmhh_grenades>
+  <technologydescription.tsmhh_grenades>Build the ordnance bench in Security or fit it in the manufacturing room. 4 projects, 2–4 lot equivalents per item.</technologydescription.tsmhh_grenades>
+  <entityname.tsmhh_grenades_bench>Ordnance bench</entityname.tsmhh_grenades_bench>
+  <entitydescription.tsmhh_grenades_bench>Uses Metal blank, Ammunition unit, Control board, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_grenades_bench>
+  <technologyname.tsmhh_sustained>Sustained supply</technologyname.tsmhh_sustained>
+  <technologydescription.tsmhh_sustained>Build the support magazine bench in Storage or fit it in the manufacturing room. 5 projects, 4–6 lot equivalents per item.</technologydescription.tsmhh_sustained>
+  <entityname.tsmhh_sustained_bench>Support magazine bench</entityname.tsmhh_sustained_bench>
+  <entitydescription.tsmhh_sustained_bench>Uses Metal blank, Ammunition unit, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_sustained_bench>
   <technologyname.tsmhh_special>Special magazines</technologyname.tsmhh_special>
-  <technologydescription.tsmhh_special>With Engineering, build the special magazine bench in Maintenance or fit it in the manufacturing room. 8 projects, 3 supply lots per item.</technologydescription.tsmhh_special>
+  <technologydescription.tsmhh_special>Build the special magazine bench in Maintenance or fit it in the manufacturing room. 8 projects, 3 lot equivalents per item.</technologydescription.tsmhh_special>
   <entityname.tsmhh_special_bench>Special magazine bench</entityname.tsmhh_special_bench>
-  <entitydescription.tsmhh_special_bench>Assign one resident and enable a project. Uses 3 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_special_bench>
+  <entitydescription.tsmhh_special_bench>Uses Metal blank, Ammunition unit, Control board. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_special_bench>
+  <technologyname.tsmhh_naval>Shipboard supplies</technologyname.tsmhh_naval>
+  <technologydescription.tsmhh_naval>Build the ship supply bench in Maintenance or fit it in the manufacturing room. 4 projects, 4–5 lot equivalents per item.</technologydescription.tsmhh_naval>
+  <entityname.tsmhh_naval_bench>Ship supply bench</entityname.tsmhh_naval_bench>
+  <entitydescription.tsmhh_naval_bench>Uses Ammunition unit, Control board, Optical module, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_naval_bench>
+  <technologyname.tsmhh_hazard>Hazard protection</technologyname.tsmhh_hazard>
+  <technologydescription.tsmhh_hazard>Build the hazard plate bench in Medical or fit it in the manufacturing room. 4 projects, 15–20 lot equivalents per item.</technologydescription.tsmhh_hazard>
+  <entityname.tsmhh_hazard_bench>Hazard plate bench</entityname.tsmhh_hazard_bench>
+  <entitydescription.tsmhh_hazard_bench>Uses Composite plate, Barrier core, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_hazard_bench>
+  <technologyname.tsmhh_marksman>Marksman equipment</technologyname.tsmhh_marksman>
+  <technologydescription.tsmhh_marksman>Build the marksman bench in Security or fit it in the manufacturing room. 2 projects, 8–18 lot equivalents per item.</technologydescription.tsmhh_marksman>
+  <entityname.tsmhh_marksman_bench>Marksman bench</entityname.tsmhh_marksman_bench>
+  <entitydescription.tsmhh_marksman_bench>Uses Metal blank, Control board, Mechanical assembly, Optical module, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_marksman_bench>
+  <technologyname.tsmhh_breach>Breach support</technologyname.tsmhh_breach>
+  <technologydescription.tsmhh_breach>Build the breach support bench in Security or fit it in the manufacturing room. 4 projects, 2–5 lot equivalents per item.</technologydescription.tsmhh_breach>
+  <entityname.tsmhh_breach_bench>Breach support bench</entityname.tsmhh_breach_bench>
+  <entitydescription.tsmhh_breach_bench>Uses Metal blank, Ammunition unit, Control board, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_breach_bench>
+  <technologyname.tsmhh_precision>Precision supply</technologyname.tsmhh_precision>
+  <technologydescription.tsmhh_precision>Build the precision supply bench in Storage or fit it in the manufacturing room. 6 projects, 2–4 lot equivalents per item.</technologydescription.tsmhh_precision>
+  <entityname.tsmhh_precision_bench>Precision supply bench</entityname.tsmhh_precision_bench>
+  <entitydescription.tsmhh_precision_bench>Uses Metal blank, Ammunition unit, Control board, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_precision_bench>
   <technologyname.tsmhh_heavy>Heavy ammunition</technologyname.tsmhh_heavy>
-  <technologydescription.tsmhh_heavy>With Engineering, build the heavy supply bench in Maintenance or fit it in the manufacturing room. 3 projects, 2–10 supply lots per item.</technologydescription.tsmhh_heavy>
+  <technologydescription.tsmhh_heavy>Build the heavy supply bench in Maintenance or fit it in the manufacturing room. 3 projects, 2–10 lot equivalents per item.</technologydescription.tsmhh_heavy>
   <entityname.tsmhh_heavy_bench>Heavy supply bench</entityname.tsmhh_heavy_bench>
-  <entitydescription.tsmhh_heavy_bench>Assign one resident and enable a project. Uses 2–10 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_heavy_bench>
+  <entitydescription.tsmhh_heavy_bench>Uses Metal blank, Ammunition unit, Control board, Mechanical assembly, Optical module, supply lot. Assign one resident. Batch 1/2, stock target 1/2. Requires room in the target for a full batch.</entitydescription.tsmhh_heavy_bench>
   <modulecategory.tsmhh_manufacturing>Military industry</modulecategory.tsmhh_manufacturing>
   <tsmhh.module.manufacturing>TSM Manufacturing Room</tsmhh.module.manufacturing>
   <tsmhh.module.manufacturing.description>Includes a supply locker, basic research desk and manual TSM equipment. Fit one researched station in the left bay.</tsmhh.module.manufacturing.description>
@@ -158,71 +186,77 @@
   <entityname.tsmhh_room_slot>Production bay</entityname.tsmhh_room_slot>
   <entitydescription.tsmhh_room_slot>Install one researched station in outpost management. Removing it restores the empty bay.</entitydescription.tsmhh_room_slot>
   <entityname.tsmhh_outfit_insert>Outfitting bench (bay)</entityname.tsmhh_outfit_insert>
-  <entitydescription.tsmhh_outfit_insert>Assign one resident and enable a project. Uses 3–5 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_outfit_insert>
+  <entitydescription.tsmhh_outfit_insert>Uses supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_outfit_insert>
+  <entityname.tsmhh_forming_insert>Materials bench (bay)</entityname.tsmhh_forming_insert>
+  <entitydescription.tsmhh_forming_insert>Makes Metal blank, Reinforced fabric, Ammunition unit. Assign one resident. Batch 2/4, stock target 10/12. Requires room in the target for a full batch.</entitydescription.tsmhh_forming_insert>
+  <entityname.tsmhh_electronics_insert>Precision bench (bay)</entityname.tsmhh_electronics_insert>
+  <entitydescription.tsmhh_electronics_insert>Makes Control board, Optical module. Assign one resident. Batch 1/2, stock target 6/8. Requires room in the target for a full batch.</entitydescription.tsmhh_electronics_insert>
   <entityname.tsmhh_cargo_insert>Field pack bench (bay)</entityname.tsmhh_cargo_insert>
-  <entitydescription.tsmhh_cargo_insert>Assign one resident and enable a project. Uses 2–8 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_cargo_insert>
+  <entitydescription.tsmhh_cargo_insert>Uses Metal blank, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_cargo_insert>
   <entityname.tsmhh_armor_insert>Protection bench (bay)</entityname.tsmhh_armor_insert>
-  <entitydescription.tsmhh_armor_insert>Assign one resident and enable a project. Uses 4–5 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_armor_insert>
+  <entitydescription.tsmhh_armor_insert>Uses Metal blank, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_armor_insert>
   <entityname.tsmhh_accessories_insert>Accessories bench (bay)</entityname.tsmhh_accessories_insert>
-  <entitydescription.tsmhh_accessories_insert>Assign one resident and enable a project. Uses 2–7 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_accessories_insert>
+  <entitydescription.tsmhh_accessories_insert>Uses Metal blank, Control board, Optical module, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_accessories_insert>
   <entityname.tsmhh_storage_insert>Storage bench (bay)</entityname.tsmhh_storage_insert>
-  <entitydescription.tsmhh_storage_insert>Assign one resident and enable a project. Uses 3–4 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_storage_insert>
+  <entitydescription.tsmhh_storage_insert>Uses Metal blank, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_storage_insert>
   <entityname.tsmhh_medic_insert>Medical gear bench (bay)</entityname.tsmhh_medic_insert>
-  <entitydescription.tsmhh_medic_insert>Assign one resident and enable a project. Uses 4–6 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_medic_insert>
-  <entityname.tsmhh_handling_insert>Fittings bench (bay)</entityname.tsmhh_handling_insert>
-  <entitydescription.tsmhh_handling_insert>Assign one resident and enable a project. Uses 3–5 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_handling_insert>
+  <entitydescription.tsmhh_medic_insert>Uses Control board, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_medic_insert>
   <entityname.tsmhh_riot_insert>Riot gear bench (bay)</entityname.tsmhh_riot_insert>
-  <entitydescription.tsmhh_riot_insert>Assign one resident and enable a project. Uses 3–7 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_riot_insert>
-  <entityname.tsmhh_pistolammo_insert>Sidearm ammunition bench (bay)</entityname.tsmhh_pistolammo_insert>
-  <entitydescription.tsmhh_pistolammo_insert>Assign one resident and enable a project. Uses 1–2 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_pistolammo_insert>
+  <entitydescription.tsmhh_riot_insert>Uses Metal blank, Control board, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_riot_insert>
+  <entityname.tsmhh_handling_insert>Fittings bench (bay)</entityname.tsmhh_handling_insert>
+  <entitydescription.tsmhh_handling_insert>Uses Metal blank, Control board, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_handling_insert>
+  <entityname.tsmhh_pistolammo_insert>Sidearm magazine bench (bay)</entityname.tsmhh_pistolammo_insert>
+  <entitydescription.tsmhh_pistolammo_insert>Uses Metal blank, Ammunition unit. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_pistolammo_insert>
   <entityname.tsmhh_rescue_insert>Rescue bench (bay)</entityname.tsmhh_rescue_insert>
-  <entitydescription.tsmhh_rescue_insert>Assign one resident and enable a project. Uses 1–5 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_rescue_insert>
+  <entitydescription.tsmhh_rescue_insert>Uses Metal blank, Control board, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_rescue_insert>
   <entityname.tsmhh_helmet_insert>Helmet systems bench (bay)</entityname.tsmhh_helmet_insert>
-  <entitydescription.tsmhh_helmet_insert>Assign one resident and enable a project. Uses 3–7 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_helmet_insert>
+  <entitydescription.tsmhh_helmet_insert>Uses Metal blank, Control board, Reinforced fabric, Optical module, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_helmet_insert>
   <entityname.tsmhh_optics_insert>Optics bench (bay)</entityname.tsmhh_optics_insert>
-  <entitydescription.tsmhh_optics_insert>Assign one resident and enable a project. Uses 4–8 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_optics_insert>
+  <entitydescription.tsmhh_optics_insert>Uses Control board, Optical module, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_optics_insert>
   <entityname.tsmhh_sidearms_insert>Personal defense bench (bay)</entityname.tsmhh_sidearms_insert>
-  <entitydescription.tsmhh_sidearms_insert>Assign one resident and enable a project. Uses 4–7 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_sidearms_insert>
+  <entitydescription.tsmhh_sidearms_insert>Uses Metal blank, Control board, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_sidearms_insert>
   <entityname.tsmhh_compactammo_insert>Compact magazine bench (bay)</entityname.tsmhh_compactammo_insert>
-  <entitydescription.tsmhh_compactammo_insert>Assign one resident and enable a project. Uses 1–2 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_compactammo_insert>
+  <entitydescription.tsmhh_compactammo_insert>Uses Metal blank, Ammunition unit. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_compactammo_insert>
   <entityname.tsmhh_shotshells_insert>Shell bench (bay)</entityname.tsmhh_shotshells_insert>
-  <entitydescription.tsmhh_shotshells_insert>Assign one resident and enable a project. Uses 1 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_shotshells_insert>
-  <entityname.tsmhh_protection_insert>Heavy protection bench (bay)</entityname.tsmhh_protection_insert>
-  <entitydescription.tsmhh_protection_insert>Assign one resident and enable a project. Uses 7–12 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_protection_insert>
-  <entityname.tsmhh_armory_insert>Armament bench (bay)</entityname.tsmhh_armory_insert>
-  <entitydescription.tsmhh_armory_insert>Assign one resident and enable a project. Uses 6–7 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_armory_insert>
-  <entityname.tsmhh_shotgun_insert>Shotgun bench (bay)</entityname.tsmhh_shotgun_insert>
-  <entitydescription.tsmhh_shotgun_insert>Assign one resident and enable a project. Uses 7–12 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_shotgun_insert>
+  <entitydescription.tsmhh_shotshells_insert>Uses Ammunition unit. Assign one resident. Batch 4, stock target 8. Requires room in the target for a full batch.</entitydescription.tsmhh_shotshells_insert>
+  <entityname.tsmhh_armament_insert>Composite assembly bench (bay)</entityname.tsmhh_armament_insert>
+  <entitydescription.tsmhh_armament_insert>Makes Mechanical assembly, Composite plate, Barrier core. Assign one resident. Batch 1, stock target 6/8. Requires room in the target for a full batch.</entitydescription.tsmhh_armament_insert>
   <entityname.tsmhh_rifleammo_insert>Rifle magazine bench (bay)</entityname.tsmhh_rifleammo_insert>
-  <entitydescription.tsmhh_rifleammo_insert>Assign one resident and enable a project. Uses 2–4 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_rifleammo_insert>
+  <entitydescription.tsmhh_rifleammo_insert>Uses Metal blank, Ammunition unit, supply lot. Assign one resident. Batch 2, stock target 2. Requires room in the target for a full batch.</entitydescription.tsmhh_rifleammo_insert>
   <entityname.tsmhh_feeders_insert>Shotgun magazine bench (bay)</entityname.tsmhh_feeders_insert>
-  <entitydescription.tsmhh_feeders_insert>Assign one resident and enable a project. Uses 2–6 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_feeders_insert>
-  <entityname.tsmhh_maritime_insert>Underwater gear bench (bay)</entityname.tsmhh_maritime_insert>
-  <entitydescription.tsmhh_maritime_insert>Assign one resident and enable a project. Uses 1–10 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_maritime_insert>
-  <entityname.tsmhh_plates_insert>Composite plate bench (bay)</entityname.tsmhh_plates_insert>
-  <entitydescription.tsmhh_plates_insert>Assign one resident and enable a project. Uses 10–20 supply lots. Pauses while the item is in stock. Reserve two slots for lots.</entitydescription.tsmhh_plates_insert>
-  <entityname.tsmhh_rifles_insert>Rifle bench (bay)</entityname.tsmhh_rifles_insert>
-  <entitydescription.tsmhh_rifles_insert>Assign one resident and enable a project. Uses 5–7 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_rifles_insert>
-  <entityname.tsmhh_grenades_insert>Ordnance bench (bay)</entityname.tsmhh_grenades_insert>
-  <entitydescription.tsmhh_grenades_insert>Assign one resident and enable a project. Uses 2–4 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_grenades_insert>
-  <entityname.tsmhh_sustained_insert>Support magazine bench (bay)</entityname.tsmhh_sustained_insert>
-  <entitydescription.tsmhh_sustained_insert>Assign one resident and enable a project. Uses 4–6 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_sustained_insert>
+  <entitydescription.tsmhh_feeders_insert>Uses Metal blank, Ammunition unit, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_feeders_insert>
+  <entityname.tsmhh_protection_insert>Heavy protection bench (bay)</entityname.tsmhh_protection_insert>
+  <entitydescription.tsmhh_protection_insert>Uses Reinforced fabric, Composite plate, Barrier core, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_protection_insert>
+  <entityname.tsmhh_armory_insert>Armament bench (bay)</entityname.tsmhh_armory_insert>
+  <entitydescription.tsmhh_armory_insert>Uses Metal blank, Mechanical assembly, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_armory_insert>
+  <entityname.tsmhh_shotgun_insert>Shotgun bench (bay)</entityname.tsmhh_shotgun_insert>
+  <entitydescription.tsmhh_shotgun_insert>Uses Metal blank, Mechanical assembly, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_shotgun_insert>
   <entityname.tsmhh_boxed_insert>Boxed supply bench (bay)</entityname.tsmhh_boxed_insert>
-  <entitydescription.tsmhh_boxed_insert>Assign one resident and enable a project. Uses 6–9 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_boxed_insert>
-  <entityname.tsmhh_naval_insert>Ship supply bench (bay)</entityname.tsmhh_naval_insert>
-  <entitydescription.tsmhh_naval_insert>Assign one resident and enable a project. Uses 4–5 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_naval_insert>
-  <entityname.tsmhh_hazard_insert>Hazard plate bench (bay)</entityname.tsmhh_hazard_insert>
-  <entitydescription.tsmhh_hazard_insert>Assign one resident and enable a project. Uses 15–20 supply lots. Pauses while the item is in stock. Reserve two slots for lots.</entitydescription.tsmhh_hazard_insert>
-  <entityname.tsmhh_marksman_insert>Marksman bench (bay)</entityname.tsmhh_marksman_insert>
-  <entitydescription.tsmhh_marksman_insert>Assign one resident and enable a project. Uses 8–18 supply lots. Pauses while the item is in stock. Reserve two slots for lots.</entitydescription.tsmhh_marksman_insert>
-  <entityname.tsmhh_breach_insert>Breach support bench (bay)</entityname.tsmhh_breach_insert>
-  <entitydescription.tsmhh_breach_insert>Assign one resident and enable a project. Uses 2–5 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_breach_insert>
-  <entityname.tsmhh_precision_insert>Precision supply bench (bay)</entityname.tsmhh_precision_insert>
-  <entitydescription.tsmhh_precision_insert>Assign one resident and enable a project. Uses 2–4 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_precision_insert>
+  <entitydescription.tsmhh_boxed_insert>Uses Metal blank, Ammunition unit, Reinforced fabric, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_boxed_insert>
+  <entityname.tsmhh_maritime_insert>Underwater gear bench (bay)</entityname.tsmhh_maritime_insert>
+  <entitydescription.tsmhh_maritime_insert>Uses Metal blank, Ammunition unit, Control board, Reinforced fabric, Mechanical assembly, Optical module, supply lot. Assign one resident. Batch 1/2, stock target 1/2. Requires room in the target for a full batch.</entitydescription.tsmhh_maritime_insert>
+  <entityname.tsmhh_plates_insert>Composite plate bench (bay)</entityname.tsmhh_plates_insert>
+  <entitydescription.tsmhh_plates_insert>Uses Metal blank, Composite plate, Barrier core, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_plates_insert>
+  <entityname.tsmhh_rifles_insert>Rifle bench (bay)</entityname.tsmhh_rifles_insert>
+  <entitydescription.tsmhh_rifles_insert>Uses Metal blank, Mechanical assembly, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_rifles_insert>
+  <entityname.tsmhh_grenades_insert>Ordnance bench (bay)</entityname.tsmhh_grenades_insert>
+  <entitydescription.tsmhh_grenades_insert>Uses Metal blank, Ammunition unit, Control board, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_grenades_insert>
+  <entityname.tsmhh_sustained_insert>Support magazine bench (bay)</entityname.tsmhh_sustained_insert>
+  <entitydescription.tsmhh_sustained_insert>Uses Metal blank, Ammunition unit, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_sustained_insert>
   <entityname.tsmhh_special_insert>Special magazine bench (bay)</entityname.tsmhh_special_insert>
-  <entitydescription.tsmhh_special_insert>Assign one resident and enable a project. Uses 3 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_special_insert>
+  <entitydescription.tsmhh_special_insert>Uses Metal blank, Ammunition unit, Control board. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_special_insert>
+  <entityname.tsmhh_naval_insert>Ship supply bench (bay)</entityname.tsmhh_naval_insert>
+  <entitydescription.tsmhh_naval_insert>Uses Ammunition unit, Control board, Optical module, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_naval_insert>
+  <entityname.tsmhh_hazard_insert>Hazard plate bench (bay)</entityname.tsmhh_hazard_insert>
+  <entitydescription.tsmhh_hazard_insert>Uses Composite plate, Barrier core, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_hazard_insert>
+  <entityname.tsmhh_marksman_insert>Marksman bench (bay)</entityname.tsmhh_marksman_insert>
+  <entitydescription.tsmhh_marksman_insert>Uses Metal blank, Control board, Mechanical assembly, Optical module, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_marksman_insert>
+  <entityname.tsmhh_breach_insert>Breach support bench (bay)</entityname.tsmhh_breach_insert>
+  <entitydescription.tsmhh_breach_insert>Uses Metal blank, Ammunition unit, Control board, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_breach_insert>
+  <entityname.tsmhh_precision_insert>Precision supply bench (bay)</entityname.tsmhh_precision_insert>
+  <entitydescription.tsmhh_precision_insert>Uses Metal blank, Ammunition unit, Control board, supply lot. Assign one resident. Batch 1, stock target 1. Requires room in the target for a full batch.</entitydescription.tsmhh_precision_insert>
   <entityname.tsmhh_heavy_insert>Heavy supply bench (bay)</entityname.tsmhh_heavy_insert>
-  <entitydescription.tsmhh_heavy_insert>Assign one resident and enable a project. Uses 2–10 supply lots. Pauses while the item is in stock.</entitydescription.tsmhh_heavy_insert>
+  <entitydescription.tsmhh_heavy_insert>Uses Metal blank, Ammunition unit, Control board, Mechanical assembly, Optical module, supply lot. Assign one resident. Batch 1/2, stock target 1/2. Requires room in the target for a full batch.</entitydescription.tsmhh_heavy_insert>
   <entityname.tsmhh_room_research>Basic research desk</entityname.tsmhh_room_research>
   <entitydescription.tsmhh_room_research>Assign one resident to basic research. Advanced research still needs the original facility.</entitydescription.tsmhh_room_research>
 </infotexts>

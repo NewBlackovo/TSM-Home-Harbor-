@@ -23,16 +23,23 @@ def production(path):
     return result
 
 
+def inputs(recipe):
+    return {n.get("item"): int(n.get("amount")) for n in recipe.findall("ConsumedItem")}
+
+
 def settle(recipe, stock):
-    """Sequential reference only. Independent of DLC implementation."""
-    required = recipe.find("Requirement")
-    consumed = recipe.find("ConsumedItem")
-    output = recipe.find("ProducedItem")
-    key, amount = consumed.get("item"), int(consumed.get("amount"))
-    if required.get("condition") != "eq 0" or stock.get(required.get("item"), 0) != 0 or stock[key] < amount:
+    """Sequential XML model. A missing ingredient must leave every balance intact."""
+    output, required = recipe.find("ProducedItem"), recipe.find("Requirement")
+    op, threshold = required.get("condition").split()
+    current = stock.get(required.get("item"), 0)
+    needed = inputs(recipe)
+    if not {"eq": current == int(threshold), "lte": current <= int(threshold)}[op]:
         return False
-    stock[key] -= amount
-    stock[output.get("item")] = int(output.get("Amount"))
+    if any(stock.get(k, 0) < v for k, v in needed.items()):
+        return False
+    for k, n in needed.items():
+        stock[k] -= n
+    stock[output.get("item")] = current + int(output.get("Amount"))
     return True
 
 
@@ -45,35 +52,48 @@ class FlowTests(unittest.TestCase):
         cls.cost = {k: n for line in load(ROOT, "industry") for k, n in line["products"].items()}
 
     def test_last_batch_in_either_order(self):
-        self.assertEqual(self.benches.keys(), self.cost.keys())
-        self.assertEqual(self.room.keys(), self.cost.keys())
-        for a, b in product(self.cost, repeat=2):
-            start = max(self.cost[a], self.cost[b])
+        self.assertEqual(self.benches.keys(), load(ROOT, "production_index")["recipes"].keys())
+        self.assertEqual(self.room.keys(), self.benches.keys())
+        for a, b in product(self.benches, repeat=2):
+            # Share the last available quantity of every common input.
+            left, right = inputs(self.benches[a]), inputs(self.benches[b])
+            shared = left.keys() & right.keys()
+            if not shared:
+                continue
+            start = {k: max(left.get(k, 0), right.get(k, 0)) for k in left.keys() | right.keys()}
             for first, second in ((self.benches, self.room), (self.room, self.benches)):
-                stock = {LOT: start}
+                stock = start.copy()
                 self.assertTrue(settle(first[a], stock))
                 self.assertFalse(settle(second[b], stock))
-                self.assertEqual(stock, {LOT: start - self.cost[a], a: 1})
+                expected = {k: v - left.get(k, 0) for k, v in start.items()}
+                expected[a] = expected.get(a, 0) + int(first[a].find("ProducedItem").get("Amount"))
+                self.assertEqual(stock, expected)
 
     def test_stock_pause_without_starvation_and_restock(self):
-        for key, price in self.cost.items():
-            for existing in (1, 2):
-                stock = {LOT: price, key: existing}
+        for key, spec in load(ROOT, "production_index")["recipes"].items():
+            batch, limit = spec["amount"], spec["cap"]
+            for existing in (limit - batch + 1, limit, limit + 1):
+                stock = dict(spec["inputs"], **{key: existing})
+                original = stock.copy()
                 self.assertFalse(settle(self.room[key], stock))
-                self.assertEqual(stock, {LOT: price, key: existing})
-                del stock[key]
+                self.assertEqual(stock, original)
+                stock[key] = limit - batch
                 self.assertTrue(settle(self.benches[key], stock))
-                self.assertEqual(stock, {LOT: 0, key: 1})
+                self.assertEqual(stock[key], limit)
+                self.assertFalse(any(stock[k] for k in spec["inputs"]))
 
     def test_every_project_short_one(self):
         for route in (self.benches, self.room):
-            for key, price in self.cost.items():
-                stock = {LOT: price - 1}
-                self.assertFalse(settle(route[key], stock))
-                self.assertEqual(stock, {LOT: price - 1})
+            for recipe in route.values():
+                for component in inputs(recipe):
+                    stock = inputs(recipe)
+                    stock[component] -= 1
+                    original = stock.copy()
+                    self.assertFalse(settle(recipe, stock))
+                    self.assertEqual(stock, original)
 
     def test_first_batch_and_stack_boundaries(self):
-        self.assertEqual(sum(self.cost.values()), 873)
+        self.assertEqual(sum(self.cost.values()), 828)
         self.assertEqual((min(self.cost.values()), max(self.cost.values())), (1, 20))
         self.assertEqual(self.cost["tsm_weaponbackpack_new"], 3)
         for route in ("Items.xml", "Map/RoomItems.xml"):

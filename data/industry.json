@@ -26,8 +26,6 @@
     "products": {
       "tsm_weaponbackpack_new": 3,
       "tsm_bag_med": 4,
-      "tsm_mingfu_uniform": 4,
-      "tsm_sundawn_uniform": 5,
       "tsm_advanced_uniform": 5
     }
   },
@@ -60,7 +58,6 @@
     "products": {
       "tsm_danger_box": 4,
       "tsm_toolbox": 5,
-      "tsm_bag_small": 2,
       "tsm_bag_medium": 3,
       "tsm_bag_big": 5,
       "tsm_bag_heavy_big": 8
@@ -125,8 +122,6 @@
     ],
     "products": {
       "tsm_sight_c79": 7,
-      "tsm_sighting_pistols": 4,
-      "tsm_flashlight": 2,
       "tsm_flashlight_t": 2,
       "tsm_jgzsq": 5
     }
@@ -158,8 +153,6 @@
       "Storage bench"
     ],
     "products": {
-      "tsm_qc_ammo_box_white": 3,
-      "tsm_qc_ammo_box_brown": 3,
       "tsm_qc_ammo_box_blue": 3,
       "tsm_qc_parts_box": 3,
       "tsm_qc_weapon_box": 4,
@@ -236,7 +229,6 @@
       "tsm_advanced_barrel": 5,
       "tsm_shotgun_choke": 4,
       "tsm_reload_speed": 4,
-      "tsm_stock_pistols": 3,
       "tsm_shotgun_bulletbag": 3
     }
   },
@@ -291,20 +283,18 @@
     ],
     "color": "#b8b1ea",
     "tech": [
-      "短枪供弹",
-      "Sidearm supply"
+      "副武器补给",
+      "Sidearm replenishment"
     ],
     "bench": [
-      "短枪弹药工位",
-      "Sidearm ammunition bench"
+      "短匣工位",
+      "Sidearm magazine bench"
     ],
     "products": {
-      "tsm_handcannonround_copper": 1,
       "tsm_9_krmag": 1,
       "tsm_9_drum": 2,
       "tsm_1143_mag": 2,
-      "tsm_127_mag": 2,
-      "tsm_m1_mag": 1
+      "tsm_127_mag": 2
     }
   },
   {
@@ -442,10 +432,6 @@
       "Personal defense bench"
     ],
     "products": {
-      "tsm_92_pistols": 4,
-      "tsm_pps43": 4,
-      "tsm_m3": 4,
-      "tsm_1921": 5,
       "tsm_js9": 6,
       "tsm_ump45": 7
     }

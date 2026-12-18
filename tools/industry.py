@@ -1,19 +1,17 @@
 """Render the additive TSM research tab and native workstation definitions."""
-import json
 import re
-from pathlib import Path
+from copy import deepcopy
 from xml.etree import ElementTree as ET
-from xml.dom import minidom
 
 if __package__:
+    from .model import ROOT, PREFIX, LOT, GOODS, load, require, unique, serialize
+    from .production import production_index, plan_batch, condition
     from .room import render_room
 else:
+    from model import ROOT, PREFIX, LOT, GOODS, load, require, unique, serialize
+    from production import production_index, plan_batch, condition
     from room import render_room
 
-ROOT = Path(__file__).resolve().parents[1]
-PREFIX = "tsmhh_"
-LOT = PREFIX + "supplylot"
-GOODS = "workstation_goods"
 COLUMNS = {
     "logistics": ("#73cab5", "Colony2", "后勤与舰务", "Logistics"),
     "quartermaster": ("#92c9bd", "WorkCampMining1", "被装保障", "Quartermaster"),
@@ -32,20 +30,17 @@ TIERS = {
 }
 
 
-def require(ok, message):
-    if not ok:
-        raise ValueError(message)
-
-
-def unique(pairs):
-    obj = dict(pairs)
-    require(len(pairs) == len(obj), "Duplicate JSON key")
-    return obj
-
-
-def load(root, name):
-    return json.loads((root / "data" / (name + ".json")).read_text(encoding="utf-8"),
-                      object_pairs_hook=unique)
+def check_station(line):
+    require(re.fullmatch("[a-z]+", line["key"]) and line["category"] in COLUMNS
+            and line["tier"] in TIERS, "Invalid station metadata")
+    require(all(isinstance(line[k], list) and len(line[k]) == 2
+                and all(isinstance(s, str) and s.strip() for s in line[k])
+                for k in ("tech", "bench")), "Invalid station label")
+    require(line["catalog"] in CATALOG, "Invalid catalog section")
+    require(re.fullmatch(r"#[0-9a-fA-F]{6}", line["color"]) and len(line["sprite"]) == 2
+            and all(type(x) is int and x >= 0 for x in line["sprite"]), "Invalid station sprite")
+    require(all(type(n) is int and n > 0 for n in
+                [line["cost"], line["points"], line["fpga"], line["steel"]]), "Invalid cost")
 
 
 def check_lines(lines, approved):
@@ -64,12 +59,8 @@ def check_lines(lines, approved):
         position = (list(TIERS).index(tier), row)
         require(all(positions[k] < position for k in needs), "Non-ascending prerequisite")
         positions[key] = position
-        require(line["catalog"] in CATALOG, "Invalid catalog section")
-        require(re.fullmatch(r"#[0-9a-fA-F]{6}", line["color"]) and len(line["sprite"]) == 2
-                and all(type(x) is int and x >= 0 for x in line["sprite"]), "Invalid station sprite")
+        check_station(line)
         seen.add(key)
-        require(all(type(n) is int and n > 0 for n in
-                    [line["cost"], line["points"], line["fpga"], line["steel"]]), "Invalid cost")
         require(line["products"], "Empty workstation")
         for product, lots in line["products"].items():
             require(re.fullmatch("tsm_[a-z0-9_]+", product) and product not in outputs
@@ -87,15 +78,6 @@ def check_lines(lines, approved):
         require(rows and rows == set(range(len(rows))), "Empty tier or row")
 
 
-def serialize(root):
-    for node in root.iter():
-        if node.text and not node.text.strip():
-            node.text = None
-        node.tail = None
-    return minidom.parseString(ET.tostring(root, encoding="utf-8")).toprettyxml(
-        indent="  ", encoding="utf-8")
-
-
 def add_entry(category, item, tech, cost, steel, fpga):
     entry = ET.SubElement(category, "CatalogItem", identifier=item, cost=str(cost),
                           attachestofloor="true", maxperoutpost="2")
@@ -104,7 +86,7 @@ def add_entry(category, item, tech, cost, steel, fpga):
     ET.SubElement(entry, "ResourceCost", item="fpgacircuit", amount=str(fpga))
 
 
-def add_station(items, line, item_id, order):
+def add_station(items, line, item_id, order, recipes):
     rgb = ",".join(str(v) for v in bytes.fromhex(line["color"][1:]))
     item = ET.SubElement(items, "Item", identifier=item_id, category="Misc", tags="workstation",
                          scale="0.5", isshootable="true", GrabWhenSelected="true",
@@ -118,19 +100,21 @@ def add_station(items, line, item_id, order):
                             ResourceUIIdentifier="producedgoods", MenuOrder=str(order),
                             SkillIdentifier="mechanical", IndicatorColor=rgb + ",255")
     generator = ET.SubElement(station, "ResourceGenerator", MaximumRecipesPerTick="1")
-    for product, lots in line["products"].items():
+    for product in line["products"]:
+        spec = recipes[product]
         # Requirements look at the INPUT resource. Both lot and product use the same ledger.
         recipe = ET.SubElement(generator, "ConvertItem", resource=GOODS, OutputResource=GOODS,
                                EnabledByDefault="false")
-        ET.SubElement(recipe, "Requirement", item=product, condition="eq 0")
-        ET.SubElement(recipe, "ConsumedItem", item=LOT, amount=str(lots))
-        ET.SubElement(recipe, "ProducedItem", item=product, Amount="1")
+        ET.SubElement(recipe, "Requirement", item=product, condition=condition(spec))
+        for item, count in spec["inputs"].items():
+            ET.SubElement(recipe, "ConsumedItem", item=item, amount=str(count))
+        ET.SubElement(recipe, "ProducedItem", item=product, Amount=str(spec["amount"]))
 
 
 def summary(root=ROOT):
-    lines = load(root, "industry")
+    lines = production_index(root)["lines"]
     names = {s["key"]: s["tech"][0] for s in lines}
-    rows = ["| 课题 | 层级 | 前置课题 | 点数 | 工位 | 目录 | 造价（马克 / 钢 / 电路） | 项目数 | 每件料包数 |",
+    rows = ["| 课题 | 层级 | 前置课题 | 点数 | 工位 | 目录 | 造价（马克 / 钢 / 电路） | 项目数 | 单件等价料包 |",
             "|---|---|---|---:|---|---|---:|---:|---:|"]
     for line in lines:
         needs = "、".join(names[k] for k in line["needs"]) or "无"
@@ -144,23 +128,38 @@ def summary(root=ROOT):
 
 def product_guide(root=ROOT):
     """Public guide uses identifiers only. Resolve workshop names locally with guide.py."""
-    lines = load(root, "industry")
-    total = sum(len(line["products"]) for line in lines)
-    rows = ["# 军工成品与单件消耗", "",
-            f"共 {len(lines)} 个工位、{total} 种成品。查找原物品 ID 即可定位工位。"
-            "每次只产一件，钢和塑料是制作料包的等价投入，不含建设成本。"
-            "回到[科研路线与建设清单](INDUSTRY.md)。"]
+    index = production_index(root)
+    lines, recipes = index["lines"], index["recipes"]
+    names = {k: v["name"][0] for k, v in load(root, "processes")["parts"].items()}
+    names[LOT] = "料包"
+    total = sum(r["kind"] == "product" for r in recipes.values())
+    rows = ["# 工序与投入清单", "",
+            f"共 {len(lines)} 类工位、{total} 种成品、{len(recipes)-total} 种中间件。"
+            "产量和用料均按一批列出。上限只约束自动补货，已有的物品不会被删除。",
+            "", "首批从零库存起算，包含中间件整批生产的余量。备料用钢为料包数的两倍，塑料与料包数相同。"
+            "后续可使用剩余部件。详见[操作指南](INDUSTRY.md)。"]
     for line in lines:
         rows.extend(["", f"## {line['bench'][0]} · {line['tech'][0]}", "",
-                     "| TSM 标识 | 料包 | 钢 | 塑料 |", "|---|---:|---:|---:|"])
+                     "| 产物 | 一批直接投入 | 产量 | 库存上限 | 首批料包 | 单件等价料包 |",
+                     "|---|---|---:|---:|---:|---:|"])
         for item, lots in line["products"].items():
-            rows.append(f"| `{item}` | {lots} | {2 * lots} | {lots} |")
+            recipe = recipes[item]
+            label = names.get(item, f"`{item}`")
+            inputs = "、".join(names[k] + " × " + str(v) for k, v in recipe["inputs"].items())
+            first, _ = plan_batch(index, item, recipe["amount"])
+            rows.append(f"| {label} | {inputs} | {recipe['amount']} | {recipe['cap']} | {first} | {lots} |")
     return "\n".join(rows) + "\n"
 
 
 def render(root=ROOT):
-    lines = load(root, "industry")
-    check_lines(lines, load(root, "approved")["products"])
+    check_lines(load(root, "industry"), load(root, "approved")["products"])
+    for station in load(root, "processes")["stations"]:
+        check_station(station)
+        needs = station["needs"]
+        require(needs and len(set(needs)) == len(needs), "Invalid processing prerequisites")
+    index = production_index(root)
+    lines, recipes = index["lines"], index["recipes"]
+    parts = load(root, "processes")["parts"]
     items = ET.parse(root / "data/base.xml").getroot()
     catalog = items.find("Item/ItemCatalog")
     sections = {c.get("identifier"): c for c in catalog.findall("Category")}
@@ -184,6 +183,22 @@ def render(root=ROOT):
         "entitydescription.tsmhh_supplylot": ("全站生产共用，每堆 16 份。高成本项目需两堆，请留在本站。",
                                                "Shared at this outpost. Stacks of 16. Keep two stacks on site for high-cost projects."),
     }
+    lot = items.find(f"Item[@identifier='{LOT}']")
+    names = {key: spec["name"] for key, spec in parts.items()}
+    names[LOT] = ("料包", "supply lot")
+    for key, spec in parts.items():
+        part = deepcopy(lot)
+        rgb = ",".join(str(v) for v in bytes.fromhex(spec["color"][1:])) + ",255"
+        part.attrib.update(identifier=key, spritecolor=rgb, inventoryiconcolor=rgb)
+        items.append(part)
+        texts["entityname." + key] = names[key]
+        source = next(x for x in lines if x["key"] == spec["line"])
+        inputs = spec["inputs"]
+        cn = "、".join(f"{names[k][0]} × {v}" for k, v in inputs.items())
+        en = ", ".join(f"{v} × {names[k][1]}" for k, v in inputs.items())
+        texts["entitydescription." + key] = (
+            f"{source['bench'][0]}每批用{cn}，产出 {spec['amount']} 件，库存目标 {spec['cap']}。",
+            f"{source['bench'][1]} uses {en} per batch. Output {spec['amount']}, stock target {spec['cap']}.")
     for key, (color, portrait, cn, en) in COLUMNS.items():
         column = ET.SubElement(tree, "Category", identifier=PREFIX + key, color=color)
         ET.SubElement(column, "Portrait", texture=f"Content/Map/LocationPortraits/{portrait}.png",
@@ -205,22 +220,29 @@ def render(root=ROOT):
         unlock = ET.SubElement(tech, "Unlock", tag="technologyunlock.catalogitem")
         ET.SubElement(unlock, "Replace", tag="[item]", value="entityname." + item_id)
         add_entry(sections[line["catalog"]], item_id, key, line["cost"], line["steel"], line["fpga"])
-        add_station(items, line, item_id, order)
+        add_station(items, line, item_id, order, recipes)
         cn, en = line["bench"]
         n = len(line["products"])
         lo, hi = min(line["products"].values()), max(line["products"].values())
         span = str(lo) if lo == hi else f"{lo}–{hi}"
         section, area = CATALOG[line["catalog"]]
         texts["technologyname." + key] = line["tech"]
+        intermediate = [names[k] for k in line["products"] if k in names]
+        req = sorted({k for p in line["products"] for k in recipes[p]["inputs"]})
+        labels = intermediate or [names[k] for k in req]
+        used = "、".join(x[0] for x in labels)
+        used_en = ", ".join(x[1] for x in labels)
+        batches = sorted({recipes[k]["amount"] for k in line["products"]})
+        units = "/".join(map(str, batches))
+        limits = sorted({recipes[k]["cap"] for k in line["products"]})
+        target = "/".join(map(str, limits))
         texts["technologydescription." + key] = (
-            f"工程解锁后，在「{section}」建造{cn}或在制造间换装。共 {n} 项，每件消耗 {span} 份军需料包。",
-            f"With Engineering, build the {en.lower()} in {area} or fit it in the manufacturing room. {n} projects, {span} supply lots per item.")
+            f"在「{section}」建造{cn}或在制造间换装。共 {n} 项，每件折合 {span} 份料包。",
+            f"Build the {en.lower()} in {area} or fit it in the manufacturing room. {n} projects, {span} lot equivalents per item.")
         texts["entityname." + item_id] = line["bench"]
         texts["entitydescription." + item_id] = (
-            f"派一名居民并开启项目。每件需 {span} 份本站料包，同款在库时暂停。"
-            + ("请预留两格存放料包。" if hi > 16 else ""),
-            f"Assign one resident and enable a project. Uses {span} supply lots. Pauses while the item is in stock."
-            + (" Reserve two slots for lots." if hi > 16 else ""))
+            ("加工" if intermediate else "用料包括") + used + f"。派一名居民，每批 {units} 件，库存目标 {target}，余量不足整批空位时暂停。",
+            ("Makes " if intermediate else "Uses ") + used_en + f". Assign one resident. Batch {units}, stock target {target}. Requires room in the target for a full batch.")
     files = {"Items.xml": items, "TechnologyTree.xml": tree, "Technologies.xml": techs}
     files.update(render_room(items, lines, texts))
     for index, language in enumerate(("Simplified Chinese", "English")):

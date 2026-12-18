@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "products": {
+    "tsm_pps43": "同类机动武器中已有更小散布的替代品",
+    "tsm_m3": "同类供弹装备中射击间隔和散布偏大",
+    "tsm_1921": "同类自动武器已有更快且更精确的替代品",
+    "tsm_92_pistols": "初级随身手枪留给原有制造和补充渠道",
+    "tsm_mingfu_uniform": "四格制式服装与现有八格被装定位重叠",
+    "tsm_sundawn_uniform": "四格制式服装与现有八格被装定位重叠",
+    "tsm_bag_small": "八格携行具与现有中型和大型背包定位重叠",
+    "tsm_handcannonround_copper": "初级单发补给保留原渠道",
+    "tsm_m1_mag": "专用漏夹不纳入常备补给",
+    "tsm_qc_ammo_box_white": "同容量同价的收纳箱只保留一个颜色",
+    "tsm_qc_ammo_box_brown": "同容量同价的收纳箱只保留一个颜色",
+    "tsm_flashlight": "同照明距离同价的灯具只保留战术款",
+    "tsm_sighting_pistols": "随基础手枪一并退出常备生产",
+    "tsm_stock_pistols": "随基础手枪一并退出常备生产"
+  }
+}

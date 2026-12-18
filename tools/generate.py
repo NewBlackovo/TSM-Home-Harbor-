@@ -1,8 +1,10 @@
 """Shared deterministic entry point for generation and build-time drift checks."""
 if __package__:
+    from .production import index_bytes
     from .dispatch import render_dispatch
     from .industry import ROOT, product_guide, render, require, summary
 else:
+    from production import index_bytes
     from dispatch import render_dispatch
     from industry import ROOT, product_guide, render, require, summary
 
@@ -18,6 +20,7 @@ def generated_files(root=ROOT):
 
 def generate_all(root=ROOT):
     outputs = {"package/" + name: data for name, data in generated_files(root).items()}
+    outputs["data/production_index.json"] = index_bytes(root)
     outputs["docs/PRODUCTS.md"] = product_guide(root).encode("utf-8")
     # Validate every source before writing any output.
     doc = root / "docs/INDUSTRY.md"

@@ -16,6 +16,7 @@ $meta = $campaign.CampaignMetadata
 $remotePlayer = $characterType.GetProperty('IsRemotePlayer',$instance)
 $wasRemote = $Carrier.IsRemotePlayer
 $before = $campaign.Bank.Balance
+$storedBefore = @($stationLocker.OwnInventory.AllItems)
 $privateFunds = $Carrier.Wallet.Balance
 $original = [Xml.Linq.XElement]::Parse('<fixture/>')
 $meta.Save($original)
@@ -40,7 +41,8 @@ function Assert-DispatchClosed($expected,$stock,$paid) {
     if (!$repeat.IsFinished -or $campaign.Bank.Balance -ne ($before + $paid) -or
         $Carrier.Wallet.Balance -ne $privateFunds -or @(Get-DeliveryLots).Count -ne $stock -or
         $collected.ParentInventory -ne $Carrier.Inventory -or
-        @($stationLocker.OwnInventory.AllItems).Count -ne 1) { throw "Dispatch replay or balance mismatch: $expected" }
+        @($stationLocker.OwnInventory.AllItems).Count -ne $storedBefore.Count -or
+        @($storedBefore | Where-Object { $_.ParentInventory -ne $stationLocker.OwnInventory }).Count) { throw "Dispatch replay or balance mismatch: $expected" }
 }
 
 try {

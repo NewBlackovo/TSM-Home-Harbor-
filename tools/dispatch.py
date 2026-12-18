@@ -3,9 +3,9 @@ import re
 from xml.etree import ElementTree as ET
 
 if __package__:
-    from .industry import ROOT, LOT, load, require, serialize
+    from .model import ROOT, LOT, load, require, serialize
 else:
-    from industry import ROOT, LOT, load, require, serialize
+    from model import ROOT, LOT, load, require, serialize
 
 # Keep cargo eligibility independent of the industrial production whitelist.
 # Never accept containers: handing in a filled container could destroy personal gear.

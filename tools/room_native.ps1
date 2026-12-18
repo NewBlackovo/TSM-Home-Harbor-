@@ -1,5 +1,5 @@
 #Requires -Version 7.2
-# HH-10 / HH-11 / HH-12. Run each mode in a fresh pwsh process. Only the base game's
+# HH-10 / HH-11 / HH-12 / HH-15. Run each mode in a fresh pwsh process. Only the base game's
 # server assembly is used. No network, campaign, DLC activation or saved settings.
 param(
     [Parameter(Mandatory)][string]$Game,
@@ -37,7 +37,13 @@ $configField.SetValue($null, $config)
 $approval = Get-Content -Raw -Encoding UTF8 (Join-Path $pack '../data/approved.json') | ConvertFrom-Json -AsHashtable
 $swaps = [Xml.Linq.XElement]::Load((Join-Path $pack 'Map/SwappableInfos.xml'))
 $inserts = @($swaps.Elements() | ForEach-Object { $_.Attribute('SwappableItem').Value })
-$cargo = @($approval.products.Keys) + @($approval.parents.Keys) + 'tsmhh_supplylot'
+$production = Get-Content -Raw -Encoding UTF8 (Join-Path $pack '../data/production_index.json') | ConvertFrom-Json -AsHashtable
+$parts = @($production.recipes.Keys | Where-Object { $production.recipes[$_].kind -eq 'part' })
+if ($production.schema -ne 1 -or !$parts.Count -or $inserts.Count -ne $production.lines.Count) {
+    throw 'Room and production index do not agree'
+}
+$accepted = @($approval.products.Keys) + $parts + 'tsmhh_supplylot'
+$cargo = $accepted + @($approval.parents.Keys)
 $skipped = 0
 foreach ($source in @(
     @{ Type='CorePackage'; File=(Join-Path $Game 'Content/ContentPackages/Vanilla.xml'); Root=$Game },
@@ -227,18 +233,23 @@ if (!$JoinNeighbors) {
     foreach ($prefab in (Get-RoomTestType 'ItemPrefab')::Prefabs) { $prefabs[[string]$prefab.Identifier] = $prefab }
     $cabinet = $center | Where-Object { $_.Prefab.Identifier -eq 'tsmhh_room_receiving' }
     $storage = $cabinet.Components | Where-Object { $_.GetType().Name -eq 'ItemContainer' }
-    foreach ($key in $approval.products.Keys) {
+    foreach ($key in $accepted) {
         if (!$prefabs[$key] -or !$storage.CanBeContained($prefabs[$key])) { throw "Rejected product $key" }
     }
     if ($storage.Capacity -ne 20 -or $storage.CanBeContained($prefabs['extinguisher'])) {
         throw 'Incorrect cabinet filter or size'
     }
-    Write-Output "Cabinet accepts $($approval.products.Count) product prefabs and rejects control. Fabricate excluded."
+    Write-Output "Cabinet accepts $($approval.products.Count) products, $($parts.Count) components and supply lots and rejects control. Fabricate excluded."
     $makeItem = (Get-RoomTestType 'Item').GetConstructors($instance).Where({
         $_.GetParameters()[0].ParameterType.Name -eq 'ItemPrefab'
     })[0]
-    $samples = @('tsmhh_supplylot','tsm_sight_c79')
-    foreach ($index in 0,1) {
+    # Prefer ordinary accessories, but tolerate changes to the approved roster.
+    $sampleKeys = @('tsm_sight_c79','tsm_flashlight') + @($approval.products.Keys)
+    $sampleKey = $sampleKeys | Where-Object { $approval.products.Contains($_) } | Select-Object -First 1
+    $extraKey = $sampleKeys | Where-Object { $_ -ne $sampleKey -and $approval.products.Contains($_) } | Select-Object -First 1
+    $samples = @('tsmhh_supplylot',$sampleKey) + $parts
+    if (!$extraKey -or $samples.Count -gt $storage.Capacity) { throw 'Invalid sample set' }
+    for ($index = 0; $index -lt $samples.Count; $index++) {
         $item = $makeItem.Invoke(@($prefabs[$samples[$index]], $cabinet.Position, $sub, [uint16]0, $true))
         if (!$storage.Inventory.TryPutItem($item, $index, $false, $false, $null, $false, $false, $false, $false, $false)) {
             throw 'Failed to place sample'
@@ -259,7 +270,7 @@ if (!$JoinNeighbors) {
             if (!$slot.Removed -or $bay.Count -ne 1 -or [string]$bay[0].Prefab.Identifier -ne $key -or
                 $bay[0].Rect -ne $origin -or $bay[0].CurrentHull -ne $hull) { throw "Slot drift or duplicate $key" }
             $slot = $bay[0]
-            foreach ($index in 0,1) {
+            for ($index = 0; $index -lt $samples.Count; $index++) {
                 if ([string]$storage.Inventory.GetItemAt($index).Prefab.Identifier -ne $samples[$index]) {
                     throw 'Changed cabinet stock during swap'
                 }
@@ -276,34 +287,32 @@ if (!$JoinNeighbors) {
     $restored = $loaded | Where-Object { $_.Prefab.Identifier -eq 'tsmhh_room_receiving' }
     $station = $loaded | Where-Object { [string]$_.Prefab.Identifier -eq $inserts[0] }
     if (!$station -or ($station.Position - $station.CurrentHull.Position) -ne $offset -or
-        @($restored.ContainedItems).Count -ne 2) { throw 'Room state lost on in-memory reload' }
-    foreach ($index in 0,1) {
+        @($restored.ContainedItems).Count -ne $samples.Count) { throw 'Room state lost on in-memory reload' }
+    for ($index = 0; $index -lt $samples.Count; $index++) {
         $sample = $restored.OwnInventory.GetItemAt($index)
         if ([string]$sample.Prefab.Identifier -ne $samples[$index]) { throw 'Missing restored sample' }
         $restored.OwnInventory.RemoveItem($sample)
         if ($restored.OwnInventory.Contains($sample)) { throw 'Failed to retrieve sample' }
     }
     if (@($restored.ContainedItems).Count -ne 0) { throw 'Unexpected remaining samples' }
-    Write-Output 'In-memory submarine XML: mounted station retained, cabinet 2 -> 2 -> 0 after retrieval'
+    Write-Output "In-memory submarine XML: mounted station retained, $($samples.Count) cabinet samples restored and retrieved"
 
-    # HH-04 / HH-09: fill all 20 slots, with the most expensive batch split
-    # across two stacks. A third type must not overwrite another item.
+    # Retain the historical 16 + 4 stack stress case independently of how
+    # the current recipes distribute their cost among intermediate materials.
     $inventory = $restored.OwnInventory
-    $costs = (Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot '../data/industry.json') |
-        ConvertFrom-Json -AsHashtable) | ForEach-Object { $_.products.Values }
-    $batch = [int]($costs | Measure-Object -Maximum).Maximum
+    $batch = 20
     $limit = [int]$prefabs['tsmhh_supplylot'].MaxStackSize
-    if ($batch -ne 20 -or $limit -ne 16) { throw "Review batch versus stack size: $batch / $limit" }
+    if ($limit -ne 16) { throw "Review batch versus stack size: $batch / $limit" }
     for ($i=0; $i -lt ($batch + 18); $i++) {
         $isLot = $i -lt $batch
         $index = if ($isLot) { [int][Math]::Floor($i / $limit) } else { $i - $batch + 2 }
-        $key = if ($isLot) { 'tsmhh_supplylot' } else { 'tsm_sight_c79' }
+        $key = if ($isLot) { 'tsmhh_supplylot' } else { $sampleKey }
         $item = $makeItem.Invoke(@($prefabs[$key], $restored.Position, $clone, [uint16]0, $true))
         if (!$inventory.TryPutItem($item, $index, $false, $true, $null, $false, $false, $false, $false, $false)) {
             throw "Failed stack placement at $index, item $i"
         }
     }
-    $extra = $makeItem.Invoke(@($prefabs['tsm_flashlight'], $restored.Position, $clone, [uint16]0, $true))
+    $extra = $makeItem.Invoke(@($prefabs[$extraKey], $restored.Position, $clone, [uint16]0, $true))
     if ($inventory.CanBePut($extra) -or
         $inventory.TryPutItem($extra, 19, $false, $false, $null, $false, $false, $false, $false, $false) -or
         $inventory.Contains($extra) -or @($restored.ContainedItems).Count -ne 38) {
@@ -322,7 +331,7 @@ if (!$JoinNeighbors) {
         @($copyCabinet.OwnInventory.GetItemsAt(1)).Count -ne 4) { throw 'Stack loss on reload' }
     foreach ($lotItem in $lotItems) { $copyCabinet.OwnInventory.RemoveItem($lotItem) }
     if (@($copyCabinet.ContainedItems).Count -ne 18 -or @($restored.ContainedItems).Count -ne 38 -or
-        @($cabinet.ContainedItems).Count -ne 2) { throw 'Cabinet state leaked between independent loads' }
+        @($cabinet.ContainedItems).Count -ne $samples.Count) { throw 'Cabinet state leaked between independent loads' }
     Write-Output 'Full cabinet: 16 + 4 lots and 18 items saved, overflow refused, three loads isolated'
 }
 $messages = (Get-RoomTestType 'DebugConsole').GetField('queuedMessages', $static).GetValue($null)

@@ -72,7 +72,7 @@ def check(game, tsm):
     priced, recycled = audit(items, costs, unit)
     audit(items, {crate.find("ProducedItem").get("item"): int(crate.find("ConsumedItem").get("amount"))}, unit)
     print(f"{len(costs)} products: {priced} base prices, {recycled} direct recovery tables + crate OK")
-    print(f"{unit} marks per lot, {sum(costs.values())} lots for the full set before construction")
+    print(f"{unit} marks per lot, {sum(costs.values())} lot equivalents for one of each, excluding batch rounding and construction")
 
 
 if __name__ == "__main__":

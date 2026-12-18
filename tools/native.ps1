@@ -11,17 +11,48 @@ $Game = (Resolve-Path -LiteralPath $Game).Path
 if (!$Tsm) { $Tsm = Join-Path $Game 'LocalMods/T.S.M MISSIONS-问君此去几时还' }
 $Tsm = (Resolve-Path -LiteralPath $Tsm).Path
 $data = Join-Path $PSScriptRoot '../data'
-$lines = @(Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $data 'industry.json') | ConvertFrom-Json -AsHashtable)
+$production = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $data 'production_index.json') | ConvertFrom-Json -AsHashtable
+if ($production.schema -ne 1) { throw 'Unsupported production index' }
+$lines = $production.lines
+$projects = $production.recipes
 $approval = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $data 'approved.json') | ConvertFrom-Json -AsHashtable
 $products = $approval.products
 $stations = @{}
+$parts = @{}
+$memberships = @{}
 foreach ($line in $lines) {
     $stations.Add('tsmhh_' + $line.key, $line)
     foreach ($product in $line.products.Keys) {
-        if ($products[$product].line -ne $line.key) { throw "Unapproved production line for $product" }
+        $memberships.Add($product, $line.key)
+        $plan = $projects[$product]
+        if (!$plan -or $plan.line -ne $line.key -or $line.products[$product] -ne $plan.lots -or
+            $plan.lots -lt 1 -or $plan.amount -lt 1 -or $plan.cap -lt $plan.amount -or !$plan.inputs.Count) {
+            throw "Invalid indexed conversion: $product"
+        }
+        if ($plan.kind -eq 'part' -and $product -like 'tsmhh_*') {
+            $parts.Add($product, $plan)
+        } elseif ($plan.kind -ne 'product' -or $products[$product].line -ne $line.key) {
+            throw "Unapproved production line for $product"
+        }
+        $value = 0
+        foreach ($component in $plan.inputs.Keys) {
+            $qty = $plan.inputs[$component]
+            if ($qty -lt 1) { throw "Invalid input amount: $component" }
+            if ($component -eq 'tsmhh_supplylot') {
+                $value += $qty
+            } else {
+                $dependency = $projects[$component]
+                if ($dependency.kind -ne 'part' -or $qty -gt $dependency.cap) {
+                    throw "Unreachable component: $product requires $component"
+                }
+                $value += $qty * $dependency.lots
+            }
+        }
+        if ($value -ne $plan.amount * $plan.lots) { throw "Unbalanced batch: $product" }
     }
 }
-if (!$stations.Count -or !$products.Count) { throw 'Empty production data' }
+if (!$stations.Count -or !$products.Count -or !$parts.Count -or $memberships.Count -ne $projects.Count -or
+    $memberships.Count -ne $products.Count + $parts.Count) { throw 'Incomplete production data' }
 $otherfile = Join-Path $Tsm 'filelist.xml'
 $tsmXml = [Xml.Linq.XDocument]::Load($otherfile)
 if ($tsmXml.Root.Attribute('steamworkshopid').Value -ne '2852411866' -or
@@ -186,10 +217,25 @@ foreach ($node in $items.Descendants('ConvertItem')) {
             [int]$node.Element('ConsumedItem').Attribute('amount').Value -ne 2) { throw 'Wrong cargo crate input' }
         continue
     }
-    $station = 'tsmhh_' + $products[$id].line
-    if (!$products.Contains($id) -or $node.Parent.Parent.Parent.Attribute('identifier').Value -ne ($station + '_bench') -or
-        [int]$node.Element('ConsumedItem').Attribute('amount').Value -ne $stations[$station].products[$id]) {
-        throw "Unexpected product or lot cost: $id"
+    $plan = $projects[$id]
+    $station = 'tsmhh_' + $plan.line
+    $costs = @{}
+    foreach ($ingredient in $node.Elements('ConsumedItem')) {
+        $costs.Add($ingredient.Attribute('item').Value, [int]$ingredient.Attribute('amount').Value)
+    }
+    if (!$plan -or $node.Parent.Parent.Parent.Attribute('identifier').Value -ne ($station + '_bench') -or
+        [int]$node.Element('ProducedItem').Attribute('Amount').Value -ne $plan.amount -or
+        $costs.Count -ne $plan.inputs.Count) { throw "Unexpected project: $id" }
+    foreach ($component in $plan.inputs.Keys) {
+        if ($costs[$component] -ne $plan.inputs[$component]) { throw "Wrong $component quantity at $id" }
+    }
+    $verified.Add($id, $station)
+    if ($parts.ContainsKey($id)) {
+        $part = $equipment[$id]
+        if (!$part.Name.Value -or $part.MaxStackSize -lt 1 -or $part.MaxStackSizeCharacterInventory -lt 1) {
+            throw "Invalid intermediate prefab: $id"
+        }
+        continue
     }
     $product = $added[$id]
     $standard = @($product.FabricationRecipes.Values | Where-Object {
@@ -198,10 +244,9 @@ foreach ($node in $items.Descendants('ConvertItem')) {
             !$_.RequiresRecipe -and !$_.HideForNonTraitors -and $_.FabricationLimitMax -lt 0
     })
     if ($product.HideInMenus -or !$standard.Count) { throw "Review TSM acquisition restrictions: $id" }
-    $verified.Add($id, $station)
 }
-if ($verified.Count -ne $products.Count) { throw 'Incomplete TSM product coverage' }
-Write-Output "$Target $($verified.Count) approved native TSM products with ordinary recipes and cargo crate reference OK"
+if ($verified.Count -ne $projects.Count) { throw 'Incomplete project coverage' }
+Write-Output "$Target $($products.Count) approved native TSM products, $($parts.Count) intermediate prefabs and cargo crate OK"
 if ($BaseOnly) {
     Write-Output "$Target BASE ONLY. No Home & Harbor classes, campaign or multiplayer tested."
     return
@@ -368,6 +413,18 @@ Write-Output "$Target $($sequence.Count) in-memory research completions OK (part
 $conversion = $dlc.GetType('HomeAndHarbor.ResourceGenerator+ConvertedItem', $true)
 $read = $conversion.GetMethod('FromXml', [Reflection.BindingFlags]'Static,Public,NonPublic')
 $hashes = [Collections.Generic.HashSet[uint32]]::new()
+function Assert-ProductionLimit($recipe, [string]$id) {
+    if ($id -eq 'tsmhh_supplylot') {
+        if ($recipe.Requirements.Length) { throw 'Supply lots cannot test the output ledger from the mining ledger' }
+        return
+    }
+    $plan = $projects[$id]
+    $margin = if ($id -eq 'tsm_metalcrate') { 0 } else { $plan.cap - $plan.amount }
+    $op = if ($margin -eq 0) { 'Equals' } else { 'LessThanEquals' }
+    $cap = $recipe.Requirements[0]
+    if ($recipe.Requirements.Length -ne 1 -or [string]$cap.Item -ne $id -or
+        [string]$cap.Op -ne $op -or $cap.Comparison -ne $margin) { throw "Invalid stock limit: $id" }
+}
 $catalogRecipes = @{}
 foreach ($node in $items.Descendants('ConvertItem')) {
     $bench = $node.Parent.Parent.Parent.Attribute('identifier').Value
@@ -375,22 +432,19 @@ foreach ($node in $items.Descendants('ConvertItem')) {
     if (!$hashes.Add($recipe.GetHash())) { throw 'Duplicate conversion hash' }
     $expected = $node.Element('ProducedItem').Attribute('item').Value
     $catalogRecipes.Add($expected, $recipe)
+    $produced = [int]$node.Element('ProducedItem').Attribute('Amount').Value
     $inputs = @($node.Elements('ConsumedItem'))
     if ($recipe.EnabledByDefault -or [string]$recipe.ResourceIdentifier -ne $node.Attribute('resource').Value -or
         [string]$recipe.OutputResource -ne 'workstation_goods' -or $recipe.ProducedItems.Length -ne 1 -or
-        [string]$recipe.ProducedItems[0].Item -ne $expected -or $recipe.ProducedItems[0].Amount -ne 1 -or
+        [string]$recipe.ProducedItems[0].Item -ne $expected -or $recipe.ProducedItems[0].Amount -ne $produced -or
         $recipe.ConsumedItems.Length -ne $inputs.Count) { throw "Bad conversion at $bench" }
     for ($i = 0; $i -lt $inputs.Count; $i++) {
         if ([string]$recipe.ConsumedItems[$i].Item -ne $inputs[$i].Attribute('item').Value -or
             $recipe.ConsumedItems[$i].Amount -ne [int]$inputs[$i].Attribute('amount').Value) { throw 'Bad input' }
     }
-    if ($expected -ne 'tsmhh_supplylot') {
-        $cap = $recipe.Requirements[0]
-        if ($recipe.Requirements.Length -ne 1 -or [string]$cap.Item -ne $expected -or
-            [string]$cap.Op -ne 'Equals' -or $cap.Comparison -ne 0) { throw "Missing stock limit at $bench" }
-    }
+    Assert-ProductionLimit $recipe $expected
 }
-if ($hashes.Count -ne ($products.Count + 2)) { throw 'Incomplete native conversions' }
+if ($hashes.Count -ne ($projects.Count + 2)) { throw 'Incomplete native conversions' }
 Write-Output "$Target $($hashes.Count) unique native conversions OK"
 
 # The same project must have the same native identity in the room and the catalog.
@@ -400,6 +454,7 @@ $bulk = $null
 foreach ($n in $roomItems.Descendants('ConvertItem')) {
     $r = $read.Invoke($null, @($n.psobject.BaseObject, $n.Parent.Parent.Parent.Attribute('identifier').Value))
     $id = [string]$r.ProducedItems[0].Item
+    Assert-ProductionLimit $r $id
     if (!$roomHashes.Add($r.GetHash()) -or $r.EnabledByDefault) { throw "Unexpected room switch: $id" }
     if ($id -eq 'tsmhh_supplylot' -and $r.ProducedItems[0].Amount -eq 4) {
         if ($hashes.Contains($r.GetHash()) -or $r.ProducedItems[0].DisplayNameTag -ne 'tsmhh.recipe.bulklot' -or
@@ -415,7 +470,7 @@ foreach ($n in $roomItems.Descendants('ConvertItem')) {
     }
     $roomRecipes.Add($id, $r)
 }
-if (!$bulk -or $roomHashes.Count -ne ($products.Count + 2)) { throw 'Missing room project' }
+if (!$bulk -or $roomHashes.Count -ne ($projects.Count + 2)) { throw 'Missing room project' }
 if ($Target -eq 'Client') {
     # GetItemNameWithAmount uses the DLC crafting layout in addition to our translations.
     foreach ($text in $harbor.AllFiles | Where-Object { $_.GetType().Name -eq 'TextFile' }) { $text.LoadFile() }
@@ -458,40 +513,66 @@ $ore.Modify($plastic, [single]1)
 if (!$prep.TryConsumeItems($ore, 0, $false) -or $prep.TryConsumeItems($ore, 0, $false) -or
     $ore.CountItems($steel) -ne 0 -or $ore.CountItems($plastic) -ne 0) { throw 'Supply debit mismatch' }
 $tested = 0
-foreach ($productId in $products.Keys) {
+# HH-15. Isolate each deficient input including a missing last ingredient. A failed
+# preview or debit must leave all other ingredients untouched.
+function Assert-InputBalance($ledger, $recipe, [int]$factor) {
+    foreach ($part in $recipe.ConsumedItems) {
+        if ($ledger.CountItems($part.Item) -ne ($factor * $part.Amount)) {
+            throw "Input changed: $($part.Item) at $($recipe.ProducedItems[0].Item)"
+        }
+    }
+}
+$shortages = 0
+foreach ($productId in $projects.Keys) {
+    $plan = $projects[$productId]
     $recipe = $catalogRecipes[$productId]
+    $twin = $roomRecipes[$productId]
     $goods = $ctor.Invoke(@($resource.psobject.BaseObject, $rm, $null))
     $id = $recipe.ProducedItems[0].Item
-    $price = [int]$recipe.ConsumedItems[0].Amount
-    $goods.Modify($lot, [single]($price - 1))
-    if (!$recipe.MeetsRequirement($goods) -or $recipe.TryConsumeItems($goods, 0, $false) -or
-        $goods.CountItems($lot) -ne ($price - 1)) { throw 'Empty-stock or insufficient-lot error' }
-    $goods.Modify($lot, [single]1)
-    if (!$recipe.TryConsumeItems($goods, 0, $true) -or $goods.CountItems($lot) -ne $price -or
-        !$recipe.TryConsumeItems($goods, 0, $false) -or $recipe.TryConsumeItems($goods, 0, $false) -or
-        $goods.CountItems($lot) -ne 0) { throw 'Double debit or dry run mutation' }
-    $goods.Modify($id, [single]$recipe.ProducedItems[0].Amount)
-    if ($goods.CountItems($id) -ne 1 -or $recipe.MeetsRequirement($goods)) { throw 'Stock cap failed' }
-    # Even with enough lots to pay twice, the other station must pause.
-    $twin = $roomRecipes[$productId]
-    $goods.Modify($lot, [single]$price)
-    if ($twin.MeetsRequirement($goods) -or $goods.CountItems($lot) -ne $price) {
-        throw "Same product not paused across stations: $productId"
+    foreach ($part in $recipe.ConsumedItems) { $goods.Modify($part.Item, [single]$part.Amount) }
+    foreach ($part in $recipe.ConsumedItems) {
+        $goods.Modify($part.Item, [single]-1)
+        if (!$recipe.MeetsRequirement($goods) -or $recipe.TryConsumeItems($goods, 0, $true) -or
+            $recipe.TryConsumeItems($goods, 0, $false) -or $twin.TryConsumeItems($goods, 0, $false)) {
+            throw "Debit accepted short $($part.Item) at $productId"
+        }
+        $goods.Modify($part.Item, [single]1)
+        Assert-InputBalance $goods $recipe 1
+        $shortages++
     }
-    $saved = $goods.Save()
-    $restored = $ctor.Invoke(@($resource.psobject.BaseObject, $rm, $saved))
-    if ($restored.CountItems($id) -ne 1 -or $recipe.MeetsRequirement($restored) -or
-        $twin.MeetsRequirement($restored) -or $restored.CountItems($lot) -ne $price) { throw 'Reload failed' }
-    $restored.Modify($id, [single]-1)
-    if (!$recipe.MeetsRequirement($restored) -or $restored.CountItems($id) -ne 0) { throw 'Restock failed' }
-    if (!$twin.MeetsRequirement($restored) -or !$twin.TryConsumeItems($restored, 0, $false) -or
-        $restored.CountItems($lot) -ne 0 -or $goods.CountItems($lot) -ne $price) {
+    if (!$recipe.TryConsumeItems($goods, 0, $true)) { throw "Preview refused: $productId" }
+    Assert-InputBalance $goods $recipe 1
+    if (!$recipe.TryConsumeItems($goods, 0, $false) -or $recipe.TryConsumeItems($goods, 0, $false)) {
+        throw "Debit refused or duplicated: $productId"
+    }
+    Assert-InputBalance $goods $recipe 0
+    # At cap - batch, a complete batch fits. At one more, even a funded
+    # order must pause. Save a full store and remove exactly one batch.
+    $margin = $plan.cap - $plan.amount
+    $goods.Modify($id, [single]$margin)
+    foreach ($part in $recipe.ConsumedItems) { $goods.Modify($part.Item, [single]$part.Amount) }
+    if (!$recipe.MeetsRequirement($goods) -or !$twin.MeetsRequirement($goods)) { throw "Premature pause: $productId" }
+    $goods.Modify($id, [single]1)
+    if ($recipe.MeetsRequirement($goods) -or $twin.MeetsRequirement($goods)) { throw "Cap overflow: $productId" }
+    $goods.Modify($id, [single]($plan.amount - 1))
+    if ($goods.CountItems($id) -ne $plan.cap -or $recipe.MeetsRequirement($goods) -or $twin.MeetsRequirement($goods)) {
+        throw "Stock cap failed: $productId"
+    }
+    $restored = $ctor.Invoke(@($resource.psobject.BaseObject, $rm, $goods.Save()))
+    Assert-InputBalance $restored $recipe 1
+    if ($restored.CountItems($id) -ne $plan.cap -or $recipe.MeetsRequirement($restored) -or
+        $twin.MeetsRequirement($restored)) { throw "Reload failed: $productId" }
+    $restored.Modify($id, [single](-$plan.amount))
+    if (!$recipe.MeetsRequirement($restored) -or $restored.CountItems($id) -ne $margin -or
+        !$twin.MeetsRequirement($restored) -or !$twin.TryConsumeItems($restored, 0, $false)) {
         throw "Room restock after reload failed: $productId"
     }
+    Assert-InputBalance $restored $recipe 0
+    Assert-InputBalance $goods $recipe 1
     $tested++
 }
-if ($tested -ne $products.Count) { throw 'Coverage mismatch' }
-Write-Output "$Target $tested isolated stock tests OK (debit, cap, XML round trip, restock)"
+if ($tested -ne $projects.Count) { throw 'Coverage mismatch' }
+Write-Output "$Target $tested stock tests OK ($shortages single-input shortages, debit, cap, XML reload, restock)"
 
 # HH-04 / HH-09 / HH-12. Both stations can afford their own last batch,
 # but not both batches. Exercise both serial orders, including a reload
@@ -499,47 +580,79 @@ Write-Output "$Target $tested isolated stock tests OK (debit, cap, XML round tri
 $managerCtor = $rm.GetType().GetConstructors($flags)[0]
 $secondManager = $managerCtor.Invoke(@($null,$null,[Xml.Linq.XElement]::Parse("<Resources/>")))
 $contests = 0
-for ($i = 0; $i -lt $lines.Count; $i++) {
-    $catalogId = @($lines[$i].products.Keys)[0]
-    $roomId = @($lines[($i + 1) % $lines.Count].products.Keys)[0]
+$siblingContests = 0
+foreach ($line in $lines) {
+    $catalogId = @($line.products.Keys)[0]
+    $catalogInputs = $projects[$catalogId].inputs
+    # Find another line drawing the same ingredient. If the line has an
+    # exclusive input, race its own insert against the standalone machine.
+    $roomId = $catalogId
+    foreach ($candidateId in $projects.Keys) {
+        $alternate = $projects[$candidateId]
+        if ($alternate.line -eq $line.key -or $alternate.inputs.Contains($catalogId) -or
+            $catalogInputs.Contains($candidateId)) { continue }
+        foreach ($key in $alternate.inputs.Keys) {
+            if ($catalogInputs.Contains($key)) { $roomId = $candidateId; break }
+        }
+        if ($roomId -ne $catalogId) { break }
+    }
+    if ($roomId -eq $catalogId) { $siblingContests++ }
     $pair = @($catalogRecipes[$catalogId], $roomRecipes[$roomId])
+    # Component-wise maximum covers either project alone but cannot cover both.
+    $budget = @{}
+    foreach ($candidate in $pair) {
+        foreach ($part in $candidate.ConsumedItems) {
+            $budget[$part.Item] = [Math]::Max([int]$budget[$part.Item], [int]$part.Amount)
+        }
+    }
     foreach ($order in 0,1) {
         $winner = $pair[$order]
         $loser = $pair[1 - $order]
-        $cost = [int]$winner.ConsumedItems[0].Amount
-        $budget = [Math]::Max($cost, [int]$loser.ConsumedItems[0].Amount)
         $local = $ctor.Invoke(@($resource.psobject.BaseObject, $rm, $null))
         $other = $ctor.Invoke(@($resource.psobject.BaseObject, $secondManager, $null))
-        $local.Modify($lot, [single]$budget)
-        $other.Modify($lot, [single]$budget)
+        foreach ($key in $budget.Keys) {
+            $local.Modify($key, [single]$budget[$key])
+            $other.Modify($key, [single]$budget[$key])
+        }
         foreach ($candidate in $pair) {
-            if (!$candidate.MeetsRequirement($local) -or !$candidate.TryConsumeItems($local, 0, $true) -or
-                $local.CountItems($lot) -ne $budget) { throw 'Competing project failed preview' }
+            if (!$candidate.MeetsRequirement($local) -or !$candidate.TryConsumeItems($local, 0, $true)) {
+                throw 'Competing project failed preview'
+            }
+            foreach ($key in $budget.Keys) {
+                if ($local.CountItems($key) -ne $budget[$key]) { throw 'Preview changed budget' }
+            }
         }
         if (!$winner.TryConsumeItems($local, 0, $false)) { throw 'Missing winning batch' }
         $output = $winner.ProducedItems[0].Item
-        $local.Modify($output, [single]1)
+        $amount = $winner.ProducedItems[0].Amount
+        $local.Modify($output, [single]$amount)
+        $residual = $budget.Clone()
+        foreach ($part in $winner.ConsumedItems) { $residual[$part.Item] -= $part.Amount }
         $restored = $ctor.Invoke(@($resource.psobject.BaseObject, $rm, $local.Save()))
         foreach ($ledger in $local, $restored) {
-            if ($winner.MeetsRequirement($ledger) -or !$loser.MeetsRequirement($ledger) -or
-                $loser.TryConsumeItems($ledger, 0, $false) -or
-                $ledger.CountItems($lot) -ne ($budget - $cost) -or $ledger.CountItems($output) -ne 1 -or
-                $ledger.CountItems($loser.ProducedItems[0].Item) -ne 0) {
+            $canFitAgain = ($amount * 2) -le $projects[[string]$output].cap
+            if ($winner.MeetsRequirement($ledger) -ne $canFitAgain -or
+                ($catalogId -ne $roomId -and (!$loser.MeetsRequirement($ledger) -or
+                    $ledger.CountItems($loser.ProducedItems[0].Item))) -or
+                $loser.TryConsumeItems($ledger, 0, $false) -or $ledger.CountItems($output) -ne $amount) {
                 throw "Last batch not conserved: $catalogId / $roomId"
             }
+            foreach ($key in $budget.Keys) {
+                if ($ledger.CountItems($key) -ne $residual[$key] -or $other.CountItems($key) -ne $budget[$key]) {
+                    throw "Last batch input mismatch: $key"
+                }
+            }
         }
-        if ($other.CountItems($lot) -ne $budget -or $other.CountItems($output) -ne 0) {
-            throw 'Other isolated ledger affected'
-        }
+        if ($other.CountItems($output)) { throw 'Other isolated ledger affected' }
         $contests++
     }
 }
-Write-Output "$Target $contests serial last-batch checks OK (room/catalog, two ledgers, XML reload)"
+Write-Output "$Target $contests serial last-batch checks OK ($siblingContests same-project pairs, two ledgers, XML reload)"
 
 # Compare operator behavior with an isolated copy of one item requirement.
 $sampleNode = $items.Descendants('ConvertItem') | Where-Object { $_.Element('Requirement') } | Select-Object -First 1
-# 1.27.0.2 reversed lte. Keep the known regression explicit. All our stock
-# requirements use eq 0, which has the same behavior in both tested versions.
+# 1.27.0.2 reversed lte. Retain this regression probe separately from the
+# per-project comparisons, which require working lte for buffered output.
 $operators = @{'lte 0'='True,False,False'; 'lte 1'='True,True,False'; 'eq 0'='True,False,False'}
 if ($dlc.GetName().Version -eq [version]'1.27.0.2') {
     $operators['lte 0'] = 'True,True,True'

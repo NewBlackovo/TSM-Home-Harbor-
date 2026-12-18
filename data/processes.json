@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "stations": [
+    {
+      "key": "forming",
+      "category": "logistics",
+      "tier": "basic",
+      "needs": [
+        "outfit"
+      ],
+      "points": 4,
+      "cost": 760,
+      "steel": 3,
+      "fpga": 1,
+      "tech": [
+        "通用备件加工",
+        "Common components"
+      ],
+      "bench": [
+        "基础加工台",
+        "Materials bench"
+      ],
+      "catalog": "devicesmaintenance",
+      "sprite": [
+        0,
+        0
+      ],
+      "color": "#83b9cb"
+    },
+    {
+      "key": "electronics",
+      "category": "industry",
+      "tier": "basic",
+      "needs": [
+        "forming"
+      ],
+      "points": 6,
+      "cost": 1100,
+      "steel": 3,
+      "fpga": 2,
+      "tech": [
+        "精密电子加工",
+        "Precision electronics"
+      ],
+      "bench": [
+        "精密加工台",
+        "Precision bench"
+      ],
+      "catalog": "devicesmaintenance",
+      "sprite": [
+        416,
+        336
+      ],
+      "color": "#e5b878"
+    },
+    {
+      "key": "armament",
+      "category": "security",
+      "tier": "advanced",
+      "needs": [
+        "handling",
+        "armor",
+        "electronics"
+      ],
+      "points": 10,
+      "cost": 1750,
+      "steel": 5,
+      "fpga": 3,
+      "tech": [
+        "复合与精密装配",
+        "Composite and precision assembly"
+      ],
+      "bench": [
+        "复合装配台",
+        "Composite assembly bench"
+      ],
+      "catalog": "devicesmaintenance",
+      "sprite": [
+        1024,
+        672
+      ],
+      "color": "#de927c"
+    }
+  ],
+  "parts": {
+    "tsmhh_blank": {
+      "line": "forming",
+      "name": [
+        "金属坯片",
+        "Metal blank"
+      ],
+      "inputs": {
+        "tsmhh_supplylot": 2
+      },
+      "amount": 2,
+      "cap": 12,
+      "color": "#b2c5cf"
+    },
+    "tsmhh_fabric": {
+      "line": "forming",
+      "name": [
+        "增强织物",
+        "Reinforced fabric"
+      ],
+      "inputs": {
+        "tsmhh_supplylot": 2
+      },
+      "amount": 2,
+      "cap": 10,
+      "color": "#a2cd8a"
+    },
+    "tsmhh_circuit": {
+      "line": "electronics",
+      "name": [
+        "控制板",
+        "Control board"
+      ],
+      "inputs": {
+        "tsmhh_supplylot": 2
+      },
+      "amount": 2,
+      "cap": 8,
+      "color": "#fab968"
+    },
+    "tsmhh_optic": {
+      "line": "electronics",
+      "name": [
+        "光学模组",
+        "Optical module"
+      ],
+      "inputs": {
+        "tsmhh_blank": 1,
+        "tsmhh_supplylot": 1
+      },
+      "amount": 1,
+      "cap": 6,
+      "color": "#81dbf3"
+    },
+    "tsmhh_charge": {
+      "line": "forming",
+      "name": [
+        "标准弹药单元",
+        "Ammunition unit"
+      ],
+      "inputs": {
+        "tsmhh_supplylot": 4
+      },
+      "amount": 4,
+      "cap": 12,
+      "color": "#edc874"
+    },
+    "tsmhh_mechanism": {
+      "line": "armament",
+      "name": [
+        "机械总成",
+        "Mechanical assembly"
+      ],
+      "inputs": {
+        "tsmhh_blank": 2,
+        "tsmhh_circuit": 1
+      },
+      "amount": 1,
+      "cap": 6,
+      "color": "#ec9c84"
+    },
+    "tsmhh_laminate": {
+      "line": "armament",
+      "name": [
+        "复合板材",
+        "Composite plate"
+      ],
+      "inputs": {
+        "tsmhh_blank": 1,
+        "tsmhh_fabric": 1
+      },
+      "amount": 1,
+      "cap": 8,
+      "color": "#ada2de"
+    },
+    "tsmhh_shield": {
+      "line": "armament",
+      "name": [
+        "隔离夹层",
+        "Barrier core"
+      ],
+      "inputs": {
+        "tsmhh_blank": 1,
+        "tsmhh_fabric": 2,
+        "tsmhh_circuit": 1
+      },
+      "amount": 1,
+      "cap": 6,
+      "color": "#94cbb7"
+    }
+  }
+}
